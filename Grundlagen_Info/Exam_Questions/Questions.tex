@@ -517,7 +517,7 @@ Sie betrachten folgende Karte der \einheitPl{} von \ort.\\
         A - 4\%, B - 12\%, C - 43\%, D - 34\%, E - 3\%, F - 4\%.
 
         \begin{parts}
-            \part[3]  Nutzen Sie die Strategie der \textbf{maximalen Balance}, um eine binäre Kodierung für die Buchstaben zu finden. Geben Sie den Lösungsweg an und tragen Sie die gefundene Kodierung in die Tabelle ein.
+            \part[3]  Nutzen Sie die \textbf{Shannon-Fano-Kodierung}, um eine binäre Kodierung für die Buchstaben zu finden. Geben Sie den Lösungsweg an und tragen Sie die gefundene Kodierung in die Tabelle ein.
             \begin{table}[h!]
                 \centering
                 \begin{tabular}{|c|c|c|}
@@ -532,22 +532,21 @@ Sie betrachten folgende Karte der \einheitPl{} von \ort.\\
                 \end{tabular}
             \end{table}
             \begin{solutionorgrid}[\stretch{2}]
-                Mehrere mögliche Lösungen. Z.B:
-                \begin{center}
-                    \includegraphics[width = 0.5\textwidth]{Grundlagen_Info/Exam_Questions/Figures/lsg2-2024-1.jpg}
-                \end{center}
+                Absteigend sortiert: C 43\%, D 34\%, B 12\%, A 4\%, F 4\%, E 3\% (A und F dürfen vertauscht werden).
+                Teilungen: C (43\%) gegen \{D,B,A,F,E\} (57\%), dann D (34\%) gegen \{B,A,F,E\} (23\%), dann B (12\%) gegen \{A,F,E\} (11\%), dann A (4\%) gegen \{F,E\} (7\%), zuletzt F gegen E.
+
                 \centering
                 \begin{tabular}{|c|c|c|}
                 \hline
                     Buchstabe & Häufigkeit &  Kodierung  \\ \hline\hline
-                   A & 4\% & 000\\ \hline
+                   A & 4\% & 1110\\ \hline
                    B& 12\% & 110\\  \hline
-                   C & 43\% & 01\\  \hline
+                   C & 43\% & 0\\  \hline
                    D & 34\% & 10\\  \hline
-                   E & 3\% &001 \\  \hline
-                   F & 4\% & 111\\  \hline
+                   E & 3\% & 11111\\  \hline
+                   F & 4\% & 11110\\  \hline
                 \end{tabular}
-                    
+
             \end{solutionorgrid}
             \part[3]
         Um wie viel Prozent verringert sich der Speicherplatzbedarf, wenn man anstatt der ASCII-Kodierung Ihre Kodierung aus Aufgabe (a) verwendet?
@@ -555,9 +554,9 @@ Sie betrachten folgende Karte der \einheitPl{} von \ort.\\
             Speicherbedarf für 100 Zeichen mit ASCII: $100\cdot 8 = 800$ Bits.
 
             Speicherbedarf für 100 Zeichen mit der Kodierung aus a.: 
-            $$4\cdot 3 + 12\cdot 3 + 43\cdot 2 + 34\cdot 2 + 3\cdot 3 + 4\cdot 3 = 223 \text{ Bits}$$
+            $$4\cdot 4 + 12\cdot 3 + 43\cdot 1 + 34\cdot 2 + 3\cdot 5 + 4\cdot 5 = 198 \text{ Bits}$$
 
-            Ersparnis: $\frac{800-223}{800} = 0.72125 = 72.125\%$
+            Ersparnis: $\frac{800-198}{800} = 0.7525 = 75.25\%$
 
                 
         \end{solutionorgrid}
