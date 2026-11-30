@@ -39,19 +39,18 @@
 	\only<1-2>{
 			\begin{figure}[H]
 				\centering
-				\includegraphics[width=.9\textwidth, height=.5\textheight, keepaspectratio]{Grundlagen_Info/00_Programmieren/Figures/suitcase_messy.jpg}
+				\resizebox{!}{.5\textheight}{\input{Figures/tikz_koffer}\koffer{chaotisch}}
 			\end{figure}
 			\only<2>{Wie viele Dinge müssen wir im schlimmsten Fall anschauen, um einen Gegenstand im Koffer zu finden (wenn der Koffer $n$ Gegenstände enthält)?}
 		}
 	\only<3->{
 			\begin{figure}[H]
 				\centering
-				\includegraphics[width=.9\textwidth, height=.5\textheight, keepaspectratio]{Grundlagen_Info/00_Programmieren/Figures/suitcase_packed.jpg}
+				\resizebox{!}{.5\textheight}{\input{Figures/tikz_koffer}\koffer{geordnet}}
 			\end{figure}
 			\only<4->{Und hier?}
 		}
 
-	{\tiny Bilder: Familydestinationsguide.com Images, \href{https://commons.wikimedia.org/wiki/File:Messy_Suitcase_Packing_for_a_Holiday.jpg}{Wikimedia Commons} und \href{https://commons.wikimedia.org/wiki/File:A_Neatly_Packed_Suitcase_for_a_Holiday.jpg}{Wikimedia Commons}, CC BY 2.0\par}
 \end{frame}
 
 \begin{frame}{Warum sind Sortier-Algorithmen wichtig?}
@@ -88,13 +87,12 @@
 		\item \textbf{Ziel:}
 		      \begin{figure}[H]
 			      \centering
-			      \raisebox{-0.5\height}{\includegraphics[width=.3\textwidth]{Grundlagen_Info/00_Programmieren/Figures/suitcase_messy.jpg}}
+			      \raisebox{-0.5\height}{\resizebox{.3\textwidth}{!}{\input{Figures/tikz_koffer}\koffer{chaotisch}}}
 			      \raisebox{-0.5\height}{\textbf{$\rightarrow$}}
-			      \raisebox{-0.5\height}{\includegraphics[width=.3\textwidth]{Grundlagen_Info/00_Programmieren/Figures/suitcase_packed.jpg}}
+			      \raisebox{-0.5\height}{\resizebox{.3\textwidth}{!}{\input{Figures/tikz_koffer}\koffer{geordnet}}}
 		      \end{figure}
 		\item Heute: \textbf{Bubble-Sort-Algorithmus}
 	\end{itemize}
-	{\tiny Bilder: Familydestinationsguide.com Images, \href{https://commons.wikimedia.org/wiki/File:Messy_Suitcase_Packing_for_a_Holiday.jpg}{Wikimedia Commons} und \href{https://commons.wikimedia.org/wiki/File:A_Neatly_Packed_Suitcase_for_a_Holiday.jpg}{Wikimedia Commons}, CC BY 2.0\par}
 \end{frame}
 
 \begin{frame}[fragile]{Bubble-Sort-Algorithmus}{Visualisierung}

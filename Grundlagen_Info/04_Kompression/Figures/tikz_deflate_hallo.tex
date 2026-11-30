@@ -1,0 +1,33 @@
+% Huffman-Baum der DEFLATE-Bausteine für HALLO HALLO HALLO (P = Paar (6,11)).
+% Gemeinsam für Skript und Folien (Kompression_L03_Huffman.tex).
+\begin{tikzpicture}[-,>=stealth',
+		level distance=15mm,
+		level 1/.style={sibling distance=60mm},
+		level 2/.style={sibling distance=30mm},
+		level 3/.style={sibling distance=15mm},
+		edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},
+		background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
+	\tikzstyle{n} = [align=center]
+	\tikzstyle{r} = [text=red]
+	\node[n]{\textcolor{RoyalBlue}{P,L,H,A,O,\textvisiblespace}\\ 7}
+	child {node[n] {\textcolor{RoyalBlue}{P,L}\\ 3}
+		child {node[n] {\textcolor{RoyalBlue}{P}\\ 1\\\textcolor{red}{00}}
+			edge from parent node[left,r]{0}}
+		child {node[n] {\textcolor{RoyalBlue}{L}\\ 2\\\textcolor{red}{01}}
+			edge from parent node[right,r]{1}}
+		edge from parent node[left,r]{0}}
+	child {node[n] {\textcolor{RoyalBlue}{H,A,O,\textvisiblespace}\\ 4}
+		child {node[n] {\textcolor{RoyalBlue}{H,A}\\ 2}
+			child {node[n] {\textcolor{RoyalBlue}{H}\\ 1\\\textcolor{red}{100}}
+				edge from parent node[left,r]{0}}
+			child {node[n] {\textcolor{RoyalBlue}{A}\\ 1\\\textcolor{red}{101}}
+				edge from parent node[right,r]{1}}
+			edge from parent node[left,r]{0}}
+		child {node[n] {\textcolor{RoyalBlue}{O,\textvisiblespace}\\ 2}
+			child {node[n] {\textcolor{RoyalBlue}{O}\\ 1\\\textcolor{red}{110}}
+				edge from parent node[left,r]{0}}
+			child {node[n] {\textcolor{RoyalBlue}{\textvisiblespace}\\ 1\\\textcolor{red}{111}}
+				edge from parent node[right,r]{1}}
+			edge from parent node[right,r]{1}}
+		edge from parent node[right,r]{1}};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+% DEFLATE in zwei Stufen: Text -> LZ77 -> Zeichen und Paare -> Huffman -> Bits.
+% Gemeinsam für Skript und Folien. Folien: Schritt 2 LZ77, Schritt 3 Huffman.
+\begin{tikzpicture}[node distance=.8cm,
+		stufe/.style={draw, rounded corners, minimum height=.8cm, font=\bfseries},
+		daten/.style={align=center, font=\small}]
+	\node[daten] (text) {Text};
+	\node[stufe, right=of text, schritt=2] (lz) {LZ77};
+	\node[daten, right=of lz, schritt=2] (paare) {Zeichen\\und Paare};
+	\node[stufe, right=of paare, schritt=3] (huff) {Huffman};
+	\node[daten, right=of huff, schritt=3] (bits) {Bits};
+	\draw[->, schritt=2] (text) -- (lz);
+	\draw[->, schritt=2] (lz) -- (paare);
+	\draw[->, schritt=3] (paare) -- (huff);
+	\draw[->, schritt=3] (huff) -- (bits);
+\end{tikzpicture}

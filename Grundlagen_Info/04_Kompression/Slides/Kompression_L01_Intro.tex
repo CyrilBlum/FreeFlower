@@ -15,6 +15,7 @@
 		\centering
 		\includegraphics[width=.6\textwidth]{Grundlagen_Info/04_Kompression/Figures/compression3}
 	\end{figure}
+	\pause
 	\begin{figure}[H]
 		\centering
 		\raisebox{-0.5\height}{\includegraphics[width=.2\textwidth]{Grundlagen_Info/04_Kompression/Figures/compression1}}
@@ -29,11 +30,10 @@
 	\end{itemize}
 	\begin{figure}[H]
 		\centering
-		\raisebox{-0.5\height}{\includegraphics[width=.45\textwidth]{Grundlagen_Info/04_Kompression/Figures/suitcase_messy.jpg}}
-		\raisebox{-0.5\height}{$\rightarrow$}
-		\raisebox{-0.5\height}{\includegraphics[width=.45\textwidth]{Grundlagen_Info/04_Kompression/Figures/suitcase_packed.jpg}}
+		\raisebox{-0.5\height}{\resizebox{.45\textwidth}{!}{\input{Figures/tikz_koffer}\koffer{chaotisch}}}
+		\raisebox{-0.5\height}{\uncover<2->{$\rightarrow$}}
+		\raisebox{-0.5\height}{\uncover<2->{\resizebox{.45\textwidth}{!}{\input{Figures/tikz_koffer}\koffer{geordnet}}}}
 	\end{figure}
-	{\tiny Bilder: Familydestinationsguide.com Images, \href{https://commons.wikimedia.org/wiki/File:Messy_Suitcase_Packing_for_a_Holiday.jpg}{Wikimedia Commons} und \href{https://commons.wikimedia.org/wiki/File:A_Neatly_Packed_Suitcase_for_a_Holiday.jpg}{Wikimedia Commons}, CC BY 2.0\par}
 \end{frame}
 
 \begin{frame}{Weshalb Kompression? \emoji{clamp}}
@@ -66,32 +66,33 @@
 
 \begin{frame}{Kompression: Beispiel}{Römer \emoji{amphora}}
 	\begin{itemize}
-		\item Pergament und Stein: teure Materialien, deshalb Abkürzungen (z.\,B. SPQR für \textit{Senatus Populusque Romanus})
-		\item Römische Zahlendarstellung: z.\,B. Zahl \textbf{999}
+		\item<1-> Pergament und Stein: teure Materialien, deshalb Abkürzungen (z.\,B. SPQR für \textit{Senatus Populusque Romanus})
+		\item<2-> Römische Zahlendarstellung: z.\,B. Zahl \textbf{999}
 		      \begin{center}
-			      \texttt{CCCCCCCCCXXXXXXXXXIIIIIIIII}\\
-			      $\downarrow$ mit D (500), L (50), V (5)\\
-			      \texttt{DCCCCLXXXXVIIII}\\
-			      $\downarrow$ Subtraktionsschreibweise: IX, XC, CM\\
-			      \texttt{CMXCIX}
+			      \uncover<3->{Nur mit C (100), X (10), I (1): \texttt{CCCCCCCCCXXXXXXXXXIIIIIIIII} (27 Zeichen)}\\[1mm]
+			      \uncover<4->{$\downarrow$ mit D (500), L (50), V (5)}\\[1mm]
+			      \uncover<5->{\texttt{DCCCCLXXXXVIIII} (15 Zeichen)}\\[1mm]
+			      \uncover<6->{$\downarrow$ Subtraktionsschreibweise: IX $=$ 9, XC $=$ 90, CM $=$ 900}\\[1mm]
+			      \uncover<7->{\texttt{CMXCIX} (6 Zeichen)}
 		      \end{center}
-		\item \texttt{IM} ist keine gültige römische Zahl: I steht nur vor V und X
+		\item<8-> \texttt{IM} ist keine gültige römische Zahl: I steht nur vor V und X
 	\end{itemize}
 \end{frame}
 
 \begin{frame}{Verlustfreie vs. verlustbehaftete Kompression}
-	\begin{itemize}
+	\begin{itemize}[<+->]
 		\item \textbf{Verlustfrei}: Original Bit für Bit wiederherstellbar (Texte, Programme, Tabellen)
 		\item \textbf{Verlustbehaftet}: lässt weg, was man kaum sieht oder hört (Fotos, Musik, Videos)
 	\end{itemize}
+	\pause
 	\begin{table}[H]
 		\footnotesize
 		\begin{tabular}{llll}
 			\textbf{Anwendung}  & \textbf{Unkomprimiert}               & \textbf{Verlustfrei}                          & \textbf{Verlustbehaftet}                    \\\midrule
-			\textbf{Audio}      & \texttt{.wav} (meist)                & \texttt{.flac}                                & \texttt{.mp3}, \texttt{.aac}                \\
-			\textbf{Dateien}    & --                                   & \texttt{.zip}, \texttt{.rar}                  & --                                          \\
-			\textbf{Video}      & --                                   & selten                                        & \texttt{.mp4}, \texttt{.mov}, \texttt{.avi} \\
-			\textbf{Fotografie} & \texttt{.bmp}, \texttt{.raw} (meist) & \texttt{.png}, \texttt{.psd}, \texttt{.webp}  & \texttt{.jpg}, \texttt{.webp}               \\
+			\textbf{Audio}      & \texttt{.wav} (meist)                & \texttt{.flac}                                & \texttt{.mp3}, \texttt{.aac}                \\ \pause
+			\textbf{Dateien}    & --                                   & \texttt{.zip}, \texttt{.rar}                  & --                                          \\ \pause
+			\textbf{Video}      & --                                   & selten                                        & \texttt{.mp4}, \texttt{.mov}, \texttt{.avi} \\ \pause
+			\textbf{Fotografie} & \texttt{.bmp}, \texttt{.raw} (meist) & \texttt{.png}, \texttt{.psd}, \texttt{.webp}  & \texttt{.jpg}, \texttt{.webp}               \\ \pause
 			\textbf{Grafik}     & --                                   & \texttt{.svg}, \texttt{.pdf} (Vektorgrafik)   & --
 		\end{tabular}
 	\end{table}
@@ -153,16 +154,34 @@
 	}
 \end{frame}
 
+\begin{frame}{Hintergrund: Abraham Lempel und Jacob Ziv}
+	\small
+	\personenbox{Abraham Lempel (1936--2023) und Jacob Ziv (1931--2023)}{}{%
+		\begin{minipage}[c]{.34\linewidth}
+			\includegraphics[width=.48\linewidth]{Grundlagen_Info/04_Kompression/Figures/personen/lempel.jpg}\hfill
+			\includegraphics[width=.48\linewidth]{Grundlagen_Info/04_Kompression/Figures/personen/ziv.jpg}
+		\end{minipage}\hfill
+		\begin{minipage}[c]{.62\linewidth}
+			\begin{itemize}[<+->]
+				\item Zwei israelische Forscher (links Lempel, rechts Ziv)
+				\item Frage: Wie komprimiert man einen Text, ohne vorher zu wissen, wie häufig welche Zeichen sind?
+				\item 1977: Der bereits gelesene Text dient als Wörterbuch (\textbf{LZ77})
+				\item Grundlage von ZIP, gzip und PNG
+			\end{itemize}
+		\end{minipage}
+	}{Staelin, \href{https://commons.wikimedia.org/wiki/File:Abraham_Lempel.JPG}{Wikimedia Commons}, CC BY 3.0, und \href{https://commons.wikimedia.org/wiki/File:Jacob_Ziv.jpeg}{Wikimedia Commons}, gemeinfrei}
+\end{frame}
+
 \begin{frame}{Kompression: LZ77}
-	\begin{itemize}
+	\begin{itemize}[<+->]
 		\item \textbf{LZ77} (Lempel und Ziv, 1977): Verweise auf beliebige Zeichenfolgen statt auf ganze Wörter
 		\item Paar (Abstand, Länge): \enquote{Gehen Sie so viele Zeichen zurück und kopieren Sie so viele.}
 		\item Kein Wörterbuch nötig: Der bereits dekodierte Text ist das Wörterbuch
 	\end{itemize}
 	\vspace{.3cm}
 	\centering
-	\texttt{ANNA UND HANNA} (14 Zeichen)\\[.3cm]
-	\only<2>{
+	\uncover<4->{\texttt{ANNA UND HANNA} (14 Zeichen)}\\[.3cm]
+	\only<5>{
 		$\downarrow$ ab dem 11.~Zeichen wiederholt sich \texttt{ANNA}, das 10 Zeichen weiter vorne steht\\[.3cm]
 		\texttt{A N N A \textvisiblespace{} U N D \textvisiblespace{} H (10,4)}\\[.3cm]
 		11 Bausteine statt 14 Zeichen. Verweise lohnen sich erst ab etwa 3 Zeichen.
@@ -184,12 +203,12 @@
 	\begin{table}[H]
 		\begin{tabular}{ccccc}
 			\textbf{Buchstabe} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} \\\midrule
-			Absolute Häufigkeit & 12 &  2 & 4 & 2 \\
-			Relative Häufigkeit & 60\% & 10\% & 20\% & 10\% \\
-			\enquote{Naive} Kodierung: & 00 & 01 & 10 & 11 \\
-			\enquote{Effiziente} Kodierung: & 0 & 110  & 10&  111\\
+			\uncover<2->{Absolute Häufigkeit & 12 &  2 & 4 & 2} \\
+			\uncover<3->{Relative Häufigkeit & 60\% & 10\% & 20\% & 10\%} \\
+			\uncover<4->{\enquote{Naive} Kodierung: & 00 & 01 & 10 & 11} \\
+			\uncover<5->{\enquote{Effiziente} Kodierung: & 0 & 110  & 10&  111}\\
 		\end{tabular}
-		\only<2>{
+		\only<6>{
 		\begin{itemize}
 			\item \enquote{Naive} Kodierung (40 Bits):\\ \texttt{0000100001000000100100100000100011000011}
 			\item \enquote{Effiziente} Kodierung (32 Bits, 20\% Ersparnis):\\ \texttt{00100110000101100100010011100111}
@@ -197,70 +216,34 @@
 		\end{itemize}
 		}
 
-		\only<3>{
+		\only<7>{
 		Beide Kodierungen sind \textbf{präfixfrei}: Kein Codewort ist Anfangsstück (Präfix) eines anderen Codeworts}
 	\end{table}
 \end{frame}
 
-\begin{frame}[fragile]{Codierung als Baumdiagramm}
+\begin{frame}{Kodierung als Baumdiagramm}
 	\begin{table}[H]
 		\centering
-			\begin{tabular}{ccccc}
+		\begin{tabular}{ccccc}
 			\textbf{Buchstabe} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} \\\midrule
 			Relative Häufigkeit & 60\% & 10\% & 20\% & 10\% \\
 			\enquote{Effiziente} Kodierung: & 0 & 110  & 10&  111\\
 		\end{tabular}
 	\end{table}
-	\begin{tikzpicture}
-		[-,>=stealth',level distance=15mm,
-		level 1/.style={sibling distance=60mm},
-		level 2/.style={sibling distance=30mm},
-		level 3/.style={sibling distance=15mm},
-		level 4/.style={sibling distance=15mm}, leaf/.style={circle, draw}, label/.style={red},edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)}]
-
-
-		\usetikzlibrary{shapes}
-		\tikzstyle{c} = [draw, shape=circle]
-		\tikzstyle{n} = [align=center]
-		\tikzstyle{r} = [text=red]
-
-		\node[]{}[edge from parent]
-		child {node[n] {A\\ \textcolor{red}{0}}
-			edge from parent coordinate (ea);
-		}
-		child {node[]{}
-			child {node[n]{C\\ \textcolor{red}{10}}
-				edge from parent coordinate (e25);
-			}
-			child {node[]{}
-				child{node[n]{B\\ \textcolor{red}{110}}
-					edge from parent coordinate (e14);
-				}
-				child{node[n]{D \\ \textcolor{red}{111}}
-					edge from parent coordinate (e16);
-				}
-				edge from parent coordinate (e30);
-			}
-			edge from parent coordinate (e55);
-		};
-		% code labels
-		\node[r] at([yshift=2mm]ea)  {0};
-		\node[r] at([yshift=2mm]e55) {1};
-		\node[r] at([xshift=-2mm,yshift=2mm]e25) {0};
-		\node[r] at([xshift=2mm,yshift=2mm]e30) {1};
-		\node[r] at([xshift=-2mm,yshift=1mm]e14) {0};
-		\node[r] at([xshift=2mm,yshift=1mm]e16) {1};
-	\end{tikzpicture}
+	\centering
+	% Gemeinsame Abbildung mit dem Skript, Ebene für Ebene
+	\input{Grundlagen_Info/04_Kompression/Figures/tikz_baum_effizient}\\[2mm]
+	\uncover<4->{\small Links 0, rechts 1. Buchstaben stehen nur an Blättern.}
 \end{frame}
 
 \begin{frame}{Nicht präfixfrei}
-	\begin{itemize}
+	\begin{itemize}[<+->]
 		\item Kodierung: A $=$ \texttt{0}, B $=$ \texttt{01}, C $=$ \texttt{1}
 		\item \texttt{0} ist Präfix von \texttt{01}
 		\item Bitfolge \texttt{01}: AC oder B?
 	\end{itemize}
 	\vspace{.5cm}
-	Im Baumdiagramm stehen Buchstaben nur an Blättern: links 0, rechts 1. Der Weg zu einem Buchstaben führt nie über einen anderen Buchstaben, deshalb ist jede Kodierung aus einem Baum präfixfrei.
+	\uncover<4->{Im Baumdiagramm stehen Buchstaben nur an Blättern: links 0, rechts 1. Der Weg zu einem Buchstaben führt nie über einen anderen Buchstaben, deshalb ist jede Kodierung aus einem Baum präfixfrei.}
 \end{frame}
 
 \begin{frame}[label=auftrag]{Auftrag}

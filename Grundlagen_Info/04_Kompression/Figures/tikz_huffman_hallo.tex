@@ -1,0 +1,29 @@
+% Huffman-Baum für HALLO HALLO HALLO (L 6, H 3, A 3, O 3, Leerzeichen 2), 39 Bits.
+% Gemeinsam für Skript und Folien (Kompression_L03_Huffman.tex).
+\begin{tikzpicture}[-,>=stealth',
+		level distance=15mm,
+		level 1/.style={sibling distance=60mm},
+		level 2/.style={sibling distance=30mm},
+		level 3/.style={sibling distance=15mm},
+		edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},
+		background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
+	\tikzstyle{n} = [align=center]
+	\tikzstyle{r} = [text=red]
+	\node[n]{\textcolor{RoyalBlue}{A,O,\textvisiblespace,H,L}\\ 17}
+	child {node[n] {\textcolor{RoyalBlue}{A,O}\\ 6}
+		child {node[n] {\textcolor{RoyalBlue}{A}\\ 3\\\textcolor{red}{00}}
+			edge from parent node[left,r]{0}}
+		child {node[n] {\textcolor{RoyalBlue}{O}\\ 3\\\textcolor{red}{01}}
+			edge from parent node[right,r]{1}}
+		edge from parent node[left,r]{0}}
+	child {node[n] {\textcolor{RoyalBlue}{\textvisiblespace,H,L}\\ 11}
+		child {node[n] {\textcolor{RoyalBlue}{\textvisiblespace,H}\\ 5}
+			child {node[n] {\textcolor{RoyalBlue}{\textvisiblespace}\\ 2\\\textcolor{red}{100}}
+				edge from parent node[left,r]{0}}
+			child {node[n] {\textcolor{RoyalBlue}{H}\\ 3\\\textcolor{red}{101}}
+				edge from parent node[right,r]{1}}
+			edge from parent node[left,r]{0}}
+		child {node[n] {\textcolor{RoyalBlue}{L}\\ 6\\\textcolor{red}{11}}
+			edge from parent node[right,r]{1}}
+		edge from parent node[right,r]{1}};
+\end{tikzpicture}

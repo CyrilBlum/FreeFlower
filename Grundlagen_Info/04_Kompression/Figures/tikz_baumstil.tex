@@ -1,0 +1,12 @@
+% Gemeinsamer Stil der Baumdiagramme im Kapitel Kompression (Skript und Folien).
+%   kbaum: Grundstil, Kanten von unten Mitte des Elternknotens
+%   n: Knoten mit mehrzeiligem Text, r: rote Ziffer an einer Kante
+%   \kmenge{...}: Buchstaben eines Knotens (blau)
+\tikzset{
+	kbaum/.style={-, level distance=15mm,
+			edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)}},
+	n/.style={align=center, font=\small},
+	r/.style={text=red, font=\small, inner sep=3pt},
+}
+\providecommand{\kmenge}[1]{\textcolor{RoyalBlue}{#1}}
+\providecommand{\kcode}[1]{\textcolor{red}{\texttt{#1}}}

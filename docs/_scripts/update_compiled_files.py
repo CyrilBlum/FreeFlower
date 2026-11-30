@@ -63,6 +63,7 @@ DECK_LABELS = {
     "markov chains": "Markov-Ketten",
     "markov appendix": "Markov-Ketten, Anhang",
     "Max Bal": "Kodierung der maximalen Balance",
+    "Shannon Fano": "Shannon-Fano-Kodierung",
     "Arithm": "Arithmetische Kodierung",
     "Slides Kryptologie Gf": "Kryptologie (Grundlagenfach)",
     "Kryptologie L01prog": "Kryptologie L01 Programmieren",

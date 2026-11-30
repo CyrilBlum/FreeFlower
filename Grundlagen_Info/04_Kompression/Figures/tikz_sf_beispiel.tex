@@ -1,0 +1,22 @@
+% Shannon-Fano-Kodierung für A 25 %, B 25 %, C 13 %, D 13 %, E 12 %, F 12 %.
+% Schritt 2: erste Teilung, 3: {A,B}, 4: {C,D,E,F}, 5: {C,D} und {E,F}.
+% Skript: Teilabbildungen mit \renewcommand{\abbildungsschritt}{k}.
+\input{Grundlagen_Info/04_Kompression/Figures/tikz_baumstil}
+\begin{tikzpicture}[kbaum, level 1/.style={sibling distance=50mm},
+		level 2/.style={sibling distance=25mm}, level 3/.style={sibling distance=13mm}]
+	\node[n] {\kmenge{A,B,C,D,E,F}\\100\,\%}
+	child[schritt=2] {node[n] {\kmenge{A,B}\\50\,\%}
+			child[schritt=3] {node[n] {\kmenge{A}\\25\,\%\\\kcode{00}} edge from parent node[left, r] {0}}
+			child[schritt=3] {node[n] {\kmenge{B}\\25\,\%\\\kcode{01}} edge from parent node[right, r] {1}}
+			edge from parent node[above left, r] {0}}
+	child[schritt=2] {node[n] {\kmenge{C,D,E,F}\\50\,\%}
+			child[schritt=4] {node[n] {\kmenge{C,D}\\26\,\%}
+					child[schritt=5] {node[n] {\kmenge{C}\\13\,\%\\\kcode{100}} edge from parent node[left, r] {0}}
+					child[schritt=5] {node[n] {\kmenge{D}\\13\,\%\\\kcode{101}} edge from parent node[right, r] {1}}
+					edge from parent node[left, r] {0}}
+			child[schritt=4] {node[n] {\kmenge{E,F}\\24\,\%}
+					child[schritt=5] {node[n] {\kmenge{E}\\12\,\%\\\kcode{110}} edge from parent node[left, r] {0}}
+					child[schritt=5] {node[n] {\kmenge{F}\\12\,\%\\\kcode{111}} edge from parent node[right, r] {1}}
+					edge from parent node[right, r] {1}}
+			edge from parent node[above right, r] {1}};
+\end{tikzpicture}

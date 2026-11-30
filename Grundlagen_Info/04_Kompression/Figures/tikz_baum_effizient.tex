@@ -1,0 +1,15 @@
+% Baumdiagramm der "effizienten" Kodierung A=0, C=10, B=110, D=111.
+% Skript: ganzer Baum. Folien: Ebene für Ebene (schritt=2, 3).
+\input{Grundlagen_Info/04_Kompression/Figures/tikz_baumstil}
+\begin{tikzpicture}[kbaum, level 1/.style={sibling distance=50mm},
+		level 2/.style={sibling distance=26mm}, level 3/.style={sibling distance=16mm}]
+	\node {}
+	child {node[n] {\kmenge{A}\\\kcode{0}} edge from parent node[above left, r] {0}}
+	child {node {}
+			child[schritt=2] {node[n] {\kmenge{C}\\\kcode{10}} edge from parent node[above left, r] {0}}
+			child[schritt=2] {node {}
+					child[schritt=3] {node[n] {\kmenge{B}\\\kcode{110}} edge from parent node[above left, r] {0}}
+					child[schritt=3] {node[n] {\kmenge{D}\\\kcode{111}} edge from parent node[above right, r] {1}}
+					edge from parent node[above right, r] {1}}
+			edge from parent node[above right, r] {1}};
+\end{tikzpicture}

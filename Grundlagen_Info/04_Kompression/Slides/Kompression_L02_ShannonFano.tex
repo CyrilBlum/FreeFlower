@@ -1,0 +1,91 @@
+\begin{frame}[label=title]
+    \centering
+    \begin{figure}[H]
+        \includegraphics[keepaspectratio, width=0.7\paperwidth, height=.6\paperheight]{Logos/FreeFlower.pdf}
+    \end{figure}
+    Informatik: Data Science und Sicherheit\\
+    \emoji{clamp}\textbf{Kompression}: Shannon-Fano-Kodierung
+\end{frame}
+
+\begin{frame}{Hintergrund: Claude Shannon}
+	\small
+	\personenbox{Claude Shannon (1916--2001)}{Grundlagen_Info/04_Kompression/Figures/personen/shannon.jpg}{%
+		\begin{itemize}[<+->]
+			\item Mathematiker und Ingenieur bei den Bell Labs (Telefongesellschaft AT\&T)
+			\item Frage: Wie viele Bits braucht eine Nachricht mindestens?
+			\item 1948: \emph{A Mathematical Theory of Communication}, Beginn der Informationstheorie
+		\end{itemize}
+	}{MIT Photo Service, \href{https://commons.wikimedia.org/wiki/File:Claude_Shannon_1958_MIT_portrait_cropped.jpg}{Wikimedia Commons}, gemeinfrei}
+\end{frame}
+
+\begin{frame}{Hintergrund: Robert Fano}
+	\small
+	\personenbox{Robert Fano (1917--2016)}{Grundlagen_Info/04_Kompression/Figures/personen/fano.jpg}{%
+			\begin{itemize}[<+->]
+				\item Professor am MIT, arbeitete eng mit Shannon zusammen
+				\item 1949: Baum von oben her bauen, Buchstaben immer in zwei etwa gleich häufige Gruppen teilen
+				\item Heute heissen beide Verfahren \textbf{Shannon-Fano-Kodierung}
+			\end{itemize}
+		}{121a0012, \href{https://commons.wikimedia.org/wiki/File:Robert_Fano_2012-03-13.jpg}{Wikimedia Commons}, CC BY 3.0}
+\end{frame}
+
+\begin{frame}{Shannon-Fano-Kodierung}
+	\textbf{Idee}: linker und rechter Teilbaum sollen etwa gleich häufig vorkommen\\[.3cm]
+	\pause
+	\textbf{Regel}:
+	\begin{enumerate}[<+->]
+		\item Buchstaben nach Häufigkeit absteigend sortieren
+		\item Sortierte Liste an der Stelle teilen, an der sich die Häufigkeiten der beiden Gruppen am wenigsten unterscheiden (bei Gleichstand frei)
+		\item Obere Gruppe 0, untere Gruppe 1
+		\item Gruppen mit mehr als einem Buchstaben gleich weiter teilen
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{Shannon-Fano-Kodierung: Beispiel}
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\begin{tabular}{ccccccc}
+			\textbf{Buchstabe}  & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} \\\midrule
+			Relative Häufigkeit & 25\%       & 25\%       & 13\%       & 13\%       & 12\%       & 12\%
+		\end{tabular}
+	\end{table}
+	\centering
+	% Gemeinsame Abbildung mit dem Skript, Schritte 1 bis 5
+	\resizebox{!}{.6\textheight}{\input{Grundlagen_Info/04_Kompression/Figures/tikz_sf_beispiel}}\\
+	\only<4>{\footnotesize Teilung nach D: \{C,D\} 26\% gegen \{E,F\} 24\%, Differenz 2 (nach C: 13\% gegen 37\%)}
+\end{frame}
+
+\begin{frame}[label=auftrag-sf]{Auftrag}
+	\begin{itemize}
+		\item \aufgabebox{Aufgabe 1.8}
+		\item \challengebox{Aufgabe 1.9}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Shannon-Fano-Kodierung: Problem}
+	Was passiert bei folgender Verteilung?
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{cccccc}
+			\textbf{Buchstabe}  & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} \\\midrule
+			Relative Häufigkeit & 42\%       & 15\%       & 15\%       & 15\%       & 13\%
+		\end{tabular}
+	\end{table}
+\end{frame}
+
+\begin{frame}[label=auftrag]{Auftrag}
+	\begin{itemize}
+		\item \aufgabebox{Aufgabe 1.10}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Shannon-Fano-Kodierung: Problem}
+	\centering
+	% Gemeinsame Abbildung mit dem Skript, Schritte 1 bis 5
+	\resizebox{!}{.6\textheight}{\input{Grundlagen_Info/04_Kompression/Figures/tikz_sf_problem}}\\[2mm]
+	\footnotesize
+	\only<2>{A (42\%) gegen \{B,C,D,E\} (58\%): Differenz 16. \{A,B\} (57\%) gegen \{C,D,E\} (43\%): Differenz 14}
+	\only<6->{A kommt am häufigsten vor, erhält aber 2 Bits: $(0.42+0.15+0.15)\times2 + (0.15+0.13)\times3 = 2.28$ Bit pro Zeichen\\
+		Mit A $=$ \texttt{0} und 3 Bits für alle anderen: $0.42\times1 + 0.58\times3 = 2.16$ Bit pro Zeichen}
+\end{frame}

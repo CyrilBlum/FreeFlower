@@ -72,6 +72,30 @@
   overlay-beamer-styles
 }
 
+% Schrittweise Abbildungen, die Skript und Folien gemeinsam einbinden
+% (Dateien in den Figures-Ordnern der Themen).
+%   schritt=<n>: Element erscheint ab Schritt n.
+%   Beamer: wie visible on=<n->, also ab Overlay n sichtbar.
+%   Skript: alles sichtbar. Mit \renewcommand{\abbildungsschritt}{k} vor dem
+%   \input zeigt das Skript nur die Schritte 1 bis k (für Teilabbildungen
+%   wie "Schritt 1", "Schritt 2"); unsichtbare Elemente behalten ihren Platz,
+%   damit alle Teilabbildungen gleich gross sind. Mit \abbildungkompakttrue
+%   belegen sie keinen Platz (einzelne Abbildung eines frühen Schritts).
+\newcommand{\abbildungsschritt}{99}
+\newif\ifabbildungkompakt
+\tikzset{
+  schritt/.code={%
+    \iftoggle{beamer}{%
+      \pgfkeysalso{visible on=<#1->}%
+    }{%
+      \ifnum#1>\abbildungsschritt\relax
+        \pgfkeysalso{opacity=0}%
+        \ifabbildungkompakt\pgfkeysalso{overlay}\fi
+      \fi
+    }%
+  },
+}
+
 \tikzstyle{code} = [
 rectangle,
 rounded corners,

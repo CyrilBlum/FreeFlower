@@ -325,7 +325,7 @@ beamer_topics=(
     "16_L05_Digitale_Zertifikate_PKI:Grundlagen_Info/03_Kryptologie/Slides/L05_Digitale_Zertifikate_PKI"
     "17_Appendix:Grundlagen_Info/03_Kryptologie/Slides/Appendix"
     "01_Intro:Grundlagen_Info/04_Kompression/Slides/Kompression_L01_Intro"
-    "02_MaxBal:Grundlagen_Info/04_Kompression/Slides/Kompression_L02_MaxBal"
+    "02_ShannonFano:Grundlagen_Info/04_Kompression/Slides/Kompression_L02_ShannonFano"
     "03_Huffman:Grundlagen_Info/04_Kompression/Slides/Kompression_L03_Huffman"
     "04_Arithm:Grundlagen_Info/04_Kompression/Slides/Kompression_L04_Arithm"
     "01_Intro:Grundlagen_Info/05_Datenintegritaet/Slides/01_Intro"

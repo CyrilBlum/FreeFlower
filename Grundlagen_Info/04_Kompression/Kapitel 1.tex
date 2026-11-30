@@ -9,11 +9,10 @@ Der Begriff \enquote{Kompression} stammt --- wie viele andere Begriffe --- urspr
 	\item \textbf{Speicherplatz sparen}: Speichermedien wie Festplatten verursachen Kosten. Mit Kompression kann der Speicherbedarf minimiert werden --- ähnlich wie beim Packen eines Reisekoffers (siehe \cref{fig:speicherplatz-opt}).
 		  \begin{figure}[H]
 			  \centering
-			  \raisebox{-0.5\height}{\includegraphics[width=.45\textwidth]{Grundlagen_Info/04_Kompression/Figures/suitcase_messy.jpg}}
+			  \raisebox{-0.5\height}{\resizebox{.45\textwidth}{!}{\input{Figures/tikz_koffer}\koffer{chaotisch}}}
 			  \raisebox{-0.5\height}{$\rightarrow$}
-			  \raisebox{-0.5\height}{\includegraphics[width=.45\textwidth]{Grundlagen_Info/04_Kompression/Figures/suitcase_packed.jpg}}
-			  % Bildquellen: Wikimedia Commons, CC BY 2.0 (Autor im Caption)
-			  \caption[Speicherplatz optimieren]{Speicherplatz optimieren. \href{https://commons.wikimedia.org/wiki/File:Messy_Suitcase_Packing_for_a_Holiday.jpg}{\color{RoyalBlue}\scriptsize[Quelle: Familydestinationsguide.com Images, CC BY 2.0]}, \href{https://commons.wikimedia.org/wiki/File:A_Neatly_Packed_Suitcase_for_a_Holiday.jpg}{\color{RoyalBlue}\scriptsize[Quelle: Familydestinationsguide.com Images, CC BY 2.0]}}
+			  \raisebox{-0.5\height}{\resizebox{.45\textwidth}{!}{\input{Figures/tikz_koffer}\koffer{geordnet}}}
+			  \caption{Speicherplatz optimieren: Mit Packwürfeln braucht derselbe Inhalt weniger Platz}
 			  \label{fig:speicherplatz-opt}
 		  \end{figure}
 	\item \textbf{Wartezeit verkürzen}: Computer kommunizieren in Netzwerken, in denen oftmals grosse Datenmengen übertragen werden müssen. Die Verbindungen zwischen den Geräten haben jedoch nur eine begrenzte Kapazität und werden daher häufig als \tib{Flaschenhälse} bezeichnet.
@@ -228,48 +227,10 @@ Beide Kodierungen sind \textbf{präfixfrei}: Kein Codewort ist Anfangsstück (Pr
 
 Eine präfixfreie Kodierung lässt sich als Baumdiagramm darstellen (\cref{fig:baum-effizient}). Jeder Buchstabe steht an einem Blatt, also an einem Ende des Baums. Den Code eines Buchstabens liest man auf dem Weg von der Wurzel (oben) zu seinem Blatt ab: Eine Kante nach links bedeutet 0, eine Kante nach rechts 1. Weil Buchstaben nur an Blättern stehen, führt der Weg zu einem Buchstaben nie über einen anderen Buchstaben. Jede Kodierung, die man so aus einem Baum abliest, ist deshalb präfixfrei. Beim Dekodieren beginnt man an der Wurzel und folgt den Bits, bis man bei einem Blatt ankommt. Dort notiert man den Buchstaben und beginnt wieder an der Wurzel.
 
+% Gemeinsame Abbildung mit den Folien (Kompression_L01_Intro.tex)
 \begin{figure}[H]
 	\centering
-	\begin{tikzpicture}
-		[-,>=stealth',level distance=15mm,
-			level 1/.style={sibling distance=60mm},
-			level 2/.style={sibling distance=30mm},
-			level 3/.style={sibling distance=15mm},
-			level 4/.style={sibling distance=15mm}, leaf/.style={circle, draw}, label/.style={red},edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)}]
-
-
-		\usetikzlibrary{shapes}
-		\tikzstyle{c} = [draw, shape=circle]
-		\tikzstyle{n} = [align=center]
-		\tikzstyle{r} = [text=red]
-
-		\node[]{}[edge from parent]
-		child {node[n] {A\\ \textcolor{red}{0}}
-				edge from parent coordinate (ea);
-			}
-		child {node[]{}
-				child {node[n]{C\\ \textcolor{red}{10}}
-						edge from parent coordinate (e25);
-					}
-				child {node[]{}
-						child{node[n]{B\\ \textcolor{red}{110}}
-								edge from parent coordinate (e14);
-							}
-						child{node[n]{D \\ \textcolor{red}{111}}
-								edge from parent coordinate (e16);
-							}
-						edge from parent coordinate (e30);
-					}
-				edge from parent coordinate (e55);
-			};
-		% code labels
-		\node[r] at([yshift=2mm]ea)  {0};
-		\node[r] at([yshift=2mm]e55) {1};
-		\node[r] at([xshift=-2mm,yshift=2mm]e25) {0};
-		\node[r] at([xshift=2mm,yshift=2mm]e30) {1};
-		\node[r] at([xshift=-2mm,yshift=1mm]e14) {0};
-		\node[r] at([xshift=2mm,yshift=1mm]e16) {1};
-	\end{tikzpicture}
+	\input{Grundlagen_Info/04_Kompression/Figures/tikz_baum_effizient}
 	\caption{Baumdiagramm der \enquote{effizienten} Kodierung}
 	\label{fig:baum-effizient}
 \end{figure}
@@ -407,10 +368,18 @@ Eine präfixfreie Kodierung lässt sich als Baumdiagramm darstellen (\cref{fig:b
 	\end{myanswer}
 \end{myexercise}
 
-\subsection{Top-Down-Ansatz: Maximale Balance}
-\textbf{Idee}: Summe der Buchstabenhäufigkeiten im linken und rechten Teilbaum ausbalancieren.
+\subsection{Top-Down-Ansatz: Shannon-Fano-Kodierung}\label{sec:shannon-fano}
+Claude Shannon begründete 1948 mit seinem Artikel \emph{A Mathematical Theory of Communication} die Informationstheorie. Darin zeigte er, wie viele Bits pro Zeichen ein Text mindestens braucht, und schlug ein Verfahren für präfixfreie Kodierungen vor. Robert Fano, sein Kollege am MIT, veröffentlichte 1949 ein anderes Verfahren, das den Baum von der Wurzel her aufbaut. Beide Verfahren laufen unter dem Namen \tib{Shannon-Fano-Kodierung}. Wir verwenden hier das Verfahren von Fano.
 
-\textbf{Regel}: Die Buchstaben werden in zwei Gruppen geteilt, deren Häufigkeiten zusammen möglichst gleich gross sind. Die Gruppen dürfen beliebige Buchstaben enthalten, diese müssen nicht nebeneinander in der Tabelle stehen. Gewählt wird die Teilung mit der kleinsten Differenz. Haben mehrere Teilungen dieselbe kleinste Differenz, darf man jede davon nehmen. Die linke Gruppe erhält die Ziffer 0, die rechte die Ziffer 1. Jede Gruppe mit mehr als einem Buchstaben wird auf dieselbe Weise weiter geteilt.
+\textbf{Idee}: Die Buchstaben so in einen linken und einen rechten Teilbaum aufteilen, dass beide Teilbäume ungefähr gleich häufig vorkommen.
+
+\textbf{Regel}:
+\begin{enumerate}
+	\item Die Buchstaben nach ihrer Häufigkeit absteigend sortieren.
+	\item Die sortierte Liste an einer Stelle in eine obere und eine untere Gruppe teilen. Gewählt wird die Stelle, an der sich die Häufigkeiten der beiden Gruppen am wenigsten unterscheiden. Haben mehrere Stellen dieselbe kleinste Differenz, darf man jede davon nehmen.
+	\item Die obere Gruppe erhält die Ziffer 0, die untere die Ziffer 1.
+	\item Jede Gruppe mit mehr als einem Buchstaben wird auf dieselbe Weise weiter geteilt.
+\end{enumerate}
 
 \begin{table}[H]
 	\centering
@@ -418,175 +387,29 @@ Eine präfixfreie Kodierung lässt sich als Baumdiagramm darstellen (\cref{fig:b
 		\textbf{Buchstabe}  & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} \\\midrule
 		Relative Häufigkeit & 25\%       & 25\%       & 13\%       & 13\%       & 12\%       & 12\%
 	\end{tabular}
-	\caption{Beispiel-Häufigkeiten von Buchstaben}
+	\caption{Beispiel-Häufigkeiten von Buchstaben, bereits sortiert}
 	\label{table:ex-topdown}
 \end{table}
 
+Die erste Teilung trennt \{A,B\} (50\%) von \{C,D,E,F\} (50\%). Die Gruppe \{C,D,E,F\} wird zwischen D und E geteilt, denn \{C,D\} (26\%) gegen \{E,F\} (24\%) ergibt die Differenz 2. Die Teilung nach C ergäbe 13\% gegen 37\%, die Teilung nach E 38\% gegen 12\%.
+
+% Gemeinsame Abbildung mit den Folien (Kompression_L02_ShannonFano.tex)
 \begin{figure}[H]
 	\centering
-	\begin{subfigure}{.49\textwidth}
-		\centering
-		\begin{tikzpicture}
-			[-,>=stealth',
-				level distance=18mm,
-				level 1/.style={sibling distance=30mm},
-				level 2/.style={sibling distance=30mm},
-				level 3/.style={sibling distance=15mm},
-				level 4/.style={sibling distance=12mm},
-				leaf/.style={circle, draw},
-				label/.style={red},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},
-				background rectangle/.style={fill=black!3,rounded corners},
-				show background rectangle]
-
-
-			\usetikzlibrary{shapes}
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-
-			\node[n]{\textcolor{RoyalBlue}{A,B,C,D,E,F}\\ 100\%}[edge from parent]
-			child {node[n] {\textcolor{RoyalBlue}{A,B}\\ 50\%}
-					edge from parent node[left,r]{0};
-				}
-			child {node[n]{\textcolor{RoyalBlue}{C,D,E,F}\\ 50\%}
-					edge from parent node[r,right]{1};
-				};
-		\end{tikzpicture}
-		\caption{Schritt 1}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}{.49\textwidth}
-		\centering
-		\begin{tikzpicture}
-			[-,>=stealth',
-				level distance=18mm,
-				level 1/.style={sibling distance=30mm},
-				level 2/.style={sibling distance=30mm},
-				level 3/.style={sibling distance=15mm},
-				level 4/.style={sibling distance=12mm},
-				leaf/.style={circle, draw},
-				label/.style={red},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-
-			\usetikzlibrary{shapes}
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-
-			\node[n]{\textcolor{RoyalBlue}{A,B,C,D,E,F}\\ 100\%}[edge from parent]
-			child {node[n] {\textcolor{RoyalBlue}{A,B}\\ 50\%}
-					child {node[n] {\textcolor{RoyalBlue}{A}\\ 25\%\\\textcolor{red}{00}}
-							edge from parent[] node[left,r]{0};
-						}
-					child {node[n] {\textcolor{RoyalBlue}{B}\\ 25\%\\\textcolor{red}{01}}
-							edge from parent[] node[r,right]{1};
-						}
-					edge from parent node[left,r]{0};
-				}
-			child {node[n]{\textcolor{RoyalBlue}{C,D,E,F}\\ 50\%}
-					edge from parent node[r,right]{1};
-				};
-		\end{tikzpicture}
-		\caption{Schritt 2}
-	\end{subfigure}
-	\begin{subfigure}{\textwidth}
-		\centering
-		\begin{tikzpicture}
-			[-,>=stealth',
-				level distance=18mm,
-				level 1/.style={sibling distance=60mm},
-				level 2/.style={sibling distance=30mm},
-				level 3/.style={sibling distance=15mm},
-				level 4/.style={sibling distance=12mm},
-				leaf/.style={circle, draw},
-				label/.style={red},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-
-			\usetikzlibrary{shapes}
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-
-			\node[n]{\textcolor{RoyalBlue}{A,B,C,D,E,F}\\ 100\%}[edge from parent]
-			child {node[n] {\textcolor{RoyalBlue}{A,B}\\ 50\%}
-					child {node[n] {\textcolor{RoyalBlue}{A}\\ 25\%\\\textcolor{red}{00}}
-							edge from parent[] node[left,r]{0};
-						}
-					child {node[n] {\textcolor{RoyalBlue}{B}\\ 25\%\\\textcolor{red}{01}}
-							edge from parent[] node[r,right]{1};
-						}
-					edge from parent node[left,r]{0};
-				}
-			child {node[n]{\textcolor{RoyalBlue}{C,D,E,F}\\ 50\%}
-					child {node[n] {\textcolor{RoyalBlue}{C,E}\\ 25\%}
-							edge from parent[] node[left,r]{0};
-						}
-					child {node[n] {\textcolor{RoyalBlue}{D,F}\\ 25\%}
-							edge from parent[] node[r,right]{1};
-						}
-					edge from parent node[r,right]{1};
-				};
-		\end{tikzpicture}
-		\caption{Schritt 3}
-	\end{subfigure}
-
-	\begin{subfigure}{\textwidth}
-		\centering
-		\begin{tikzpicture}
-			[-,>=stealth',
-				level distance=18mm,
-				level 1/.style={sibling distance=60mm},
-				level 2/.style={sibling distance=30mm},
-				level 3/.style={sibling distance=15mm},
-				level 4/.style={sibling distance=12mm},
-				leaf/.style={circle, draw},
-				label/.style={red},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-
-			\usetikzlibrary{shapes}
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-
-			\node[n]{\textcolor{RoyalBlue}{A,B,C,D,E,F}\\ 100\%}[edge from parent]
-			child {node[n] {\textcolor{RoyalBlue}{A,B}\\ 50\%}
-					child {node[n] {\textcolor{RoyalBlue}{A}\\ 25\%\\\textcolor{red}{00}}
-							edge from parent[] node[left,r]{0};
-						}
-					child {node[n] {\textcolor{RoyalBlue}{B}\\ 25\%\\\textcolor{red}{01}}
-							edge from parent[] node[r,right]{1};
-						}
-					edge from parent node[left,r]{0};
-				}
-			child {node[n]{\textcolor{RoyalBlue}{C,D,E,F}\\ 50\%}
-					child {node[n] {\textcolor{RoyalBlue}{C,E}\\ 25\%}
-							child {node[n] {\textcolor{RoyalBlue}{C}\\ 13\%\\\textcolor{red}{100}}
-									edge from parent[] node[left,r]{0};
-								}
-							child {node[n] {\textcolor{RoyalBlue}{E}\\ 12\%\\\textcolor{red}{101}}
-									edge from parent[] node[r,right]{1};
-								}
-							edge from parent[] node[left,r]{0};
-						}
-					child {node[n] {\textcolor{RoyalBlue}{D,F}\\ 25\%}
-							child {node[n] {\textcolor{RoyalBlue}{D}\\ 13\%\\\textcolor{red}{110}}
-									edge from parent[] node[left,r]{0};
-								}
-							child {node[n] {\textcolor{RoyalBlue}{F}\\ 12\%\\\textcolor{red}{111}}
-									edge from parent[] node[r,right]{1};
-								}
-							edge from parent[] node[r,right]{1};
-						}
-					edge from parent node[r,right]{1};
-				};
-		\end{tikzpicture}
-		\caption{Schritt 4 (Kodierung)}
-	\end{subfigure}
-	\caption{Schritt-für-Schritt-Erstellung des Baumdiagramms für \cref{table:ex-topdown} mit dem \tib{Top-Down}-Ansatz.}
+	\foreach \k/\titel in {2/Schritt 1, 3/Schritt 2, 4/Schritt 3, 5/Schritt 4 (Kodierung)} {%
+			\begin{subfigure}{.49\textwidth}
+				\centering
+				\renewcommand{\abbildungsschritt}{\k}%
+				\resizebox{\linewidth}{!}{\input{Grundlagen_Info/04_Kompression/Figures/tikz_sf_beispiel}}
+				\caption{\titel}
+			\end{subfigure}\hfill
+		}
+	\caption{Schritt-für-Schritt-Erstellung des Baumdiagramms für \cref{table:ex-topdown} mit der \tib{Shannon-Fano}-Kodierung}
+	\label{fig:sf-schritte}
 \end{figure}
 
-\begin{myexercise}
-	Nutzen Sie die Strategie der maximalen Balance, um die präfixfreien Kodierungen für Texte
+\begin{myexercise}\label{ex:shannon-fano}
+	Nutzen Sie die Shannon-Fano-Kodierung, um präfixfreie Kodierungen für Texte
 	mit folgenden Buchstabenhäufigkeiten zu entwerfen.
 	\begin{enumerate}
 		\item A - 57\%, B - 23\%, C - 12\%, D - 8\%
@@ -595,175 +418,27 @@ Eine präfixfreie Kodierung lässt sich als Baumdiagramm darstellen (\cref{fig:b
 	\end{enumerate}
 
 	\begin{myanswer}
-		\begin{figure}[H]
-			\centering
-			\begin{tikzpicture}
-				[-,>=stealth',
-					level distance=18mm,
-					level 1/.style={sibling distance=60mm},
-					level 2/.style={sibling distance=30mm},
-					level 3/.style={sibling distance=15mm},
-					level 4/.style={sibling distance=12mm},
-					leaf/.style={circle, draw},
-					label/.style={red},
-					edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-
-				\usetikzlibrary{shapes}
-				\tikzstyle{n} = [align=center]
-				\tikzstyle{r} = [text=red]
-
-				\node[n]{\textcolor{RoyalBlue}{A,B,C,C}\\ 100\%}[edge from parent]
-				child {node[n] {\textcolor{RoyalBlue}{A}\\ 57\%\\\textcolor{red}{0}}
-						edge from parent node[left,r]{0};
-					}
-				child {node[n]{\textcolor{RoyalBlue}{B,C,C}\\ 43\%}
-						child {node[n] {\textcolor{RoyalBlue}{C,C}\\ 20\%}
-								child {node[n] {\textcolor{RoyalBlue}{C}\\ 12\%\\\textcolor{red}{100}}
-										edge from parent[] node[left,r]{0};
-									}
-								child {node[n] {\textcolor{RoyalBlue}{C}\\ 8\%\\\textcolor{red}{101}}
-										edge from parent[] node[r,right]{1};
-									}
-								edge from parent[] node[left,r]{0};
-							}
-						child {node[n] {\textcolor{RoyalBlue}{B}\\ 23\%\\\textcolor{red}{11}}
-								edge from parent[] node[r,right]{1};
-							}
-						edge from parent node[r,right]{1};
-					};
-			\end{tikzpicture}
-			\caption{Lösungsvorschlag für Teilaufgabe 1}
-		\end{figure}
+		Die Buchstaben sind bereits absteigend sortiert.
+		\begin{enumerate}
+			\item A (57\%) gegen \{B,C,D\} (43\%), dann B (23\%) gegen \{C,D\} (20\%), dann C gegen D.\\
+			      A $=$ \texttt{0}, B $=$ \texttt{10}, C $=$ \texttt{110}, D $=$ \texttt{111}
+			\item \{A,B\} (45\%) gegen \{C,D,E,F,G,H\} (55\%). \{C,D\} (25\%) gegen \{E,F,G,H\} (30\%). Bei \{E,F,G,H\} haben E (10\%) gegen \{F,G,H\} (20\%) und \{E,F\} (20\%) gegen \{G,H\} (10\%) dieselbe Differenz. Beide Wahlen sind erlaubt und ergeben 2.85 Bit pro Zeichen.\\
+			      A $=$ \texttt{00}, B $=$ \texttt{01}, C $=$ \texttt{100}, D $=$ \texttt{101}, E $=$ \texttt{1100}, F $=$ \texttt{1101}, G $=$ \texttt{1110}, H $=$ \texttt{1111}\\
+			      oder E $=$ \texttt{110}, F $=$ \texttt{1110}, G $=$ \texttt{11110}, H $=$ \texttt{11111}
+			\item \{A,B\} (63\%) gegen \{C,D,E\} (37\%), dann A gegen B und C (17\%) gegen \{D,E\} (20\%).\\
+			      A $=$ \texttt{00}, B $=$ \texttt{01}, C $=$ \texttt{10}, D $=$ \texttt{110}, E $=$ \texttt{111}
+		\end{enumerate}
 	\end{myanswer}
-
-	\begin{myanswer}
-		Für Teilaufgabe 2 gibt es mehrere Lösungsmöglichkeiten, z.B.:
-		\begin{figure}[H]
-			\centering
-			\begin{tikzpicture}
-				[-,>=stealth',
-					level distance=18mm,
-					level 1/.style={sibling distance=60mm},
-					level 2/.style={sibling distance=30mm},
-					level 3/.style={sibling distance=15mm},
-					level 4/.style={sibling distance=12mm},
-					leaf/.style={circle, draw},
-					label/.style={red},
-					edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-
-				\usetikzlibrary{shapes}
-				\tikzstyle{n} = [align=center]
-				\tikzstyle{r} = [text=red]
-
-				\node[n]{\textcolor{RoyalBlue}{A,B,C,D,E,F,G,H}\\ 100\%}[edge from parent]
-				child {node[n] {\textcolor{RoyalBlue}{A,C,D}\\ 50\%}
-						child {node[n] {\textcolor{RoyalBlue}{A}\\ 25\%\\\textcolor{red}{00}}
-								edge from parent[] node[left,r]{0};
-							}
-						child {node[n] {\textcolor{RoyalBlue}{C,D}\\ 25\%}
-								child {node[n] {\textcolor{RoyalBlue}{C}\\ 14\%\\\textcolor{red}{010}}
-										edge from parent[] node[left,r]{0};
-									}
-								child {node[n] {\textcolor{RoyalBlue}{D}\\ 11\%\\\textcolor{red}{011}}
-										edge from parent[] node[r,right]{1};
-									}
-								edge from parent[] node[r,right]{1};
-							}
-						edge from parent node[left,r]{0};
-					}
-				child {node[n]{\textcolor{RoyalBlue}{B,E,F,G,H}\\ 50\%}
-						child {node[n] {\textcolor{RoyalBlue}{B,G}\\ 25\%}
-								child {node[n] {\textcolor{RoyalBlue}{B}\\ 20\%\\\textcolor{red}{100}}
-										edge from parent[] node[left,r]{0};
-									}
-								child {node[n] {\textcolor{RoyalBlue}{G}\\ 5\%\\\textcolor{red}{101}}
-										edge from parent[] node[r,right]{1};
-									}
-								edge from parent[] node[left,r]{0};
-							}
-						child {node[n] {\textcolor{RoyalBlue}{E,F,H}\\ 25\%}
-								child {node[n] {\textcolor{RoyalBlue}{E,H}\\ 15\%}
-										child {node[n] {\textcolor{RoyalBlue}{E}\\ 10\%\\\textcolor{red}{1100}}
-												edge from parent[] node[left,r]{0};
-											}
-										child {node[n] {\textcolor{RoyalBlue}{H}\\ 5\%\\\textcolor{red}{1101}}
-												edge from parent[] node[r,right]{1};
-											}
-										edge from parent[] node[left,r]{0};
-									}
-								child {node[n] {\textcolor{RoyalBlue}{F}\\ 10\%\\\textcolor{red}{111}}
-										edge from parent[] node[r,right]{1};
-									}
-								edge from parent[] node[r,right]{1};
-							}
-						edge from parent node[r,right]{1};
-					};
-			\end{tikzpicture}
-			\caption{Lösungsvorschlag für Teilaufgabe 2}
-		\end{figure}
-	\end{myanswer}
-
-	\begin{myanswer}
-		\begin{figure}[H]
-			\centering
-			\begin{tikzpicture}
-				[-,>=stealth',
-					level distance=18mm,
-					level 1/.style={sibling distance=60mm},
-					level 2/.style={sibling distance=30mm},
-					level 3/.style={sibling distance=15mm},
-					level 4/.style={sibling distance=12mm},
-					leaf/.style={circle, draw},
-					label/.style={red},
-					edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-
-				\usetikzlibrary{shapes}
-				\tikzstyle{n} = [align=center]
-				\tikzstyle{r} = [text=red]
-
-				\node[n]{\textcolor{RoyalBlue}{A,B,C,D,E}\\ 100\%}[edge from parent]
-				child {node[n] {\textcolor{RoyalBlue}{A,C}\\ 50\%\\}
-						child {node[n] {\textcolor{RoyalBlue}{A}\\ 33\%\\\textcolor{red}{00}}
-								edge from parent[] node[left,r]{0};
-							}
-						child {node[n] {\textcolor{RoyalBlue}{C}\\ 17\%\\\textcolor{red}{01}}
-								edge from parent[] node[r,right]{1};
-							}
-						edge from parent node[left,r]{0};
-					}
-				child {node[n]{\textcolor{RoyalBlue}{B,D,E}\\ 50\%}
-						child {node[n] {\textcolor{RoyalBlue}{D,E}\\ 20\%}
-								child {node[n] {\textcolor{RoyalBlue}{D}\\ 14\%\\\textcolor{red}{100}}
-										edge from parent[] node[left,r]{0};
-									}
-								child {node[n] {\textcolor{RoyalBlue}{E}\\ 6\%\\\textcolor{red}{101}}
-										edge from parent[] node[r,right]{1};
-									}
-								edge from parent[] node[left,r]{0};
-							}
-						child {node[n] {\textcolor{RoyalBlue}{B}\\ 30\%\\\textcolor{red}{11}}
-								edge from parent[] node[r,right]{1};
-							}
-						edge from parent node[r,right]{1};
-					};
-			\end{tikzpicture}
-			\caption{Lösungsvorschlag für Teilaufgabe 3}
-		\end{figure}
-	\end{myanswer}
-
 \end{myexercise}
 
-\begin{mychallenge}
-	Schlagen Sie eine Häufigkeitsverteilung für Buchstaben so vor, dass die Strategie der maximalen Balance eindeutig ein Baumdiagramm bestimmt, in dem ein 10-mal häufigerer Buchstabe eine längere Kodierung hat als ein 10-mal seltener vorkommender Buchstabe.
+\begin{mychallenge}\label{ex:sf-gleichstand}
+	Bei der Shannon-Fano-Kodierung darf man bei Gleichstand jede der gleich guten Teilungen wählen. Finden Sie einen Text, bei dem diese Wahl die Länge des kodierten Texts verändert.
 	\begin{myanswer}
-		Ein Beispiel: A -- 1\%, B -- 49\%, C -- 24\%, D -- 16\%, E -- 10\%.
-
-		Die einzige Teilung mit Differenz 0 ist \{A,B\} (50\%) gegen \{C,D,E\} (50\%). \{A,B\} wird in A und B geteilt. Bei \{C,D,E\} hat die Teilung C (24\%) gegen \{D,E\} (26\%) die kleinste Differenz. Bis auf das Vertauschen von links und rechts entsteht also nur ein Baum, zum Beispiel mit der Kodierung
-		\[\text{A} = \texttt{00},\quad \text{B} = \texttt{01},\quad \text{C} = \texttt{10},\quad \text{D} = \texttt{110},\quad \text{E} = \texttt{111}.\]
-		E kommt zehnmal häufiger vor als A, erhält aber 3 Bits statt 2.
+		Ein Beispiel: Ein Text mit 14 Buchstaben enthält A 6-mal und B, C, D, E je 2-mal. A (6) gegen \{B,C,D,E\} (8) und \{A,B\} (8) gegen \{C,D,E\} (6) haben beide die Differenz 2.
+		\begin{itemize}
+			\item A gegen \{B,C,D,E\}: A $=$ \texttt{0}, danach \{B,C\} gegen \{D,E\}, also B, C, D, E mit je 3 Bits. Länge: $6\cdot1 + 8\cdot3 = 30$ Bits.
+			\item \{A,B\} gegen \{C,D,E\}: A $=$ \texttt{00}, B $=$ \texttt{01}, C $=$ \texttt{10}, D $=$ \texttt{110}, E $=$ \texttt{111}. Länge: $6\cdot2 + 2\cdot2 + 2\cdot2 + 2\cdot3 + 2\cdot3 = 32$ Bits.
+		\end{itemize}
 	\end{myanswer}
 \end{mychallenge}
 
@@ -771,70 +446,22 @@ Eine präfixfreie Kodierung lässt sich als Baumdiagramm darstellen (\cref{fig:b
 	\textbf{Problem}: Was passiert bei folgender Verteilung?
 	\begin{table}[H]
 		\centering
-		\begin{tabular}{ccccccc}
-			\textbf{Buchstabe}  & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} \\\midrule
-			Relative Häufigkeit & 49\%       & 1\%        & 25\%       & 8\%        & 9\%        & 8\%
+		\begin{tabular}{cccccc}
+			\textbf{Buchstabe}  & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} \\\midrule
+			Relative Häufigkeit & 42\%       & 15\%       & 15\%       & 15\%       & 13\%
 		\end{tabular}
 	\end{table}
 
-
 	\begin{myanswer}
+		% Gemeinsame Abbildung mit den Folien (Kompression_L02_ShannonFano.tex)
 		\begin{figure}[H]
 			\centering
-			\begin{tikzpicture}
-				[-,>=stealth',
-					level distance=15mm,
-					level 1/.style={sibling distance=60mm},
-					level 2/.style={sibling distance=30mm},
-					level 3/.style={sibling distance=15mm},
-					level 4/.style={sibling distance=15mm},
-					level 5/.style={sibling distance=15mm},
-					leaf/.style={circle, draw},
-					label/.style={red},
-					edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-
-				\usetikzlibrary{shapes}
-				\tikzstyle{n} = [align=center]
-				\tikzstyle{r} = [text=red]
-
-				\node[n]{\textcolor{RoyalBlue}{A,B,C,D,E,F}\\ 100\%}[edge from parent]
-				child {node[n] {\textcolor{RoyalBlue}{A,B}\\ 50\%}
-						child {node[n] {\textcolor{RoyalBlue}{A}\\49\%\\\textcolor{red}{00}}
-								edge from parent[] node[left,r]{0};
-							}
-						child {node[n, draw] {\textcolor{RoyalBlue}{B}\\ 1\%\\\textcolor{red}{01}}
-								edge from parent[] node[r,right]{1};
-							}
-						edge from parent node[left,r]{0};
-					}
-				child {node[n]{\textcolor{RoyalBlue}{C,D,E,F}\\ 50\%}
-						child {node[n] {\textcolor{RoyalBlue}{C}\\ 25\%\\\textcolor{red}{10}}
-								edge from parent[] node[left,r]{0};
-							}
-						child {node[n] {\textcolor{RoyalBlue}{D,E,F}\\ 25\%}
-								child {node[n, draw] {\textcolor{RoyalBlue}{E}\\ 9\%\\\textcolor{red}{110}}
-										edge from parent[] node[left,r]{0};
-									}
-								child {node[n] {\textcolor{RoyalBlue}{D,F}\\ 16\%}
-										child {node[n, draw] {\textcolor{RoyalBlue}{D}\\ 8\%\\\textcolor{red}{1110}}
-												edge from parent[] node[left,r]{0};
-											}
-										child {node[n, draw] {\textcolor{RoyalBlue}{F}\\ 8\%\\\textcolor{red}{1111}}
-												edge from parent[] node[right,r]{1};
-											}
-										edge from parent[] node[r,right]{1};
-									}
-								edge from parent[] node[r,right]{1};
-							}
-						edge from parent node[r,right]{1};
-					};
-			\end{tikzpicture}
+			\input{Grundlagen_Info/04_Kompression/Figures/tikz_sf_problem}
 		\end{figure}
-		Wie wir sehen, wird der resultierende Baum nicht ausgeglichen: während der Buchstabe \enquote{D} (8\% Häufigkeit im Originaltext) beispielsweise mit \enquote{1110} kodiert wird, wird der Buchstabe \enquote{B} (1\% Häufigkeit im Originaltext) mit \enquote{01} kodiert, also mit einer kürzeren Bitfolge. Wie wir allerdings gesehen haben, sollten Buchstaben mit höherer Häufigkeit kürzer kodiert werden, da wir sie ja häufiger kodieren müssen und mit einer kürzeren Kodierungslänge somit insgesamt mehr Speicherplatz sparen.
+		A allein (42\%) gegen \{B,C,D,E\} (58\%) ergibt die Differenz 16, \{A,B\} (57\%) gegen \{C,D,E\} (43\%) nur 14. Deshalb landet A mit B in einer Gruppe und erhält 2 Bits, obwohl A fast die Hälfte des Texts ausmacht. Die mittlere Codelänge beträgt $(0.42+0.15+0.15)\times2 + (0.15+0.13)\times3 = 2.28$ Bit pro Zeichen. Eine Kodierung mit A $=$ \texttt{0} und 3 Bits für alle anderen Buchstaben braucht nur $0.42\times1 + 0.58\times3 = 2.16$ Bit pro Zeichen. Die Shannon-Fano-Kodierung findet also nicht immer die kürzeste präfixfreie Kodierung.
 	\end{myanswer}
-
 \end{myexercise}
+
 \subsection{Bottom-Up-Ansatz: Huffman-Kodierung}\label{sec:huffman}
 
 Idee:
@@ -842,299 +469,33 @@ Idee:
 	\item Jeder Buchstabe wird als Graph mit einem Knoten (=Baum mit einem Blatt) betrachtet. Die Häufigkeit jedes Buchstabens wird neben dem Blatt notiert. Wir wollen nun die Buchstaben zu Teilbäumen verbinden, bis wir einen einzigen Baum haben.
 	      \begin{figure}[H]
 		      \centering
-		      \begin{tikzpicture}[background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-			      \tikzstyle{n} = [text width=1cm,align=center, draw, shape=circle]
-			      \node[circle,draw, label={[align=center]below:\textcolor{RoyalBlue}{A}\\49\%}, ](a){};
-			      \node[circle,draw, label={[align=center]below:\textcolor{RoyalBlue}{B}\\ 1\%}, right of=a](b){};
-			      \node[circle,draw, label={[align=center]below:\textcolor{RoyalBlue}{C}\\ 25\%}, right of=b](c){};
-			      \node[circle,draw, label={[align=center]below:\textcolor{RoyalBlue}{D}\\ 8\%}, right of=c](d){};
-			      \node[circle,draw, label={[align=center]below:\textcolor{RoyalBlue}{E}\\ 9\%}, right of=d](e){};
-			      \node[circle,draw, label={[align=center]below:\textcolor{RoyalBlue}{F}\\ 8\%}, right of=e](f){};
-		      \end{tikzpicture}
+		      \renewcommand{\abbildungsschritt}{1}\abbildungkompakttrue%
+		      \resizebox{.7\textwidth}{!}{\input{Grundlagen_Info/04_Kompression/Figures/tikz_huffman_beispiel}}
 		      \caption{Beispiel-Häufigkeiten von Buchstaben}
 		      \label{fig:exFreqHuffman}
 	      \end{figure}
 	\item In einer Schleife: Wir schauen alle isolierten Blätter und Wurzeln von Teilbäumen an. Die beiden Knoten mit den kleinsten Prozentzahlen werden miteinander verbunden. Die neue Wurzel wird markiert mit dem Prozentsatz beider Knoten.
 	      \begin{figure}[H]
 		      \centering
-		      \begin{tikzpicture}[-,>=stealth',
-				      level distance=12mm,
-				      level 1/.style={sibling distance=15mm},
-				      level 2/.style={sibling distance=30mm},
-				      level 3/.style={sibling distance=15mm},
-				      level 4/.style={sibling distance=15mm},
-				      level 5/.style={sibling distance=15mm},
-				      leaf/.style={circle, draw},
-				      edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-
-			      \usetikzlibrary{shapes}
-			      \tikzstyle{n} = [align=center]
-			      \tikzstyle{r} = [text=red]
-
-			      \node[n]{\textcolor{RoyalBlue}{B,D}\\ 9\%}[edge from parent]
-			      child {node[n] {\textcolor{RoyalBlue}{B}\\ 1\%}
-					      edge from parent node[left,r]{};
-				      }
-			      child {node[n]{\textcolor{RoyalBlue}{D}\\ 8\%}
-					      edge from parent node[r,right]{};
-				      };
-		      \end{tikzpicture}
+		      \renewcommand{\abbildungsschritt}{2}\abbildungkompakttrue%
+		      \resizebox{.7\textwidth}{!}{\input{Grundlagen_Info/04_Kompression/Figures/tikz_huffman_beispiel}}
 		      \caption{Erster Schritt im Huffman-Kodierungs-Algorithmus}
 	      \end{figure}
 	\item Haben mehrere Knoten dieselbe kleinste Häufigkeit, darf man frei wählen: Die Länge des kodierten Texts ist bei jeder Wahl gleich. Wir verwenden die Konvention, den Teilbaum mit der geringsten Tiefe zu nehmen. So bleibt der Baum möglichst flach, und die längsten Codewörter werden nicht unnötig lang. Ganz eindeutig wird der Baum dadurch nicht: Im ersten Schritt darf B (1\%) mit D oder mit F verbunden werden, denn beide haben 8\% und sind einzelne Blätter.
 \end{itemize}
 \textbf{Welche Knoten werden als nächstes miteinander verbunden?}
 
+% Gemeinsame Abbildung mit den Folien (Kompression_L03_Huffman.tex)
 \begin{figure}[H]
 	\centering
-	\begin{subfigure}{.45\textwidth}
-		\begin{tikzpicture}[-,>=stealth',
-				level distance=12mm,
-				level 1/.style={sibling distance=15mm},
-				level 2/.style={sibling distance=30mm},
-				level 3/.style={sibling distance=15mm},
-				level 4/.style={sibling distance=15mm},
-				level 5/.style={sibling distance=15mm},
-				leaf/.style={circle, draw},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-
-			\usetikzlibrary{shapes}
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-
-			\node[n]{\textcolor{RoyalBlue}{B,D}\\ 9\%}[edge from parent]
-			child {node[n] (b){\textcolor{RoyalBlue}{B}\\ 1\%}
-					edge from parent node[left,r]{};
-				}
-			child {node[n]{\textcolor{RoyalBlue}{D}\\ 8\%}
-					edge from parent node[r,right]{};
-				};
-			\node[n, left of=b](e){\textcolor{RoyalBlue}{E}\\ 9\%};
-			\node[n, left of=e](f){\textcolor{RoyalBlue}{F}\\8\%};
-			\node[n, left of=f](c){\textcolor{RoyalBlue}{C}\\ 25\%};
-			\node[n, left of=c](a){\textcolor{RoyalBlue}{A}\\49\%};
-		\end{tikzpicture}
-		\caption{Schritt 1}
-	\end{subfigure}\hfill
-	\begin{subfigure}{.45\textwidth}
-		\begin{tikzpicture}[-,>=stealth',
-				level distance=15mm,
-				level 1/.style={sibling distance=15mm},
-				level 2/.style={sibling distance=30mm},
-				level 3/.style={sibling distance=15mm},
-				level 4/.style={sibling distance=15mm},
-				level 5/.style={sibling distance=15mm},
-				leaf/.style={circle, draw},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-
-			\usetikzlibrary{shapes}
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-
-			\node(bd)[n]{\textcolor{RoyalBlue}{B,D}\\ 9\%}[edge from parent]
-			child {node(b)[n] {\textcolor{RoyalBlue}{B}\\ 1\%}
-					edge from parent node[left,r]{} ;
-				}
-			child {node[n]{\textcolor{RoyalBlue}{D}\\ 8\%}
-					edge from parent node[r,right]{};
-				};
-			\node(ef)[n, left of=bd,xshift=-15mm]{\textcolor{RoyalBlue}{E,F}\\ 17\%}[edge from parent]
-			child {node(f)[n] {\textcolor{RoyalBlue}{F}\\ 8\%}
-					edge from parent node[left,r]{} ;
-				}
-			child {node[n]{\textcolor{RoyalBlue}{E}\\ 9\%}
-					edge from parent node[r,right]{};
-				};
-			\node[n, left of=f](c){\textcolor{RoyalBlue}{C}\\ 25\%};
-			\node[n, left of=c](a){\textcolor{RoyalBlue}{A}\\49\%};
-		\end{tikzpicture}
-		\caption{Schritt 2}
-	\end{subfigure}\hfill
-	\begin{subfigure}{.49\textwidth}
-		\begin{tikzpicture}[-,>=stealth',
-				level distance=15mm,
-				level 1/.style={sibling distance=30mm},
-				level 2/.style={sibling distance=15mm},
-				level 3/.style={sibling distance=15mm},
-				level 4/.style={sibling distance=15mm},
-				level 5/.style={sibling distance=15mm},
-				leaf/.style={circle, draw},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-			\usetikzlibrary{shapes}
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-
-			\node(febd)[n]{\textcolor{RoyalBlue}{F,E,B,D}\\ 26\%}[edge from parent]
-			child{node(ef)[n]{\textcolor{RoyalBlue}{E,F}\\ 17\%}
-					child {node(f)[n] {\textcolor{RoyalBlue}{F}\\ 8\%}
-							edge from parent node[left,r]{} ;
-						}
-					child {node[n]{\textcolor{RoyalBlue}{E}\\ 9\%}
-							edge from parent node[r,right]{};
-						}
-					edge from parent node[r,right]{};
-				}
-			child{node(bd)[n]{\textcolor{RoyalBlue}{B,D}\\ 9\%}
-					child {node(b)[n] {\textcolor{RoyalBlue}{B}\\ 1\%}
-							edge from parent node[left,r]{} ;
-						}
-					child {node[n]{\textcolor{RoyalBlue}{D}\\ 8\%}
-							edge from parent node[r,right]{};
-						}
-					edge from parent node[r,left]{};
-				};
-			\node[n, left of=f](c){\textcolor{RoyalBlue}{C}\\ 25\%};
-			\node[n, left of=c](a){\textcolor{RoyalBlue}{A}\\49\%};
-		\end{tikzpicture}
-		\caption{Schritt 3}
-	\end{subfigure}
-	\begin{subfigure}{.49\textwidth}
-		\begin{tikzpicture}[-,>=stealth',
-				level distance=15mm,
-				level 1/.style={sibling distance=20mm},
-				level 2/.style={sibling distance=30mm},
-				level 3/.style={sibling distance=15mm},
-				level 4/.style={sibling distance=15mm},
-				level 5/.style={sibling distance=15mm},
-				leaf/.style={circle, draw},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-			\usetikzlibrary{shapes}
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-
-			\node(cfebd)[n]{\textcolor{RoyalBlue}{C,F,E,B,D}\\ 51\%}[edge from parent]
-			child{node(c)[n]{\textcolor{RoyalBlue}{C}\\ 25\%}
-					edge from parent node[left,r]{} ;
-				}
-			child{node(febd)[n]{\textcolor{RoyalBlue}{F,E,B,D}\\ 26\%}
-					child{node(ef)[n]{\textcolor{RoyalBlue}{E,F}\\ 17\%}
-							child {node(f)[n] {\textcolor{RoyalBlue}{F}\\ 8\%}
-									edge from parent node[left,r]{} ;
-								}
-							child {node[n]{\textcolor{RoyalBlue}{E}\\ 9\%}
-									edge from parent node[r,right]{};
-								}
-							edge from parent node[r,right]{};
-						}
-					child{node(bd)[n]{\textcolor{RoyalBlue}{B,D}\\ 9\%}
-							child {node(b)[n] {\textcolor{RoyalBlue}{B}\\ 1\%}
-									edge from parent node[left,r]{} ;
-								}
-							child {node[n]{\textcolor{RoyalBlue}{D}\\ 8\%}
-									edge from parent node[r,right]{};
-								}
-							edge from parent node[r,left]{};
-						}
-					edge from parent node[right,r]{};
-				};
-			\node[n, left=5mm of f](a){\textcolor{RoyalBlue}{A}\\49\%};
-		\end{tikzpicture}
-		\caption{Schritt 4}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}{.49\textwidth}
-		\begin{tikzpicture}[-,>=stealth',
-				level distance=15mm,
-				level 1/.style={sibling distance=20mm},
-				level 2/.style={sibling distance=20mm},
-				level 3/.style={sibling distance=30mm},
-				level 4/.style={sibling distance=15mm},
-				level 5/.style={sibling distance=15mm},
-				leaf/.style={circle, draw},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-			\usetikzlibrary{shapes}
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-
-			\node(acebd)[n]{\textcolor{RoyalBlue}{A,C,F,E,B,D}\\ 100\%}[edge from parent]
-			child{node(a)[n]{\textcolor{RoyalBlue}{A}\\49\%}
-					edge from parent node[left,r]{} ;
-				}
-			child{node(cfebd)[n]{\textcolor{RoyalBlue}{C,F,E,B,D}\\ 51\%}
-					child{node(c)[n]{\textcolor{RoyalBlue}{C}\\ 25\%}
-							edge from parent node[left,r]{} ;
-						}
-					child{node(febd)[n]{\textcolor{RoyalBlue}{F,E,B,D}\\ 26\%}
-							child{node(ef)[n]{\textcolor{RoyalBlue}{E,F}\\ 17\%}
-									child {node(f)[n] {\textcolor{RoyalBlue}{F}\\ 8\%}
-											edge from parent node[left,r]{} ;
-										}
-									child {node[n]{\textcolor{RoyalBlue}{E}\\ 9\%}
-											edge from parent node[r,right]{};
-										}
-									edge from parent node[r,right]{};
-								}
-							child{node(bd)[n]{\textcolor{RoyalBlue}{B,D}\\ 9\%}
-									child {node(b)[n] {\textcolor{RoyalBlue}{B}\\ 1\%}
-											edge from parent node[left,r]{} ;
-										}
-									child {node[n]{\textcolor{RoyalBlue}{D}\\ 8\%}
-											edge from parent node[r,right]{};
-										}
-									edge from parent node[r,left]{};
-								}
-							edge from parent node[right,r]{};
-						}
-					edge from parent node[right,r]{};
-				};
-		\end{tikzpicture}
-		\caption{Schritt 5}
-	\end{subfigure}\hfill
-	\begin{subfigure}{.49\textwidth}
-		\begin{tikzpicture}[-,>=stealth',
-				level distance=15mm,
-				level 1/.style={sibling distance=20mm},
-				level 2/.style={sibling distance=20mm},
-				level 3/.style={sibling distance=30mm},
-				level 4/.style={sibling distance=15mm},
-				level 5/.style={sibling distance=15mm},
-				leaf/.style={circle, draw},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-
-			\usetikzlibrary{shapes}
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-
-			\node(acebd)[n]{\textcolor{RoyalBlue}{A,C,F,E,B,D}\\ 100\%}[edge from parent]
-			child{node(a)[n]{\textcolor{RoyalBlue}{A}\\49\%\\\textcolor{red}{0}}
-					edge from parent node[left,r]{0} ;
-				}
-			child{node(cfebd)[n]{\textcolor{RoyalBlue}{C,F,E,B,D}\\ 51\%}
-					child{node(c)[n]{\textcolor{RoyalBlue}{C}\\ 25\%\\\textcolor{red}{10}}
-							edge from parent node[left,r]{0} ;
-						}
-					child{node(febd)[n]{\textcolor{RoyalBlue}{F,E,B,D}\\ 26\%}
-							child{node(ef)[n]{\textcolor{RoyalBlue}{E,F}\\ 17\%}
-									child {node(f)[n] {\textcolor{RoyalBlue}{F}\\ 8\%\\\textcolor{red}{1100}}
-											edge from parent node[left,r]{0} ;
-										}
-									child {node[n]{\textcolor{RoyalBlue}{E}\\ 9\%\\\textcolor{red}{1101}}
-											edge from parent node[r,right]{1};
-										}
-									edge from parent node[r,left]{0};
-								}
-							child{node(bd)[n]{\textcolor{RoyalBlue}{B,D}\\ 9\%}
-									child {node(b)[n] {\textcolor{RoyalBlue}{B}\\ 1\%\\\textcolor{red}{1110}}
-											edge from parent node[left,r]{0} ;
-										}
-									child {node[n]{\textcolor{RoyalBlue}{D}\\ 8\%\\\textcolor{red}{1111}}
-											edge from parent node[r,right]{1};
-										}
-									edge from parent node[r,right]{1};
-								}
-							edge from parent node[right,r]{1};
-						}
-					edge from parent node[right,r]{1};
-				};
-		\end{tikzpicture}
-		\caption{Schritt 6 (Kodierung)}
-	\end{subfigure}
+	\foreach \k/\titel in {2/Schritt 1, 3/Schritt 2, 4/Schritt 3, 5/Schritt 4, 6/Schritt 5, 7/Schritt 6 (Kodierung)} {%
+			\begin{subfigure}{.32\textwidth}
+				\centering
+				\renewcommand{\abbildungsschritt}{\k}\abbildungkompaktfalse%
+				\resizebox{\linewidth}{!}{\input{Grundlagen_Info/04_Kompression/Figures/tikz_huffman_beispiel}}
+				\caption{\titel}
+			\end{subfigure}\hfill
+		}
 	\caption{Schritt-für-Schritt-Erstellung des Baumdiagramms für \cref{fig:exFreqHuffman} mit der \tib{Huffman}-Kodierung}
 	\label{fig:huffman-schritte}
 \end{figure}
@@ -1151,14 +512,20 @@ Idee:
 Um Kodierungen zu vergleichen, berechnet man die \tib{mittlere Codelänge} in Bit pro Zeichen: Man multipliziert die Länge jedes Codeworts mit der relativen Häufigkeit seines Buchstabens und addiert diese Produkte. Für die Verteilung aus \cref{fig:exFreqHuffman} ergibt sich:
 \begin{itemize}
 	\item Huffman-Kodierung (\cref{fig:huffman-schritte}): $0.49\times1 + 0.25\times2 + (0.08+0.09+0.01+0.08)\times4 = 2.03$ Bit pro Zeichen
-	\item Maximale Balance (Lösung zu \cref{ex:problem}): $(0.49+0.01+0.25)\times2 + 0.09\times3 + (0.08+0.08)\times4 = 2.41$ Bit pro Zeichen
+	\item Shannon-Fano-Kodierung: A $=$ \texttt{0}, C $=$ \texttt{10}, E $=$ \texttt{110}, D $=$ \texttt{1110}, F $=$ \texttt{11110}, B $=$ \texttt{11111}, also $0.49\times1 + 0.25\times2 + 0.09\times3 + 0.08\times4 + (0.08+0.01)\times5 = 2.03$ Bit pro Zeichen
 	\item Kodierung mit fester Länge: Für sechs Buchstaben braucht jeder Buchstabe 3 Bits, also 3 Bit pro Zeichen.
 \end{itemize}
-Ein Text mit 1000 Zeichen braucht mit Huffman also rund 2030 Bits, mit der maximalen Balance rund 2410 Bits und mit fester Länge 3000 Bits.
+Hier sind Huffman und Shannon-Fano gleich gut. Bei der Verteilung aus \cref{ex:problem} (A 42\%, B, C, D je 15\%, E 13\%) verbindet Huffman zuerst E mit D, dann B mit C, dann die beiden Teilbäume und zuletzt A mit dem Rest. A erhält \texttt{0}, alle anderen Buchstaben 3 Bits:
+\begin{itemize}
+	\item Huffman-Kodierung: $0.42\times1 + 0.58\times3 = 2.16$ Bit pro Zeichen
+	\item Shannon-Fano-Kodierung (Lösung zu \cref{ex:problem}): $(0.42+0.15+0.15)\times2 + (0.15+0.13)\times3 = 2.28$ Bit pro Zeichen
+	\item Kodierung mit fester Länge: Für fünf Buchstaben braucht jeder Buchstabe 3 Bits, also 3 Bit pro Zeichen.
+\end{itemize}
+Ein Text mit 1000 Zeichen braucht mit Huffman also rund 2160 Bits, mit Shannon-Fano rund 2280 Bits und mit fester Länge 3000 Bits.
 
 Als Fazit kann Folgendes festgehalten werden:
 \begin{itemize}
-	\item Strategie der \textbf{maximalen Balance}: \textit{top-down}-Ansatz (von Wurzel zu Blättern), kann zu suboptimalen Kodierungen führen
+	\item \textbf{Shannon-Fano-Kodierung}: \textit{top-down}-Ansatz (von Wurzel zu Blättern), oft gleich gut wie Huffman, kann aber zu suboptimalen Kodierungen führen
 	\item \textbf{Huffman-Kodierung}: \textit{bottom-up}-Ansatz (von Blättern zur Wurzel), garantiert die kürzestmögliche Gesamtlänge des kodierten Texts (unter allen präfixfreien Kodierungen einzelner Buchstaben)
 \end{itemize}
 
@@ -1167,62 +534,62 @@ Als Fazit kann Folgendes festgehalten werden:
 	\begin{itemize}
 		\item A - 25\%, B - 25\%, C - 13\%, D - 12\%, E - 6\%, F - 7\%, G - 6\%, H - 6\%
 		\item A - 15\%, B - 15\%, C - 15\%, D - 15\%, E - 15\%, F - 15\%, G - 10\%
-		\item A - 45\%, B - 15\%, C - 7\%, D - 7\%, E - 6\%, F - 10\%, G - 10\%
-		\item A - 33\%, B - 18\%, C - 18\%, D - 17\%, E - 4\%, F - 4\%, G - 3\%, H - 3\%
+		\item A - 41\%, B - 17\%, C - 16\%, D - 16\%, E - 10\%
+		\item A - 42\%, B - 14\%, C - 14\%, D - 14\%, E - 14\%, F - 2\%
 	\end{itemize}
 	Vergleichen Sie in der Klasse die entstandenen präfixfreien Kodierungen. Die Lösungen
 	zur jeweiligen Häufigkeitsverteilung dürfen sich unterscheiden. Wo liegen die Unterschiede
 	und was haben die unterschiedlichen Lösungen immer gemeinsam?
 
-	Bei welchen der vier Häufigkeitsverteilungen der Buchstaben werden Sie mit der Strategie
-	der maximalen Balance gleich gute präfixfreie Kodierungen der Buchstaben erhalten wie mit der Huffman-Strategie und bei welchen nicht?
+	Bei welchen der vier Häufigkeitsverteilungen der Buchstaben werden Sie mit der Shannon-Fano-Kodierung
+	gleich gute präfixfreie Kodierungen der Buchstaben erhalten wie mit der Huffman-Strategie und bei welchen nicht?
 	Vergleichen Sie dazu die mittleren Codelängen.
 	\begin{myanswer}
-		Eine mögliche Lösung pro Verteilung, jeweils mit einer Kodierung der maximalen Balance zum Vergleich:
+		Eine mögliche Lösung pro Verteilung, jeweils mit einer Shannon-Fano-Kodierung zum Vergleich:
 		\begin{center}
 			\small
 			\begin{tabular}{lcccccccc}
 				\textbf{Verteilung 1} & A & B & C & D & E & F & G & H \\\midrule
 				Häufigkeit & 25\% & 25\% & 13\% & 12\% & 6\% & 7\% & 6\% & 6\% \\
 				Huffman & \texttt{01} & \texttt{10} & \texttt{110} & \texttt{000} & \texttt{0010} & \texttt{1111} & \texttt{0011} & \texttt{1110} \\
-				Maximale Balance & \texttt{00} & \texttt{01} & \texttt{100} & \texttt{101} & \texttt{1100} & \texttt{1101} & \texttt{1110} & \texttt{1111}
+				Shannon-Fano & \texttt{00} & \texttt{01} & \texttt{100} & \texttt{101} & \texttt{1101} & \texttt{1100} & \texttt{1110} & \texttt{1111}
 			\end{tabular}
 		\end{center}
-		Mittlere Codelänge: Huffman 2.75, maximale Balance 2.75 Bit pro Zeichen.
+		Mittlere Codelänge: Huffman 2.75, Shannon-Fano 2.75 Bit pro Zeichen.
 		\begin{center}
 			\small
 			\begin{tabular}{lccccccc}
 				\textbf{Verteilung 2} & A & B & C & D & E & F & G \\\midrule
 				Häufigkeit & 15\% & 15\% & 15\% & 15\% & 15\% & 15\% & 10\% \\
 				Huffman & \texttt{011} & \texttt{100} & \texttt{101} & \texttt{110} & \texttt{111} & \texttt{00} & \texttt{010} \\
-				Maximale Balance & \texttt{00} & \texttt{010} & \texttt{011} & \texttt{100} & \texttt{101} & \texttt{110} & \texttt{111}
+				Shannon-Fano & \texttt{00} & \texttt{010} & \texttt{011} & \texttt{100} & \texttt{101} & \texttt{110} & \texttt{111}
 			\end{tabular}
 		\end{center}
-		Mittlere Codelänge: Huffman 2.85, maximale Balance 2.85 Bit pro Zeichen.
+		Mittlere Codelänge: Huffman 2.85, Shannon-Fano 2.85 Bit pro Zeichen.
 		\begin{center}
 			\small
-			\begin{tabular}{lccccccc}
-				\textbf{Verteilung 3} & A & B & C & D & E & F & G \\\midrule
-				Häufigkeit & 45\% & 15\% & 7\% & 7\% & 6\% & 10\% & 10\% \\
-				Huffman & \texttt{0} & \texttt{110} & \texttt{1011} & \texttt{1110} & \texttt{1010} & \texttt{1111} & \texttt{100} \\
-				Maximale Balance & \texttt{00} & \texttt{100} & \texttt{1100} & \texttt{1101} & \texttt{01} & \texttt{101} & \texttt{111}
+			\begin{tabular}{lccccc}
+				\textbf{Verteilung 3} & A & B & C & D & E \\\midrule
+				Häufigkeit & 41\% & 17\% & 16\% & 16\% & 10\% \\
+				Huffman & \texttt{0} & \texttt{111} & \texttt{101} & \texttt{110} & \texttt{100} \\
+				Shannon-Fano & \texttt{00} & \texttt{01} & \texttt{10} & \texttt{110} & \texttt{111}
 			\end{tabular}
 		\end{center}
-		Mittlere Codelänge: Huffman 2.40, maximale Balance 2.63 Bit pro Zeichen.
+		Mittlere Codelänge: Huffman 2.18, Shannon-Fano 2.26 Bit pro Zeichen.
 		\begin{center}
 			\small
-			\begin{tabular}{lcccccccc}
-				\textbf{Verteilung 4} & A & B & C & D & E & F & G & H \\\midrule
-				Häufigkeit & 33\% & 18\% & 18\% & 17\% & 4\% & 4\% & 3\% & 3\% \\
-				Huffman & \texttt{11} & \texttt{00} & \texttt{01} & \texttt{101} & \texttt{10010} & \texttt{10011} & \texttt{10000} & \texttt{10001} \\
-				Maximale Balance & \texttt{00} & \texttt{100} & \texttt{110} & \texttt{01} & \texttt{1010} & \texttt{1110} & \texttt{1011} & \texttt{1111}
+			\begin{tabular}{lcccccc}
+				\textbf{Verteilung 4} & A & B & C & D & E & F \\\midrule
+				Häufigkeit & 42\% & 14\% & 14\% & 14\% & 14\% & 2\% \\
+				Huffman & \texttt{0} & \texttt{1111} & \texttt{100} & \texttt{101} & \texttt{110} & \texttt{1110} \\
+				Shannon-Fano & \texttt{00} & \texttt{01} & \texttt{100} & \texttt{101} & \texttt{110} & \texttt{111}
 			\end{tabular}
 		\end{center}
-		Mittlere Codelänge: Huffman 2.59, maximale Balance 2.64 Bit pro Zeichen.
+		Mittlere Codelänge: Huffman 2.32, Shannon-Fano 2.44 Bit pro Zeichen.
 
 		Die Lösungen unterscheiden sich darin, welcher Ast die 0 und welcher die 1 erhält und wie bei gleichen Häufigkeiten gewählt wird. Dadurch ändern sich die Codewörter und manchmal auch die Längen einzelner Codewörter. Gemeinsam ist allen Huffman-Lösungen einer Verteilung die mittlere Codelänge und damit die Länge des kodierten Texts.
 
-		Bei den Verteilungen 1 und 2 ist die maximale Balance gleich gut wie Huffman (2.75 bzw. 2.85 Bit pro Zeichen). Bei den Verteilungen 3 und 4 ist sie schlechter (2.63 statt 2.40 bzw. 2.64 statt 2.59 Bit pro Zeichen).
+		Bei den Verteilungen 1 und 2 ist Shannon-Fano gleich gut wie Huffman (2.75 bzw. 2.85 Bit pro Zeichen). Bei den Verteilungen 3 und 4 ist Shannon-Fano schlechter (2.26 statt 2.18 bzw. 2.44 statt 2.32 Bit pro Zeichen). Wie in \cref{ex:problem} erhält der häufigste Buchstabe A bei Shannon-Fano 2 Bits statt 1 Bit.
 	\end{myanswer}
 \end{myexercise}
 
@@ -1305,19 +672,7 @@ ZIP, gzip und PNG verwenden das Verfahren \tib{DEFLATE}. Es verbindet die beiden
 
 \begin{figure}[H]
 	\centering
-	\begin{tikzpicture}[node distance=.8cm,
-			stufe/.style={draw, rounded corners, minimum height=.8cm, font=\bfseries},
-			daten/.style={align=center, font=\small}]
-		\node[daten] (text) {Text};
-		\node[stufe, right=of text] (lz) {LZ77};
-		\node[daten, right=of lz] (paare) {Zeichen\\und Paare};
-		\node[stufe, right=of paare] (huff) {Huffman};
-		\node[daten, right=of huff] (bits) {Bits};
-		\draw[->] (text) -- (lz);
-		\draw[->] (lz) -- (paare);
-		\draw[->] (paare) -- (huff);
-		\draw[->] (huff) -- (bits);
-	\end{tikzpicture}
+	\input{Grundlagen_Info/04_Kompression/Figures/tikz_deflate_ablauf}
 	\caption{DEFLATE in zwei Stufen}
 	\label{fig:deflate}
 \end{figure}
@@ -1333,38 +688,12 @@ Eine ZIP-Datei ist zudem ein Container. Für jede enthaltene Datei speichert sie
 
 	\textbf{Feste Codelänge.} Der Text hat 5 verschiedene Zeichen (H, A, L, O, \textvisiblespace). 2 Bits reichen nur für 4 Zeichen, 3 Bits für $2^3 = 8$. Das ergibt $17 \cdot 3 = 51$ Bits.
 
-	\textbf{Maximale Balance.} Die Häufigkeiten sind L~6, H~3, A~3, O~3, \textvisiblespace~2. Die Teilung \{L,H\} (9) gegen \{A,O,\textvisiblespace\} (8) ergibt L~\texttt{00}, H~\texttt{01}, A~\texttt{10}, O~\texttt{110}, \textvisiblespace~\texttt{111} und $6\cdot2 + 3\cdot2 + 3\cdot2 + 3\cdot3 + 2\cdot3 = 39$ Bits. Die Teilung \{L,\textvisiblespace\} (8) gegen \{H,A,O\} (9) hat dieselbe Differenz und ergibt 40 Bits.
+	\textbf{Shannon-Fano.} Die Häufigkeiten, absteigend sortiert, sind L~6, H~3, A~3, O~3, \textvisiblespace~2. Die Teilung nach H, also \{L,H\} (9) gegen \{A,O,\textvisiblespace\} (8), hat die kleinste Differenz und ergibt L~\texttt{00}, H~\texttt{01}, A~\texttt{10}, O~\texttt{110}, \textvisiblespace~\texttt{111} und $6\cdot2 + 3\cdot2 + 3\cdot2 + 3\cdot3 + 2\cdot3 = 39$ Bits.
 
 	\textbf{Nur Huffman.} Huffman verbindet zuerst \textvisiblespace{} mit H (5, bei Gleichstand von H, A und O freie Wahl), dann A mit O (6), dann \{\textvisiblespace,H\} mit L (11, L hat bei Gleichstand mit \{A,O\} die geringere Tiefe) und am Schluss die beiden Teilbäume (\cref{fig:huffman-hallo}). Das ergibt A~\texttt{00}, O~\texttt{01}, L~\texttt{11}, \textvisiblespace~\texttt{100}, H~\texttt{101} und $3\cdot2 + 3\cdot2 + 6\cdot2 + 2\cdot3 + 3\cdot3 = 39$ Bits.
 	\begin{figure}[H]
 		\centering
-		\begin{tikzpicture}[-,>=stealth',
-				level distance=15mm,
-				level 1/.style={sibling distance=60mm},
-				level 2/.style={sibling distance=30mm},
-				level 3/.style={sibling distance=15mm},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},
-				background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-			\node[n]{\textcolor{RoyalBlue}{A,O,\textvisiblespace,H,L}\\ 17}
-			child {node[n] {\textcolor{RoyalBlue}{A,O}\\ 6}
-				child {node[n] {\textcolor{RoyalBlue}{A}\\ 3\\\textcolor{red}{00}}
-					edge from parent node[left,r]{0}}
-				child {node[n] {\textcolor{RoyalBlue}{O}\\ 3\\\textcolor{red}{01}}
-					edge from parent node[right,r]{1}}
-				edge from parent node[left,r]{0}}
-			child {node[n] {\textcolor{RoyalBlue}{\textvisiblespace,H,L}\\ 11}
-				child {node[n] {\textcolor{RoyalBlue}{\textvisiblespace,H}\\ 5}
-					child {node[n] {\textcolor{RoyalBlue}{\textvisiblespace}\\ 2\\\textcolor{red}{100}}
-						edge from parent node[left,r]{0}}
-					child {node[n] {\textcolor{RoyalBlue}{H}\\ 3\\\textcolor{red}{101}}
-						edge from parent node[right,r]{1}}
-					edge from parent node[left,r]{0}}
-				child {node[n] {\textcolor{RoyalBlue}{L}\\ 6\\\textcolor{red}{11}}
-					edge from parent node[right,r]{1}}
-				edge from parent node[right,r]{1}};
-		\end{tikzpicture}
+		\input{Grundlagen_Info/04_Kompression/Figures/tikz_huffman_hallo}
 		\caption{Huffman-Baum für \texttt{HALLO HALLO HALLO}}
 		\label{fig:huffman-hallo}
 	\end{figure}
@@ -1377,37 +706,7 @@ Eine ZIP-Datei ist zudem ein Container. Für jede enthaltene Datei speichert sie
 	\textbf{DEFLATE, Stufe 2: Huffman.} Das Paar zählt als eigener Baustein \texttt{P}. Hinter seinem Codewort folgen Abstand und Länge mit je 5 Bits (5 Bits reichen für Zahlen bis 31; echtes DEFLATE kodiert auch diese Zahlen mit Huffman). Die 7 Bausteine haben die Häufigkeiten L~2 und H, A, O, \textvisiblespace, P je 1. Der Huffman-Algorithmus verbindet zuerst H mit A und O mit \textvisiblespace, dann P mit L (bei Gleichstand nach der geringsten Tiefe) und am Schluss die beiden Teilbäume (\cref{fig:deflate-hallo}).
 	\begin{figure}[H]
 		\centering
-		\begin{tikzpicture}[-,>=stealth',
-				level distance=15mm,
-				level 1/.style={sibling distance=60mm},
-				level 2/.style={sibling distance=30mm},
-				level 3/.style={sibling distance=15mm},
-				edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},
-				background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-			\tikzstyle{n} = [align=center]
-			\tikzstyle{r} = [text=red]
-			\node[n]{\textcolor{RoyalBlue}{P,L,H,A,O,\textvisiblespace}\\ 7}
-			child {node[n] {\textcolor{RoyalBlue}{P,L}\\ 3}
-				child {node[n] {\textcolor{RoyalBlue}{P}\\ 1\\\textcolor{red}{00}}
-					edge from parent node[left,r]{0}}
-				child {node[n] {\textcolor{RoyalBlue}{L}\\ 2\\\textcolor{red}{01}}
-					edge from parent node[right,r]{1}}
-				edge from parent node[left,r]{0}}
-			child {node[n] {\textcolor{RoyalBlue}{H,A,O,\textvisiblespace}\\ 4}
-				child {node[n] {\textcolor{RoyalBlue}{H,A}\\ 2}
-					child {node[n] {\textcolor{RoyalBlue}{H}\\ 1\\\textcolor{red}{100}}
-						edge from parent node[left,r]{0}}
-					child {node[n] {\textcolor{RoyalBlue}{A}\\ 1\\\textcolor{red}{101}}
-						edge from parent node[right,r]{1}}
-					edge from parent node[left,r]{0}}
-				child {node[n] {\textcolor{RoyalBlue}{O,\textvisiblespace}\\ 2}
-					child {node[n] {\textcolor{RoyalBlue}{O}\\ 1\\\textcolor{red}{110}}
-						edge from parent node[left,r]{0}}
-					child {node[n] {\textcolor{RoyalBlue}{\textvisiblespace}\\ 1\\\textcolor{red}{111}}
-						edge from parent node[right,r]{1}}
-					edge from parent node[right,r]{1}}
-				edge from parent node[right,r]{1}};
-		\end{tikzpicture}
+		\input{Grundlagen_Info/04_Kompression/Figures/tikz_deflate_hallo}
 		\caption{Huffman-Baum der DEFLATE-Bausteine für \texttt{HALLO HALLO HALLO}}
 		\label{fig:deflate-hallo}
 	\end{figure}
@@ -1433,7 +732,7 @@ Eine ZIP-Datei ist zudem ein Container. Für jede enthaltene Datei speichert sie
 			\textbf{Verfahren} & \textbf{Bits} & \textbf{Ersparnis} \\\midrule
 			(8 Bits pro Zeichen) & (136) & \\
 			Feste Codelänge (3 Bits) & 51 & 0\% \\
-			Maximale Balance & 39 & 23.5\% \\
+			Shannon-Fano & 39 & 23.5\% \\
 			Huffman & 39 & 23.5\% \\
 			DEFLATE (LZ77 und Huffman) & 28 & 45.1\%
 		\end{tabular}
@@ -1447,7 +746,7 @@ Eine ZIP-Datei ist zudem ein Container. Für jede enthaltene Datei speichert sie
 	\begin{aenum}
 		\item Wie viele Bits braucht der Text, wenn jedes Zeichen mit 8 Bits gespeichert wird?
 		\item Wie viele Bits braucht er mit einer Kodierung fester Codelänge?
-		\item Bestimmen Sie die Häufigkeiten der Zeichen. Zeichnen Sie das Baumdiagramm der maximalen Balance, geben Sie die Codewörter an und berechnen Sie die Anzahl Bits.
+		\item Bestimmen Sie die Häufigkeiten der Zeichen. Zeichnen Sie das Baumdiagramm der Shannon-Fano-Kodierung, geben Sie die Codewörter an und berechnen Sie die Anzahl Bits.
 		\item Zeichnen Sie den Huffman-Baum, geben Sie die Codewörter an und berechnen Sie die Anzahl Bits.
 		\item Kodieren Sie den Text mit LZ77.
 		\item Wie in DEFLATE nehmen Sie das Paar als zusätzlichen Baustein \texttt{P} auf. Zeichnen Sie den Huffman-Baum der Bausteine. Hinter dem Codewort von \texttt{P} folgen Abstand und Länge mit je 5 Bits. Berechnen Sie die Anzahl Bits.
@@ -1457,53 +756,49 @@ Eine ZIP-Datei ist zudem ein Container. Für jede enthaltene Datei speichert sie
 		\begin{aenum}
 			\item $32 \cdot 8 = 256$ Bits.
 			\item Der Text hat 8 verschiedene Zeichen (R, O, S, E, I, T, N, \textvisiblespace). 3 Bits reichen ($2^3 = 8$), also $32 \cdot 3 = 96$ Bits.
-			\item Häufigkeiten: E~7, \textvisiblespace~6, S~5, I~4, R~3, O~3, T~2, N~2. Die Teilung \{E,\textvisiblespace,R\} (16) gegen \{S,O,I,T,N\} (16) hat die Differenz 0. Danach werden E gegen \{\textvisiblespace,R\}, \{S,O\} gegen \{I,T,N\} und I gegen \{T,N\} geteilt (\cref{fig:maxbal-rose}).
+			\item Häufigkeiten, absteigend sortiert: E~7, \textvisiblespace~6, S~5, I~4, R~3, O~3, T~2, N~2. Die Teilung nach S ergibt \{E,\textvisiblespace,S\} (18) gegen \{I,R,O,T,N\} (14), Differenz 4. Die Teilung nach \textvisiblespace{} hätte die Differenz 6, die nach I die Differenz 12. Danach werden E gegen \{\textvisiblespace,S\}, \{I,R\} gegen \{O,T,N\} (Differenz 0) und O gegen \{T,N\} geteilt (\cref{fig:sf-rose}).
 			      \begin{figure}[H]
 			      	\centering
-			      	\begin{tikzpicture}[-,>=stealth', font=\small,
-			      			level distance=13mm,
+			      	\input{Grundlagen_Info/04_Kompression/Figures/tikz_baumstil}
+			      	\begin{tikzpicture}[kbaum, level distance=13mm,
 			      			level 1/.style={sibling distance=70mm},
 			      			level 2/.style={sibling distance=36mm},
 			      			level 3/.style={sibling distance=18mm},
-			      			level 4/.style={sibling distance=14mm},
-			      			edge from parent path={(\tikzparentnode.south) -- (\tikzchildnode)},
-			      			background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
-			      		\tikzstyle{n} = [align=center]
-			      		\tikzstyle{r} = [text=red]
-			      		\node[n]{\textcolor{RoyalBlue}{E,\textvisiblespace,R,S,O,I,T,N}\\ 32}
-			      		child {node[n] {\textcolor{RoyalBlue}{E,\textvisiblespace,R}\\ 16}
-			      			child {node[n] {\textcolor{RoyalBlue}{E}\\ 7\\\textcolor{red}{00}}
+			      			level 4/.style={sibling distance=14mm}]
+			      		\node[n]{\kmenge{E,\textvisiblespace,S,I,R,O,T,N}\\ 32}
+			      		child {node[n] {\kmenge{E,\textvisiblespace,S}\\ 18}
+			      			child {node[n] {\kmenge{E}\\ 7\\\kcode{00}}
 			      				edge from parent node[left,r]{0}}
-			      			child {node[n] {\textcolor{RoyalBlue}{\textvisiblespace,R}\\ 9}
-			      				child {node[n] {\textcolor{RoyalBlue}{\textvisiblespace}\\ 6\\\textcolor{red}{010}}
+			      			child {node[n] {\kmenge{\textvisiblespace,S}\\ 11}
+			      				child {node[n] {\kmenge{\textvisiblespace}\\ 6\\\kcode{010}}
 			      					edge from parent node[left,r]{0}}
-			      				child {node[n] {\textcolor{RoyalBlue}{R}\\ 3\\\textcolor{red}{011}}
+			      				child {node[n] {\kmenge{S}\\ 5\\\kcode{011}}
 			      					edge from parent node[right,r]{1}}
 			      				edge from parent node[right,r]{1}}
 			      			edge from parent node[left,r]{0}}
-			      		child {node[n] {\textcolor{RoyalBlue}{S,O,I,T,N}\\ 16}
-			      			child {node[n] {\textcolor{RoyalBlue}{S,O}\\ 8}
-			      				child {node[n] {\textcolor{RoyalBlue}{S}\\ 5\\\textcolor{red}{100}}
+			      		child {node[n] {\kmenge{I,R,O,T,N}\\ 14}
+			      			child {node[n] {\kmenge{I,R}\\ 7}
+			      				child {node[n] {\kmenge{I}\\ 4\\\kcode{100}}
 			      					edge from parent node[left,r]{0}}
-			      				child {node[n] {\textcolor{RoyalBlue}{O}\\ 3\\\textcolor{red}{101}}
+			      				child {node[n] {\kmenge{R}\\ 3\\\kcode{101}}
 			      					edge from parent node[right,r]{1}}
 			      				edge from parent node[left,r]{0}}
-			      			child {node[n] {\textcolor{RoyalBlue}{I,T,N}\\ 8}
-			      				child {node[n] {\textcolor{RoyalBlue}{I}\\ 4\\\textcolor{red}{110}}
+			      			child {node[n] {\kmenge{O,T,N}\\ 7}
+			      				child {node[n] {\kmenge{O}\\ 3\\\kcode{110}}
 			      					edge from parent node[left,r]{0}}
-			      				child {node[n] {\textcolor{RoyalBlue}{T,N}\\ 4}
-			      					child {node[n] {\textcolor{RoyalBlue}{T}\\ 2\\\textcolor{red}{1110}}
+			      				child {node[n] {\kmenge{T,N}\\ 4}
+			      					child {node[n] {\kmenge{T}\\ 2\\\kcode{1110}}
 			      						edge from parent node[left,r]{0}}
-			      					child {node[n] {\textcolor{RoyalBlue}{N}\\ 2\\\textcolor{red}{1111}}
+			      					child {node[n] {\kmenge{N}\\ 2\\\kcode{1111}}
 			      						edge from parent node[right,r]{1}}
 			      					edge from parent node[right,r]{1}}
 			      				edge from parent node[right,r]{1}}
 			      			edge from parent node[right,r]{1}};
 			      	\end{tikzpicture}
-			      	\caption{Baumdiagramm der maximalen Balance für \cref{ex:deflate-rose}}
-			      	\label{fig:maxbal-rose}
+			      	\caption{Baumdiagramm der Shannon-Fano-Kodierung für \cref{ex:deflate-rose}}
+			      	\label{fig:sf-rose}
 			      \end{figure}
-			      Codewörter: E~\texttt{00}, \textvisiblespace~\texttt{010}, R~\texttt{011}, S~\texttt{100}, O~\texttt{101}, I~\texttt{110}, T~\texttt{1110}, N~\texttt{1111}. Das sind $7\cdot2 + 6\cdot3 + 3\cdot3 + 5\cdot3 + 3\cdot3 + 4\cdot3 + 2\cdot4 + 2\cdot4 = 93$ Bits. Die erste Teilung hat mehrere Möglichkeiten mit Differenz 0. Andere Wahlen ergeben 94 Bits (z.\,B. \{E,S,I\} gegen \{\textvisiblespace,R,O,T,N\}) oder 96 Bits.
+			      Codewörter: E~\texttt{00}, \textvisiblespace~\texttt{010}, S~\texttt{011}, I~\texttt{100}, R~\texttt{101}, O~\texttt{110}, T~\texttt{1110}, N~\texttt{1111}. Das sind $7\cdot2 + 6\cdot3 + 5\cdot3 + 4\cdot3 + 3\cdot3 + 3\cdot3 + 2\cdot4 + 2\cdot4 = 93$ Bits.
 		\end{aenum}
 	\end{myanswer}
 
@@ -1619,7 +914,7 @@ Eine ZIP-Datei ist zudem ein Container. Für jede enthaltene Datei speichert sie
 			      		\textbf{Verfahren} & \textbf{Bits} & \textbf{Ersparnis} \\\midrule
 			      		(8 Bits pro Zeichen) & (256) & \\
 			      		Feste Codelänge (3 Bits) & 96 & 0\% \\
-			      		Maximale Balance (Baum oben) & 93 & 3.1\% \\
+			      		Shannon-Fano (Baum oben) & 93 & 3.1\% \\
 			      		Huffman & 93 & 3.1\% \\
 			      		DEFLATE (LZ77 und Huffman) & 56 & 41.7\%
 			      	\end{tabular}
@@ -1656,65 +951,9 @@ In diesem Fall könnte das Wort \texttt{ADBA}, welches Teil des längeren Texts 
 
 Das Intervall $[0, 1)$ (von und mit 0 bis und ohne 1) wird in vier Gebiete unterteilt, deren Grösse der relativen Häufigkeit der Zeichen entspricht. Da wir das Wort \texttt{ADBA} kodieren wollen, unterteilen wir anschliessend das Teilintervall von \texttt{A} auf dieselbe Weise in Teilintervalle für die Wörter der Länge 2 (\texttt{AA}, \texttt{AB}, \texttt{AC}, \texttt{AD}). Hier verwenden wir wieder dieselben Buchstabenhäufigkeiten. Für jeden weiteren Buchstaben wiederholen wir diesen Schritt.
 
-\newcommand{\arithmeticTikz}[7]{
-	% 1st argument: height
-	% 2nd argument: increments
-	% 3rd argument: xPosL
-	% 4th argument: letters
-	% 5th argument: position of shift letter
-	% 6th argument: start of interval
-	% 7th argument: end of interval
-	% Draw the initial line
-	\draw (0,#1) -- (10,#1);
-
-	%	\pgfmathsetmacro{\endCoord}{#2[3]+#3[3]}
-
-	% draw
-	\foreach \i in {1,...,4}{
-			\pgfmathsetmacro{\inc}{#2[\i-1]} % increment for current interval
-			\pgfmathsetmacro{\xStart}{#3[\i-1]} % percentage at interval start
-			\pgfmathsetmacro{\xEnd}{\xStart+\inc} % percentage at interval end
-			\pgfmathsetmacro{\l}{#4[\i-1]} % label at middle of interval
-
-			% draw vertical marks on main initial line
-			\draw (\xStart*10,#1+0.2) to (\xStart*10,#1-0.2);
-			\draw (\xEnd*10,#1+0.2) to (\xEnd*10,#1-0.2);
-
-			% annotate interval start & end
-			\node (\l-Perc) at (\xStart*10,#1-0.4) {\fpeval{round(((1-\xStart)*#6+#7*\xStart),4)}};
-			\node (\l-PercEnd) at (\xEnd*10,#1-0.4) {\fpeval{round(((1-\xEnd)*#6+#7*\xEnd),4)}};
-			% Increase y position for the next line
-
-			% draw brace and probabilities above line
-			\ifnum\i=#5
-				\draw[decoration={brace,raise=5pt},decorate,red]
-				(\xStart*10,#1+.2) -- node[above=6pt,text width=2cm, align=center] {\textcolor{red}{\texttt{\l{}}\\ (\pgfmathparse{int(round(\inc*100))}\pgfmathresult \%)}} (\xEnd*10,#1+.2);
-			\else
-				\draw[decoration={brace,raise=5pt},decorate]
-				(\xStart*10,#1+.2) -- node[above=6pt,text width=2cm, align=center] {\texttt{\l{}}\\ (\pgfmathparse{int(round(\inc*100))}\pgfmathresult \%)} (\xEnd*10,#1+.2);
-			\fi
-		}
-}
 \begin{figure}[H]
 	\centering
-	\begin{tikzpicture}
-		\small\arithmeticTikz{4}{{0.5,0.2,0.2,0.1}}{{0,0.5,0.7,0.9}}{{"A","B","C","D"}}{1}{0}{1}
-		\arithmeticTikz{1}{{0.5,0.2,0.2,0.1}}{{0.5,0.6,0.2,0.7}{0,0.5,0.7,0.9}}{{"AA","AB","AC","AD"}}{4}{0}{.5}
-		\arithmeticTikz{-2}{{0.5,0.2,0.2,0.1}}{{0.5,0.6,0.2,0.7}{0,0.5,0.7,0.9}}{{"ADA","ADB","ADC","ADD"}}{2}{.45}{.5}
-		\arithmeticTikz{-5}{{0.5,0.2,0.2,0.1}}{{0.5,0.6,0.2,0.7}{0,0.5,0.7,0.9}}{{"ADBA","ADBB","ADBC","ADBD"}}{1}{.475}{.485}
-
-		% highlight transition area (L0 to L1)
-		\draw[-, red, dashed](0*10,4)--(0*10,1);
-		\draw[-, red, dashed](.5*10,4)--(1*10,1);
-
-		% highlight transition area (L1 to L2)
-		\draw[-, red, dashed](.9*10,1)--(0*10,-2);
-		\draw[-, red, dashed](1*10,1)--(1*10,-2);
-
-		% highlight transition area (L2 to L3)
-		\draw[-, red, dashed](.5*10,-2)--(0*10,-5);
-		\draw[-, red, dashed](.7*10,-2)--(1*10,-5);
-	\end{tikzpicture}
+	\input{Grundlagen_Info/04_Kompression/Figures/tikz_arithm_adba}
 	\caption{Arithmetische Kodierung des Worts \texttt{ADBA}}
 	\label{fig:arithm-kod}
 \end{figure}

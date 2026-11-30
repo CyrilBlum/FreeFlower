@@ -316,3 +316,24 @@
 % >{\ttfamily} inserts the typewriter font switch before each cell's content,
 % 'c' centers the content horizontally.
 \newcolumntype{C}{>{\ttfamily}c}
+% Personen-Box für Folien (Stil wie Markov in KI_und_Algorithmen/Slides/markov_chains.tex):
+% Foto links, Hintergrund rechts, Bildquelle klein darunter.
+%   \personenbox{<Name (Lebensdaten)>}{<Bildpfad oder leer>}{<Inhalt>}{<Bildquelle oder leer>}
+% Inhalt meist itemize mit [<+->], damit der Hintergrund Schritt für Schritt erscheint.
+% Ohne Bild (kein frei lizenziertes Foto) nimmt der Text die ganze Breite ein.
+\newcommand{\personenbox}[4]{%
+	\begin{tcolorbox}[colback=blue!5!white, colframe=blue!75!black, boxrule=0.8pt, enhanced,
+			left=2mm, right=2mm, top=1mm, bottom=1mm, box align=base, title={#1}]
+		\ifstrempty{#2}{%
+			#3%
+		}{%
+			\begin{minipage}[c]{0.2\linewidth}
+				\includegraphics[width=\linewidth]{#2}
+			\end{minipage}\hfill
+			\begin{minipage}[c]{0.76\linewidth}
+				#3
+			\end{minipage}%
+		}
+	\end{tcolorbox}
+	\ifstrempty{#4}{}{{\tiny Bild: #4\par}}%
+}

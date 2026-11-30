@@ -1,0 +1,31 @@
+% Huffman-Kodierung für A 49 %, B 1 %, C 25 %, D 8 %, E 9 %, F 8 %, von unten nach oben.
+% Schritt 1: nur Blätter, 2: {B,D}, 3: {E,F}, 4: {E,F,B,D}, 5: {C,...}, 6: Wurzel,
+% 7: Kantenziffern und Codewörter.
+% Skript: Teilabbildungen mit \renewcommand{\abbildungsschritt}{k}.
+\input{Grundlagen_Info/04_Kompression/Figures/tikz_baumstil}
+\begin{tikzpicture}[x=20mm, y=11mm]
+	% Blätter in einer Reihe, Reihenfolge so, dass sich keine Kanten kreuzen
+	\foreach \name/\b/\p/\x in {a/A/49/0, c/C/25/1.4, f/F/8/2.8, e/E/9/3.9, b/B/1/5.0, d/D/8/6.1}
+	\node[n, draw, circle, minimum size=9mm, inner sep=1pt] (\name) at (\x,0) {\kmenge{\b}\\[-1mm]\scriptsize\p\,\%};
+	% innere Knoten, Schritt für Schritt
+	\node[n, schritt=2] (bd) at (5.55,1.3) {\kmenge{B,D}\\9\,\%};
+	\node[n, schritt=3] (ef) at (3.35,1.3) {\kmenge{E,F}\\17\,\%};
+	\node[n, schritt=4] (efbd) at (4.45,2.6) {\kmenge{E,F,B,D}\\26\,\%};
+	\node[n, schritt=5] (cr) at (2.9,3.9) {\kmenge{C,E,F,B,D}\\51\,\%};
+	\node[n, schritt=6] (root) at (1.45,5.2) {\kmenge{A,C,E,F,B,D}\\100\,\%};
+	\begin{scope}[thick]
+		\draw[schritt=2] (bd) -- (b) (bd) -- (d);
+		\draw[schritt=3] (ef) -- (f) (ef) -- (e);
+		\draw[schritt=4] (efbd) -- (ef) (efbd) -- (bd);
+		\draw[schritt=5] (cr) -- (c) (cr) -- (efbd);
+		\draw[schritt=6] (root) -- (a) (root) -- (cr);
+	\end{scope}
+	% Kodierung: links 0, rechts 1
+	\begin{scope}[schritt=7]
+		\foreach \von/\nach/\z/\pos in {root/a/0/left, root/cr/1/right, cr/c/0/left, cr/efbd/1/right,
+				efbd/ef/0/left, efbd/bd/1/right, ef/f/0/left, ef/e/1/right, bd/b/0/left, bd/d/1/right}
+		\path (\von) -- (\nach) node[midway, \pos, r] {\z};
+		\foreach \name/\c in {a/0, c/10, f/1100, e/1101, b/1110, d/1111}
+		\node[below=1mm of \name] {\kcode{\c}};
+	\end{scope}
+\end{tikzpicture}

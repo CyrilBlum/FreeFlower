@@ -350,13 +350,9 @@ t.done()
     \begin{itemize}
         \item Besser: Code \tib{modularisieren}
     \end{itemize}
-    % Bild und Quelle nebeneinander, damit die Folie nicht überläuft
-    \begin{minipage}[c]{.35\linewidth}
-        \includegraphics[width=\linewidth]{Grundlagen_Info/00_Programmieren/Figures/suitcase_packed.jpg}
-    \end{minipage}\hfill
-    \begin{minipage}[c]{.6\linewidth}
-        {\tiny\raggedright Bild: Familydestinationsguide.com Images, \href{https://commons.wikimedia.org/wiki/File:A_Neatly_Packed_Suitcase_for_a_Holiday.jpg}{Wikimedia Commons}, CC BY 2.0\par}
-    \end{minipage}
+    \begin{center}
+        \resizebox{.35\linewidth}{!}{\input{Figures/tikz_koffer}\koffer{geordnet}}
+    \end{center}
 \end{minipage}
 \end{frame}
 
@@ -437,11 +433,10 @@ drehen()
     \begin{figure}[H]
         \centering
         \resizebox{!}{.12\paperheight}{\emoji{sparkles}}\quad
-        \includegraphics[keepaspectratio, height=.15\paperheight]{Grundlagen_Info/00_Programmieren/Figures/suitcase_packed.jpg}\quad
+        \resizebox{!}{.15\paperheight}{\input{Figures/tikz_koffer}\koffer{geordnet}}\quad
         \resizebox{!}{.12\paperheight}{\emoji{pouting-cat}}\quad
         \resizebox{!}{.12\paperheight}{\emoji{confused-face}}
     \end{figure}
-    {\tiny Koffer: Familydestinationsguide.com Images, \href{https://commons.wikimedia.org/wiki/File:A_Neatly_Packed_Suitcase_for_a_Holiday.jpg}{Wikimedia Commons}, CC BY 2.0\par}
 \end{frame}
 
 

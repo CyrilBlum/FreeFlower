@@ -1,0 +1,19 @@
+% Shannon-Fano-Kodierung für A 42 %, B 15 %, C 15 %, D 15 %, E 13 %:
+% Der häufige Buchstabe A erhält 2 Bits (Huffman: 1 Bit).
+% Schritt 2: erste Teilung, 3: {A,B}, 4: {C,D,E}, 5: {D,E}.
+\input{Grundlagen_Info/04_Kompression/Figures/tikz_baumstil}
+\begin{tikzpicture}[kbaum, level 1/.style={sibling distance=50mm},
+		level 2/.style={sibling distance=25mm}, level 3/.style={sibling distance=15mm}]
+	\node[n] {\kmenge{A,B,C,D,E}\\100\,\%}
+	child[schritt=2] {node[n] {\kmenge{A,B}\\57\,\%}
+			child[schritt=3] {node[n] {\kmenge{A}\\42\,\%\\\kcode{00}} edge from parent node[left, r] {0}}
+			child[schritt=3] {node[n] {\kmenge{B}\\15\,\%\\\kcode{01}} edge from parent node[right, r] {1}}
+			edge from parent node[above left, r] {0}}
+	child[schritt=2] {node[n] {\kmenge{C,D,E}\\43\,\%}
+			child[schritt=4] {node[n] {\kmenge{C}\\15\,\%\\\kcode{10}} edge from parent node[left, r] {0}}
+			child[schritt=4] {node[n] {\kmenge{D,E}\\28\,\%}
+					child[schritt=5] {node[n] {\kmenge{D}\\15\,\%\\\kcode{110}} edge from parent node[left, r] {0}}
+					child[schritt=5] {node[n] {\kmenge{E}\\13\,\%\\\kcode{111}} edge from parent node[right, r] {1}}
+					edge from parent node[right, r] {1}}
+			edge from parent node[above right, r] {1}};
+\end{tikzpicture}
