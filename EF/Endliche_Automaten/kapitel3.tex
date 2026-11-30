@@ -44,7 +44,7 @@ Um konkret über endliche Automaten sprechen zu können, betrachten wir den einf
 \end{figure}
 \begin{itemize}
 	\item $A$ hat zwei \textbf{Zustände} $q_0$ und $q_1$. Die \textbf{Zustandsmenge} $Q$ von $A$ ist somit $Q = \lrc{q_0,q_1}$. Allgemein, entspricht die Zustandsmenge $Q$ der Knotenmenge $V$ des Graphen.
-	\item Der Zeiger zeigt zu Beginn auf einen Zustand und ist mit dem Label \enquote{start} besonders markiert. Der Zustand, auf den der Zeiger zu Beginn zeigt, wird \textbf{Anfangszustand} genannt. Manchmal schreibt man anstelle des Labels \enquote{start} auch \enquote{$\lambda$}, weil sich der Automat nach dem Lesen des leeren Wortes $\lambda$ im Anfangszustand befindet. Man darf auf das Label des Zeigers auch verzichten. Der Anfangszustand von $A$ ist $q_0$.
+	\item Der Zustand, auf den der Zeiger zu Beginn zeigt, wird \textbf{Anfangszustand} genannt. Ein von aussen kommender Pfeil mit der Beschriftung $\lambda$ markiert diesen Zustand. Die Beschriftung erinnert daran, dass zu Beginn noch kein Eingabesymbol gelesen wurde, also erst das leere Wort $\lambda$. Dieser Anfangspfeil stellt keinen Zustandsübergang dar. Der Anfangszustand von $A$ ist $q_0$.
 	\item Wenn der Zeiger des endlichen Automaten auf den Zustand $q$ zeigt, dann sagt man, dass sich der Automat im Zustand $q$ befindet.
 	\item Jedem endlichen Automaten ist ein \textbf{Eingabealphabet} $\Sigma$ zugeordnet. Das Eingabealphabet von $A$ ist $\Sigma = \lrc{0,1}$. Alle zulässigen Eingaben $w$ für eines endlichen Automaten müssen Wörter über seinem Eingabealphabet sein. Der endliche Automat erhält ein \textbf{Eingabewort} $w$ über $\Sigma$ und liest dieses Buchstabe um Buchstabe von links nach rechts. Wenn der endliche Automat das gesamte Wort $w$ gelesen hat, ist seine Arbeit auf $w$ beendet.
 	\item Falls sich $A$ zum Beispiel im Zustand $q_0$ befindet und das Symbol $1$ liest, dann folgt $A$ der Kante des Graphen, welche mit $1$ beschriftet ist. Dadurch gelangt $A$ in den Zustand $q_1$. Mit dem Lesen von $0$ im Zustand $q_0$ bleibt $A$ im Zustand $q_0$.
@@ -299,7 +299,7 @@ Ein (deterministischer) \textit{\textbf{endlicher Automat}} $M$ ist ein $5$-Tupe
 	\textcolor{Gray}{Die zulässigen Eingaben für den endlichen Automaten sind alle Wörter über $\Sigma$. Die Bedeutung des Eingabealpabets ist bei der Programmdarstellung und Graphendarstellung genau gleich.}
 	\item $q_0$ ist der \textit{\textbf{Anfangszustand}}.
 
-	\textcolor{Gray}{$q_0$ entspricht dem mit \enquote{start} markierten Knoten in der Graphendarstellung und der Zeile $0$ in der Programmdarstellung.}
+	\textcolor{Gray}{$q_0$ entspricht dem durch den Anfangspfeil mit der Beschriftung $\lambda$ markierten Knoten in der Graphendarstellung und der Zeile $0$ in der Programmdarstellung.}
 	\item $F\subseteq Q$ ist die \textit{\textbf{Menge der akzeptierenden Zustände}}.
 
 	\textcolor{Gray}{Dies entspricht der Menge der akzeptierenden Knoten in der Graphendarstellung und Menge der akzeptierenden Programmzeilen in der Programmdarstellung.}
