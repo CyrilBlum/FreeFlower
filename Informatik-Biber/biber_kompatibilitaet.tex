@@ -112,9 +112,40 @@
 	\ignorespaces}
 \makeatother
 
+% --- Lösungsbox -------------------------------------------------------------
+% myanswer aus FreeFlower steckt in der Answer-Umgebung von exercise.sty, die
+% den Inhalt zuerst in einer \vbox sammelt. Darin kennt die umbrechbare
+% tcolorbox die Position auf der Seite nicht: Sie bricht zu früh um, und lange
+% Tabellen laufen unten aus der Box. Die Biber-Lösungen sind lang, deshalb
+% gilt innerhalb von \BiberAufgabe die gleiche grüne Box ohne Answer-Hülle.
+% Mit der Klassenoption exerciseonly wird sie wie myanswer ganz weggelassen.
+\makeatletter
+\newenvironment{BiberLoesung}{%
+		\begin{tcolorboxTemplate}[
+			coltitle=white,
+			colback=ForestGreen!10,
+			colframe=ForestGreen,
+			colbacktitle=ForestGreen,
+			title=\faCheck{}~\theanswername~\theexercisename~\theSharedCounter]}
+		{\end{tcolorboxTemplate}}
+% Innerhalb von \BiberAufgabe: myanswer durch BiberLoesung ersetzen oder,
+% bei exerciseonly, den Inhalt bis \end{myanswer} verwerfen.
+\newcommand{\BiberLoesungenEinrichten}{%
+	\if@AnswerOutput
+		\let\myanswer\BiberLoesung
+		\let\endmyanswer\endBiberLoesung
+	\else
+		\RenewEnviron{myanswer}{}% environ (FreeFlower-Präambel): Inhalt verwerfen
+	\fi}
+\makeatother
+
 % --- Einbinden einer Aufgabe -----------------------------------------------
 % \BiberAufgabe{<Ordner der Aufgabe>}{<Aufgaben-ID>}{<Datei ohne .tex>}
+% In der Gruppe gilt myanswer als BiberLoesung (siehe oben).
 \newcommand{\BiberAufgabe}[3]{%
+	\begingroup
 	\renewcommand{\taskGraphicsFolder}{#1}%
 	\renewcommand{\taskID}{#2}%
-	\input{#1/#3}}
+	\BiberLoesungenEinrichten
+	\input{#1/#3}%
+	\endgroup}
