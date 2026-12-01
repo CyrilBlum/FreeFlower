@@ -1,0 +1,120 @@
+%% Kompatibilitätsschicht für Aufgaben des Informatik-Bibers (Bebras Schweiz)
+%%
+%% Die Biber-Aufgaben werden aus Markdown generiert. Die Datei <taskid>_brochure.tex
+%% erwartet einige Makros, Zähler und Schalter aus dem Biber-eigenen Präambel.
+%% Diese Datei stellt sie auf Basis der FreeFlower-Präambel bereit, damit die
+%% generierten Dateien möglichst unverändert eingebunden werden können.
+%% Wird im Sub-Main (Aufgabensammlung.tex) vor \begin{document} geladen.
+
+\usepackage{tabularray}          % alle Aufgabentabellen sind tblr-Tabellen
+\UseTblrLibrary{varwidth}
+\usepackage{seqsplit}            % Umbruch in langen URLs
+\usepackage{newunicodechar}
+
+% Die generierten Texte enthalten Unicode-Zeichen, die in der T1-Schrift von
+% FreeFlower fehlen; sie werden auf LaTeX-Befehle abgebildet.
+\newunicodechar{–}{\textendash}
+\newunicodechar{—}{\textemdash}
+\newunicodechar{…}{\dots}
+
+% --- Schalter für Altersstufen und Lösungen ---------------------------------
+% In den Broschüren wählen diese Schalter aus, welche Aufgaben erscheinen.
+% FreeFlower nimmt alle Aufgaben auf. Die Lösungen stehen in myanswer und
+% werden mit der Klassenoption exerciseonly ausgeblendet, daher bleibt
+% «solutions» immer wahr.
+\newboolean{age3to4}   \setboolean{age3to4}{true}
+\newboolean{age5to6}   \setboolean{age5to6}{true}
+\newboolean{age7to8}   \setboolean{age7to8}{true}
+\newboolean{age9to10}  \setboolean{age9to10}{true}
+\newboolean{age11to13} \setboolean{age11to13}{true}
+\newboolean{solutions} \setboolean{solutions}{true}
+
+% --- Metadaten der Aufgabe -------------------------------------------------
+% Schwierigkeit je Stufe: 0 = nicht gestellt, 1 = leicht, 2 = mittel, 3 = schwer
+% (Annahme nach dem YAML-Kopf der Aufgaben: easy/medium/hard)
+\newcounter{taskAgeDifficulty3to4}
+\newcounter{taskAgeDifficulty5to6}
+\newcounter{taskAgeDifficulty7to8}
+\newcounter{taskAgeDifficulty9to10}
+\newcounter{taskAgeDifficulty11to13}
+\newcommand{\taskTitle}{}
+\newcommand{\taskCountry}{}
+\newcommand{\taskID}{}             % in FreeFlower gesetzt, nicht vom Generator
+\newcommand{\taskGraphicsFolder}{.}
+
+% Text zur Schwierigkeit eines Zählers (leer bei 0)
+\newcommand{\BiberSchwierigkeit}[1]{%
+	\ifcase\value{#1}\or leicht\or mittel\or schwer\fi}
+
+% Gibt «Stufe x: Schwierigkeit» aus, falls die Aufgabe dort gestellt wurde;
+% \BiberTrenner setzt das Komma zwischen mehreren Stufen.
+\newif\ifBiberErsteStufe
+\newcommand{\BiberStufe}[2]{%
+	\ifnum\value{#1}>0
+		\ifBiberErsteStufe\BiberErsteStufefalse\else, \fi
+		#2: \BiberSchwierigkeit{#1}%
+	\fi}
+
+% Kopfzeile unter dem Abschnittstitel: Herkunft und Schwierigkeit
+\newcommand{\BiberMetadaten}{%
+	{\small\color{gray}%
+		\BiberErsteStufetrue
+		Informatik-Biber, \taskID{} (\taskCountry).
+		Stufe \BiberStufe{taskAgeDifficulty3to4}{3/4}%
+		\BiberStufe{taskAgeDifficulty5to6}{5/6}%
+		\BiberStufe{taskAgeDifficulty7to8}{7/8}%
+		\BiberStufe{taskAgeDifficulty9to10}{9/10}%
+		\BiberStufe{taskAgeDifficulty11to13}{11--13}.\par}}
+
+% Jede Aufgabe beginnt mit \newchapter{\taskTitle}: in FreeFlower ein Abschnitt
+\newcommand{\newchapter}[1]{%
+	\section{#1}
+	\BiberMetadaten
+	\global\BiberErsterAutortrue}
+
+% --- Überschriften und Layout aus der Broschüre ------------------------------
+\newcommand{\BrochureSolution}{Lösung}
+\newcommand{\BrochureItsInformatics}{Das ist Informatik!}
+\newcommand{\BrochureWebsitesAndKeywords}{Stichwörter und Webseiten}
+% Zwischentitel innerhalb der Lösungsbox (statt \section*)
+\newcommand{\BrochureHeading}[1]{\par\medskip{\bfseries #1}\par}
+
+% lange URLs dürfen an jeder Stelle umbrechen
+\newcommand{\BrochureUrlText}[1]{{\ttfamily\seqsplit{#1}}}
+\newcommand{\BrochureInlineCode}[1]{{\ttfamily #1}}
+\newlength{\BrochureParSkip}
+\setlength{\BrochureParSkip}{0.8em}
+
+% In der Broschüre verhindert diese Umgebung einen Seitenumbruch in der Frage
+% und \wrapfill gleicht Platz neben wrapfig-Bildern aus. In den FreeFlower-Boxen
+% reicht eine einfache Gruppe bzw. ein Absatz.
+\newenvironment{BrochureNoBreak}{\par}{\par}
+\newcommand{\wrapfill}{\par}
+
+% --- Autorinnen und Autoren -------------------------------------------------
+% \BrochureAddTaskAuthor{key=…, name=…, email=…, country=…}: FreeFlower nennt
+% nur die Namen, ohne Mailadressen, in einer Zeile nach der Aufgabe.
+\newif\ifBiberErsterAutor
+\makeatletter
+\define@key{BiberAutor}{key}{}
+\define@key{BiberAutor}{name}{\def\BiberAutorName{#1}}
+\define@key{BiberAutor}{email}{}
+\define@key{BiberAutor}{country}{}
+\newcommand{\BrochureAddTaskAuthor}[1]{%
+	\setkeys{BiberAutor}{#1}%
+	\ifBiberErsterAutor
+		\global\BiberErsterAutorfalse
+		\par\smallskip{\small\color{gray}Autorinnen und Autoren: }%
+	\else
+		{\small\color{gray}, }%
+	\fi
+	{\small\color{gray}\BiberAutorName}%
+	\ignorespaces}
+\makeatother
+
+% --- Einbinden einer Aufgabe -----------------------------------------------
+% \BiberAufgabe{<Ordner der Aufgabe>}{<Aufgaben-ID>}{<Datei ohne .tex>}
+\newcommand{\BiberAufgabe}[3]{%
+	\renewcommand{\taskGraphicsFolder}{#1}%
+	\renewcommand{\taskID}{#2}%
+	\input{#1/#3}}

@@ -1,0 +1,31 @@
+%% Aufgabensammlung Informatik-Biber (Prototyp)
+%% Aufgaben aus dem Wettbewerb Informatik-Biber (Bebras Schweiz, SVIA), generiert
+%% aus den Markdown-Quellen des Bibers. Pro Aufgabe ein Ordner mit der Datei
+%% <taskid>-deu_freeflower.tex und den Grafiken als PDF (siehe README.md).
+
+\input{Informatik-Biber/biber_kompatibilitaet.tex}
+
+\begin{document}
+
+%% Project-specific Preambles
+\settoggle{includelogo}{true}
+
+\newcommand{\thesubject}{Informatik}
+\newcommand{\thetopic}{Informatik-Biber}
+\newcommand{\thelogo}{Logos/FreeFlower.pdf}
+\newcommand{\logosize}{.5\textwidth}
+
+\lhead[ \leftmark ]{\thetopic}
+\rhead[\thesubject]{\textcopyleft{} \href{https://github.com/CyrilBlum/FreeFlower}{FreeFlower}, \the\year}
+
+\settoggle{emoji}{false}
+\def\arrayB{"laptop","robot","woman-student","hundred-points"}
+\maketitlepage{\thetopic}{Aufgabensammlung}
+\tableofcontents
+\newpage
+
+\chapter{Informatik-Biber 2026}
+
+\BiberAufgabe{Informatik-Biber/2026/2026-CH-08_Beaver_Dam}{2026-CH-08}{2026-CH-08-deu_freeflower}
+
+\end{document}
