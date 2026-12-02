@@ -28,13 +28,10 @@
 % \usepackage{showframe}
 
 % Advanced font selection in XeLaTeX and LuaLaTeX
+% fontspec loads Latin Modern as OpenType fonts (TU encoding). Do not add
+% fontenc with T1 or lmodern here: they switch back to the 8-bit fonts,
+% which lack characters such as ū, ř, č, œ or « » (Informatik-Biber tasks).
 \usepackage{fontspec}
-
-% Standard package for selecting font encodings
-\usepackage[T1]{fontenc}
-
-% Latin modern fonts in outline formats
-\usepackage{lmodern}
 
 % Reimplementation of and extensions to LaTeX verbatim
 \usepackage{verbatim}
