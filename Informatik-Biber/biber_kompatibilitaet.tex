@@ -119,8 +119,11 @@
 % Tabellen laufen unten aus der Box. Die Biber-Lösungen sind lang, deshalb
 % gilt innerhalb von \BiberAufgabe die gleiche grüne Box ohne Answer-Hülle.
 % Mit der Klassenoption exerciseonly wird sie wie myanswer ganz weggelassen.
+% Wie in den Biber-Broschüren beginnt die Lösung auf einer neuen Seite.
 \makeatletter
 \newenvironment{BiberLoesung}{%
+		\clearpage
+		\let\BrochureHeading\BiberLoesungHeading
 		\begin{tcolorboxTemplate}[
 			coltitle=white,
 			colback=ForestGreen!10,
@@ -128,6 +131,24 @@
 			colbacktitle=ForestGreen,
 			title=\faCheck{}~\theanswername~\theexercisename~\theSharedCounter]}
 		{\end{tcolorboxTemplate}}
+% «Das ist Informatik!» erhält eine eigene Box (Farben wie myexcursion): Die
+% Überschrift schliesst die Lösungsbox und öffnet die neue Box, die dann von
+% \end{myanswer} geschlossen wird. Die Stichwörter stehen ebenfalls darin.
+\newcommand{\BiberMarkeInformatik}{\BrochureItsInformatics}
+\newcommand{\BiberLoesungHeading}[1]{%
+	\def\BiberAktuellerTitel{#1}%
+	\ifx\BiberAktuellerTitel\BiberMarkeInformatik
+		\end{tcolorboxTemplate}%
+		\begin{tcolorboxTemplate}[
+			coltitle=white,
+			colback=DarkOrchid!4,
+			colframe=DarkOrchid!75!black,
+			colbacktitle=DarkOrchid!75!black,
+			title=\faLaptop{}~#1]%
+	\else
+		\par\medskip{\bfseries #1}\par
+	\fi}
+
 % Innerhalb von \BiberAufgabe: myanswer durch BiberLoesung ersetzen oder,
 % bei exerciseonly, den Inhalt bis \end{myanswer} verwerfen.
 \newcommand{\BiberLoesungenEinrichten}{%

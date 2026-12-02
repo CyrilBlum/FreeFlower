@@ -1,6 +1,6 @@
 # Informatik-Biber (Prototyp)
 
-Aufgaben aus dem Wettbewerb [Informatik-Biber](https://www.informatik-biber.ch/) (Bebras Schweiz, SVIA) als FreeFlower-Aufgabensammlung. Der Ordner ist ein Prototyp: Er zeigt an einer Aufgabe (2026-CH-08 «Biberdamm»), wie die vom Biber generierten LaTeX-Dateien mit der FreeFlower-Präambel kompiliert werden können.
+Aufgaben aus dem Wettbewerb [Informatik-Biber](https://www.informatik-biber.ch/) (Bebras Schweiz, SVIA) als FreeFlower-Aufgabensammlung. Der Ordner ist ein Prototyp: Er zeigt an einer Aufgabe (2026-CH-08 "Biberdamm"), wie die vom Biber generierten LaTeX-Dateien mit der FreeFlower-Präambel kompiliert werden können.
 
 ## Aufbau
 
@@ -18,7 +18,7 @@ Die Datei `_freeflower.tex` entsteht aus `_brochure.tex` mit wenigen Änderungen
 3. `\section*{…}` in der Lösung wird zu `\BrochureHeading{…}` (Zwischentitel in der Lösungsbox).
 4. `\includesvg[…]{….svg}` wird zu `\includegraphics[…]{….pdf}`.
 
-Die Altersfilter bleiben unverändert, alle Schalter sind in FreeFlower wahr. Mailadressen der Autorinnen und Autoren werden nicht gedruckt, nur die Namen.
+Die Altersfilter bleiben unverändert, alle Schalter sind in FreeFlower wahr: Die Sammlung nimmt Aufgaben aller Stufen auf, Stufe und Schwierigkeit stehen als Text unter dem Titel. Die Lösung beginnt auf einer neuen Seite, "Das ist Informatik!" und die Stichwörter stehen in einer eigenen Box. Mailadressen der Autorinnen und Autoren werden nicht gedruckt, nur die Namen.
 
 ## Lizenz
 
