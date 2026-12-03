@@ -1,0 +1,121 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{2}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Usine de sirop}
+\renewcommand{\taskCountry}{KR}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Une usine fabrique du sirop. Certaines tâches sont réalisées par des robots.
+
+Un écran affiche des informations sur les robots dans deux tableaux:
+
+\begin{itemize}
+  \item Sur le tableau de gauche, on voit la marque et l’emplacement de chaque robot.
+  \item Sur le tableau de droite, on voit la fonction et la charge de la batterie de chaque robot.
+\end{itemize}
+
+Les deux tableaux contiennent les numéros des robots.
+
+{\centering%
+\begingroup\def\svgwidth{482px}\input{\taskGraphicsFolder/graphics/2026-KR-04-taskbody-fra-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+Lorsque la charge de la batterie est en dessous de 30\%, le robot doit aller à la station de recharge.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Un robot doit aller à la station de recharge. Quel est son emplacement?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{enumerate}[A)]
+  \item Hangar
+  \item Remplissage
+  \item Envoi
+  \item Cuisine
+\end{enumerate}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La bonne réponse est B.
+
+{\centering%
+\begingroup\def\svgwidth{461.8px}\input{\taskGraphicsFolder/graphics/2026-KR-04-explanation1-fra-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+Sur le tableau de droite, on peut voir que la batterie du robot R-$02$ est chargée à 25\%. Comme c’est moins de 30\%, le robot R-$02$ doit aller à la station de recharge. On peut voir sur le tableau de gauche que son emplacement est la salle de remplissage.
+
+{\centering%
+\begingroup\def\svgwidth{469px}\input{\taskGraphicsFolder/graphics/2026-KR-04-explanation2-fra-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+La réponse A n’est pas juste: seul le robot R-$01$ est au hangar. Comme sa batterie est chargée à 85\%, ce qui plus que 30\%, il ne doit pas aller à la station de recharge.
+
+La réponse C n’est pas juste: seul le robot R-$03$ est en salle d’envoi. Comme sa batterie est chargée à 48\%, ce qui plus que 30\%, il ne doit pas aller à la station de recharge.
+
+La réponse D n’est pas juste non plus: les robots R-$04$ et R-$06$ sont dans la cuisine. Leurs batteries sont chargées à 90\% et 55\%, ce qui plus que 30\%. Ils ne doivent donc pas aller à la station de recharge.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Dans cet exercice du Castor, les tableaux affichent des données sur les robots de l’usine de sirop. Les sets de données dans les lignes du tableau de droite contiennent la marque et l’emplacement des robots, et les sets de données dans les lignes du tableau de gauche contiennent leur fonction et la charge de leur batterie. Comme ces deux tableaux contiennent aussi les numéros des robots, on peut associer les données des deux tableaux et trouver l’emplacement du robot qui doit aller à la station de recharge.
+
+En informatique, on parle de \emph{base de données} lorsque les données concernant des objets (par exemple les robots d’une usine, les clients d’une entreprise ou la marchandise d’un magasin) sont enregistrées dans plusieurs tableaux et que les données de ces tableaux peuvent être associées grâce à des \emph{clés}. Pour cela, chaque tableau doit contenir une \emph{clé primaire} qui n’apparait que dans une ligne: il s’agit souvient d’un numéro d’identification, par exemple le numéro de client ou d’article. Dans cet exercice, le numéro du robot est la clé primaire. Cette clé permet aussi de créer un nouveau tableau à partir de plusieurs tableaux en utilisant l’opérateur \emph{Jointure}. Les lignes du nouveau tableau contiennent alors les données de tous les tableaux réunis.
+
+L’association d’informations venant de différentes sources est appelée la \emph{consolidation} en informatique. La consolidation a souvient lieu, par exemple lorsqu’un magasin en ligne veut vérifier la dispnibilité d’un article, ou encore en recherche lorsqu’on rassemble les mesures de différents appareils. Dans cet exercice du Castor, tu devais associer les informations de deux tableaux.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Base de données relationnelle: \href{https://fr.wikipedia.org/wiki/Base_de_donn\%C3\%A9es_relationnelle}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Base\_de\_données\_relationnelle}}
+  \item Clé primaire: \href{https://fr.wikipedia.org/wiki/Cl\%C3\%A9_primaire}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Clé\_primaire}}
+  \item Jointure: \href{https://fr.wikipedia.org/wiki/Jointure_(informatique)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Jointure\_(informatique)}}
+  \item Consolidation: \href{https://fr.wikipedia.org/wiki/Consolidation_informatique}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Consolidation\_informatique}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={JeonYongju}, name={Yong-ju Jeon}, email={yyongju@gknu.ac.kr}, country=kr}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

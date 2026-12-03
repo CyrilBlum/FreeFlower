@@ -1,0 +1,120 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{3}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Grille colorée}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Les cases d’une grille carrée doivent être coloriées en rouge \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-DE-09-red_svg-tex.pdf_tex}\endgroup} et en blanc \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-DE-09-white_svg-tex.pdf_tex}\endgroup}. Au départ, toutes les cases sont grises.
+
+Les nombres écrits au bord du carré indiquent combien de cases doivent être \textbf{rouges} dans chaque ligne, colonne et dans les deux diagonales. Les cases qui ne sont pas rouges doivent être blanches.
+
+\begin{BrochureNoBreak}
+Voici un petit exemple avec une grille de 2\ensuremath{\times}$2$ cases:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-09-example-lines-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Dans cet exemple, il doit y avoir exactement une case rouge dans chaque ligne et chaque colonne. Il ne doit pas y avoir de case rouge dans la diagonale du haut à gauche vers le bas à droite, et deux cases rouges sur l’autre diagonale.
+
+Ce motif est la seule solution de cette grille.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quelle est la solution de cette grille de 5\ensuremath{\times}5 cases?
+
+{\centering%
+\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-09-challenge-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Voici la bonne réponse:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-solution-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Il n’y a pas d’autre possibilité de colorer les cases en suivant les indications. On peut le vérifier avec l’explication ci-dessous:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation1-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Étape 1:} les lignes indiquant \textbf{5} et \textbf{0} doivent être colorées complètement en rouge et blanc, respectivement.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation2-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Étape 2:} les cases encore grises dans la première et la cinquième colonne doivent être colorées en blanc, vu qu’une case y est déjà rouge.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation3-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Étape 3:} les cases encore grises de la ligne du milieu doivent être colorées en rouge: c’est le seul moyen d’avoir $3$ cases rouges dans cette ligne.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation4-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Étape 4:} la deuxième et la quatrième case de la quatrième ligne doivent être blanches pour respecter les indications des diagonales qui ont déjà deux cases rouges. La troisième case doit donc être colorée en rouge.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-solution-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Étape 5:} finalement, les cases grises restantes dans la première ligne doivent être colorées \textbf{rouge-blanc-rouge}.}
+\end{tblr}
+
+Sans les indications pour les diagonales, il y aurait plusieurs solutions.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Toutes les combinaisons de motifs rouges et blancs de la grille de 5x5 cases sont des solutions possibles pour cet exercices du castor. Ensemble, elles forment ce que l’on appelle l’\emph{espace de recherche} du problème. Il existe un \emph{algorithme} très simple pour trouver une solution dans cet espace: il teste toutes les solutions en vérifiant pour chacune si elle respecte toutes les indications. Le problème: pour une grille de 5x5 cases, il y a ${2^{25}}$ = $33$’$554$’$432$ solutions possibles – cela prendrait beaucoup de temps de toutes les calculer et les vérifier, sans parler d’une grille de 6x6 cases avec plus de $68$ milliards de solutions, ni d’une grille de 7x7 cases avec $562$ billions de solutions!
+
+C’est pour cela qu’en informatique, des méthodes de recherche plus efficaces sont utilisées. Quand la solution est soumise à des contraintes, comme dans cet exercice du Castor, on utilise ces contraintes pour dériver une solution étape par étape. Souvent, on utilise pour cela le \emph{retour sur trace}: si une décision prise pour dériver la solution mène à un cul de sac dans lequel plus aucune solution n’est possible, en revient en arrière et choisit une autre possibilité (dans notre cas, une autre couleur).
+
+Un avantage de cette méthode est qu’elle fonctionne pour tous les problèmes avec un espace de recherche à parcourir, quelle que soit la taille des problèmes et le nombre de solutions possibles. Cette méthode fonctionne le mieux lorsque les contraintes laissent le moins de choix possible, par exemple lorsqu’une seule couleur est possible. C’était le cas pour toutes les étapes de la solution décrite ici, et la solution a pu être trouvée sans retour sur trace.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Algorithme: \href{https://de.wikipedia.org/wiki/Algorithme}{\BrochureUrlText{https://de.wikipedia.org/wiki/Algorithme}}
+  \item Espace de recherche: \href{https://fr.wikipedia.org/wiki/Espace_de_recherche}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Espace\_de\_recherche}}
+  \item Retour sur trace: \href{https://fr.wikipedia.org/wiki/Retour_sur_trace}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Retour\_sur\_trace}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

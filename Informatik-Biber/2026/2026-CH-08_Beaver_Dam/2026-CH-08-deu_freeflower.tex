@@ -6,6 +6,7 @@
 \setcounter{taskAgeDifficulty11to13}{2}
 \renewcommand{\taskTitle}{Biberdamm}
 \renewcommand{\taskCountry}{CH}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
 
 % include this task only if for the age groups being processed this task is relevant
 \ifthenelse{
@@ -20,22 +21,22 @@
 
 % task body
 \begin{tblr}{colspec={ @{} Q[co=1,j,h] Q[r,m] @{} }, rowsep=0.5\BrochureParSkip}
-  {Die Biber wollen einen Damm bauen, indem sie immer zuerst einen Stein \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\includegraphics[width=18px]{\taskGraphicsFolder/graphics/2026-CH-08_rock.pdf}} und dann ein Stück Baumstamm \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\includegraphics[width=18px]{\taskGraphicsFolder/graphics/2026-CH-08_log.pdf}} dem Damm hinzufügen – so lange noch Steine \emph{und} Stämme vorhanden sind. Der Roboter hilft ihnen beim Dammbau.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=282.9px]{\taskGraphicsFolder/graphics/2026-CH-08_taskbody.pdf}}}
+  {Die Biber wollen einen Damm bauen, indem sie immer zuerst einen Stein \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-CH-08_rock_svg-tex.pdf_tex}\endgroup} und dann ein Stück Baumstamm \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-CH-08_log_svg-tex.pdf_tex}\endgroup} dem Damm hinzufügen – so lange noch Steine \emph{und} Stämme vorhanden sind. Der Roboter hilft ihnen beim Dammbau.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{282.9px}\input{\taskGraphicsFolder/graphics/2026-CH-08_taskbody_svg-tex.pdf_tex}\endgroup}}
 \end{tblr}
 
 Ein Programm für den Roboter ist eine Folge von Anweisungen mit Nummern.  Die Ausführung eines Programms beginnt bei Anweisung $1$.  Es gibt diese Anweisungen:
 
 \begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,l,m] @{} }, rowsep=0.5\BrochureParSkip}
-  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_move_rock.pdf}}} & {Füge dem Damm einen Stein hinzu und gehe zur nächsten Anweisung.} \\ 
-  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_move_log.pdf}}} & {Füge dem Damm einen Stamm hinzu und gehe zur nächsten Anweisung.} \\ 
-  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_test_rock.pdf}}} & {Wenn noch Steine vorhanden sind, gehe zur nächsten Anweisung, sonst zur übernächsten.} \\ 
-  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_test_log.pdf}}} & {Wenn noch Baumstämme vorhanden sind, gehe zur nächsten Anweisung, sonst zur übernächsten.} \\ 
-  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_x.pdf}}} & {Gehe zur Anweisung mit Nummer X.} \\ 
-  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_stop.pdf}}} & {Stoppe die Ausführung des Programms.}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_rock_svg-tex.pdf_tex}\endgroup}} & {Füge dem Damm einen Stein hinzu und gehe zur nächsten Anweisung.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_log_svg-tex.pdf_tex}\endgroup}} & {Füge dem Damm einen Stamm hinzu und gehe zur nächsten Anweisung.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_rock_svg-tex.pdf_tex}\endgroup}} & {Wenn noch Steine vorhanden sind, gehe zur nächsten Anweisung, sonst zur übernächsten.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_log_svg-tex.pdf_tex}\endgroup}} & {Wenn noch Baumstämme vorhanden sind, gehe zur nächsten Anweisung, sonst zur übernächsten.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_x_svg-tex.pdf_tex}\endgroup}} & {Gehe zur Anweisung mit Nummer X.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_stop_svg-tex.pdf_tex}\endgroup}} & {Stoppe die Ausführung des Programms.}
 \end{tblr}
 
 \begin{tblr}{colspec={ @{} Q[co=1,j,h] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
-  {Hier ist ein Beispielprogramm.  Damit fügt der Roboter genau einen Stein hinzu, falls noch Steine vorhanden sind.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=239.6px]{\taskGraphicsFolder/graphics/2026-CH-08_example_deu.pdf}}}
+  {Hier ist ein Beispielprogramm.  Damit fügt der Roboter genau einen Stein hinzu, falls noch Steine vorhanden sind.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{239.6px}\input{\taskGraphicsFolder/graphics/2026-CH-08_example_deu_svg-tex.pdf_tex}\endgroup}}
 \end{tblr}
 
 Die Biber wollen ein Programm schreiben, mit dem der Roboter den Damm genau so baut, wie sie es wollen. Sie sind fast fertig. Es fehlen nur noch die Nummern in den \enquote{Gehe}-Anweisungen.
@@ -50,17 +51,17 @@ Die Biber wollen ein Programm schreiben, mit dem der Roboter den Damm genau so b
 Hilf den Bibern und trage alle fehlenden Anweisungsnummern richtig ein.
 
 \begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
-  {$1$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_test_rock.pdf}}}} \\ 
-  {$2$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank.pdf}}}} \\ 
-  {$3$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank.pdf}}}} \\ 
-  {$4$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_test_log.pdf}}}} \\ 
-  {$5$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank.pdf}}}} \\ 
-  {$6$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank.pdf}}}} \\ 
-  {$7$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_move_rock.pdf}}}} \\ 
-  {$8$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank.pdf}}}} \\ 
-  {$9$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_move_log.pdf}}}} \\ 
-  {$10$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank.pdf}}}} \\ 
-  {$11$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_stop.pdf}}}}
+  {$1$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_rock_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$2$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$3$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$4$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_log_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$5$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$6$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$7$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_rock_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$8$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$9$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_log_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$10$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$11$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_stop_svg-tex.pdf_tex}\endgroup}}}
 \end{tblr}
 
 
@@ -70,9 +71,9 @@ Hilf den Bibern und trage alle fehlenden Anweisungsnummern richtig ein.
 
 
 \end{BrochureNoBreak}
-
-% from here on this is only included if solutions are processed
 \end{myexercise}
+
+% only shown if solutions are included
 \begin{myanswer}
 
 % answer explanation
@@ -80,17 +81,17 @@ Hilf den Bibern und trage alle fehlenden Anweisungsnummern richtig ein.
 So ist es richtig:
 
 \begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
-  {$1$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_test_rock.pdf}}}} \\ 
-  {$2$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_4.pdf}}}} \\ 
-  {$3$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_11.pdf}}}} \\ 
-  {$4$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_test_log.pdf}}}} \\ 
-  {$5$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_7.pdf}}}} \\ 
-  {$6$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_11.pdf}}}} \\ 
-  {$7$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_move_rock.pdf}}}} \\ 
-  {$8$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_9.pdf}}}} \\ 
-  {$9$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_move_log.pdf}}}} \\ 
-  {$10$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_1.pdf}}}} \\ 
-  {$11$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_stop.pdf}}}}
+  {$1$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_rock_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$2$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_4_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$3$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_11_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$4$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_log_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$5$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_7_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$6$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_11_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$7$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_rock_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$8$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_9_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$9$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_log_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$10$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_1_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$11$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_stop_svg-tex.pdf_tex}\endgroup}}}
 \end{tblr}
 
 Anweisung $1$ prüft, ob noch Steine vorhanden sind.
@@ -98,7 +99,7 @@ Anweisung $1$ prüft, ob noch Steine vorhanden sind.
 \emph{Falls ja}, führt der Roboter die nächste Anweisung aus:
 
 \begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
-  {$2$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_4.pdf}}}}
+  {$2$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_4_svg-tex.pdf_tex}\endgroup}}}
 \end{tblr}
 
 … und springt zu Anweisung $4$.
@@ -106,7 +107,7 @@ Anweisung $1$ prüft, ob noch Steine vorhanden sind.
 \emph{Falls nicht}, führt er Anweisung $3$ aus:
 
 \begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
-  {$3$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_11.pdf}}}}
+  {$3$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_11_svg-tex.pdf_tex}\endgroup}}}
 \end{tblr}
 
 … springt zu Anweisung $11$ und stoppt.  Wenn also kein Stein mehr vorhanden ist, stoppt das Programm.
@@ -116,7 +117,7 @@ Wenn noch Steine vorhanden sind, prüft Anweisung $4$, ob auch noch Stämme vorh
 \emph{Falls ja}, führt der Roboter die nächste Anweisung $5$ aus:
 
 \begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
-  {$5$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_7.pdf}}}}
+  {$5$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_7_svg-tex.pdf_tex}\endgroup}}}
 \end{tblr}
 
 … springt zu Anweisung $7$ und fügt damit einen Stein hinzu.
@@ -124,7 +125,7 @@ Wenn noch Steine vorhanden sind, prüft Anweisung $4$, ob auch noch Stämme vorh
 \emph{Falls nicht}, führt er Anweisung $6$ aus:
 
 \begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
-  {$6$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_11.pdf}}}}
+  {$6$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_11_svg-tex.pdf_tex}\endgroup}}}
 \end{tblr}
 
 … springt zu Anweisung $11$ und stoppt. Wenn also kein Stamm mehr vorhanden ist, stoppt das Programm, gleich wie bei Anweisung $3$ beim Stein.
@@ -134,13 +135,13 @@ Die Anweisung $8$ ist interessant. Wenn der Roboter die Anweisung $8$ ausführt,
 Nun führt das Programm also Anweisung $9$ aus und fügt einen Stamm hinzu:
 
 \begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
-  {$9$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=53.4px]{\taskGraphicsFolder/graphics/2026-CH-08_move_log.pdf}}}}
+  {$9$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_log_svg-tex.pdf_tex}\endgroup}}}
 \end{tblr}
 
 … geht zu Anweisung $10$:
 
 \begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
-  {$10$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\includegraphics[width=52.7px]{\taskGraphicsFolder/graphics/2026-CH-08_goto_1.pdf}}}}
+  {$10$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_1_svg-tex.pdf_tex}\endgroup}}}
 \end{tblr}
 
 … und springt zu Anweisung $1$, beginnt also wieder von vorne.
@@ -177,7 +178,7 @@ Die Basis für \enquote{sauberen} und verständlichen Code in Hochsprachen ist e
 
 }
 
-% end of the solution box
+% end of solutions
 \end{myanswer}
 
 % all authors

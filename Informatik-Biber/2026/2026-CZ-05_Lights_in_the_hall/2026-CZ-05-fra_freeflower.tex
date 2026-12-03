@@ -1,0 +1,146 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{2}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Grue}
+\renewcommand{\taskCountry}{CZ}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Une grue a deux boutons de commande, un pour \enquote{monter} \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} et un pour \enquote{descendre}~\raisebox{\dimexpr -0.5ex -2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup}.
+
+Si on appuie sur \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup}, la charge monte tout en haut.
+
+Si on appuie sur \raisebox{\dimexpr -0.5ex -2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup}, la charge descend tout en bas.
+
+{\centering%
+\begingroup\def\svgwidth{262.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_crane_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+Au départ, la charge est tout en bas. On appuie ensuite sur les boutons dans cet ordre:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{363.7px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_sequence_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Combien de fois la charge monte-t-elle tout en haut?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{enumerate}[A)]
+  \item $4$ fois
+  \item $5$ fois
+  \item $8$ fois
+  \item $10$ fois
+\end{enumerate}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La bonne réponse est B.
+
+La charge ne monte tout en haut que quand elle est tout en bas et qu’on appuie sur le bouton \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup}.
+
+C’est le cas tout au début.
+
+\begin{BrochureNoBreak}
+C’est aussi le cas $4$ fois de plus: quand la charge descend tout en bas avec \raisebox{\dimexpr -0.5ex -2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup}, puis remonte tout en haut avec \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} juste après:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{363.7px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_explanation_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Par contre, si la charge est déjà en haut et qu’on appuie à nouveau sur \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup}, il ne se passe rien. La charge monte donc $5$ fois tout en haut, comme dans la réponse B.
+
+Réponse A: Si tu as compté $4$ fois, tu as peut-être oublié la première montée tout au début.
+
+Réponse C: Si tu as compté $8$ fois, tu as peut-être pensé que la charge montait chaque fois qu’on appuyait sur \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup}.
+
+Réponse D: Si tu as compté $10$ fois, tu as peut-être aussi compté les descentes.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Tu peux donner différentes commandes à la grue en appuyant sur les boutons: \enquote{Monte la charge tout en haut} et \enquote{Descend la charge tout en bas}. Nous avons déjà vu que les commandes n’ont pas toujours d’effet. L’effet des commandes dépend de l’\emph{état} dans lequel est la charge: en haut ou en bas. Le tableau montre l’effet des boutons suivant l’état de la charge.
+
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[l,m] Q[l,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0},f}{Commande} & \SetCell{f,font=\bfseries\setstretch{1.0}}{État: charge en bas \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_statedown_svg-tex.pdf_tex}\endgroup}} & \SetCell{f,font=\bfseries\setstretch{1.0}}{État: charge en haut \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_stateup_svg-tex.pdf_tex}\endgroup}} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup}}} & {La charge monte.} & {Rien ne se passe.} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup}}} & {Rien ne se passe.} & {La charge descend.}
+\end{tblr}
+
+\par}
+
+En informatique, le fonctionnement de machines comme la grue de cet exercice du Castor est souvent décrit en utilisant des états. Pour cela, on n’utilise pas seulement des tableaux, mais aussi des diagrammes (des dessins) appelés \emph{diagrammes états-transitions}, qui décrivent le fonctionnement de ce qu’on appelle un \emph{automate fini}. Un état est représenté par un cercle, et des flèches montrent l’effet des commandes dans les différents états.
+
+\begin{BrochureNoBreak}
+Voici le diagramme états-transitions de la grue:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{247.5px}\input{\taskGraphicsFolder/graphics/2026-CZ-05-diI_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Diagramme états-transitions: \href{https://fr.wikipedia.org/wiki/Diagramme_\%C3\%A9tats-transitions}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Diagramme\_états-transitions}}
+  \item Automate fini: \href{https://fr.wikipedia.org/wiki/Automate_fini}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Automate\_fini}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={VanicekJiri}, name={Jiří Vaníček}, email={vanicek@jcu.cz}, country=cz}
+\BrochureAddTaskAuthor{key={PalopBelen}, name={Belén Palop}, email={b.palop@ucm.es}, country=es}
+\BrochureAddTaskAuthor{key={DagieneValentina}, name={Valentina Dagienė}, email={valentina.dagiene@mif.vu.lt}, country=lt}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwenjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

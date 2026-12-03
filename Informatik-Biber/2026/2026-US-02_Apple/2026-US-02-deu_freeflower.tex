@@ -1,0 +1,107 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{1}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Apfel essen}
+\renewcommand{\taskCountry}{US}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Dani hat einen roten Apfel gegessen. \\
+Dabei hat Dani Fotos vom Apfel gemacht. \\
+Die Fotos sind durcheinandergeraten, auch mit anderen Fotos.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+In welcher Reihenfolge hat Dani die Fotos vom roten Apfel gemacht?
+
+{\centering%
+\begingroup\def\svgwidth{370.9px}\input{\taskGraphicsFolder/graphics/2026-US-02-task_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+So ist es richtig:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{1\linewidth}\input{\taskGraphicsFolder/graphics/2026-US-02-explanation1-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Wenn man einen Apfel isst, bleibt immer weniger vom Apfel übrig.  In der richtigen Reihenfolge muss also auf jedem Foto weniger Apfel zu sehen sein als auf dem Foto davor – so wie oben:
+
+\begin{enumerate}
+  \item Der rote Apfel ist noch ganz.
+  \item Der rote Apfel ist einmal angebissen.
+  \item Der rote Apfel ist fast zur Hälfte gegessen.
+  \item Der rote Apfel ist auf der anderen Seite angebissen.
+  \item Vom roten Apfel ist nur noch das Gehäuse übrig.
+\end{enumerate}
+
+Die Fotos \raisebox{-0.5ex}{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-US-02-applewithworm_svg-tex.pdf_tex}\endgroup} und \raisebox{-0.5ex}{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-US-02-pear_svg-tex.pdf_tex}\endgroup} sind keine Fotos vom roten Apfel.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Auf Danis Fotos vom roten Apfel ist unterschiedlich viel vom Apfel übrig.  Deshalb kann man zwei Fotos miteinander vergleichen und genau feststellen: Das Foto, auf dem mehr vom Apfel zu sehen ist, hat Dani vor dem anderen Foto gemacht.  Das ist so wie bei zwei unterschiedlichen Zahlen, für die man genau feststellen kann, welche von beiden kleiner ist als die andere.  Für die Fotos kann man so wie für Zahlen sagen, dass sie eine Ordnung haben.
+
+Wenn Dinge eine Ordnung haben, kann man sie in einer Reihenfolge anordnen: Zahlen nach ihrer Grösse und die Fotos vom roten Apfel danach, wann Dani sie gemacht hat.  Dieses Anordnen nennt man auch Sortieren.  In dieser Biberaufgabe haben wir nach umgekehrter Grösse sortiert, und zwar so:  Zuerst haben wir das Foto genommen, auf dem der Apfel noch am grössten war.  Aus den restlichen Fotos haben wir dann wieder das genommen, auf dem der Apfel noch am grössten war.  Und so weiter.  Diese Sortier-Methode ist in der Informatik bekannt und hat sogar einen englischen Namen:  Selection Sort.  Diese Methode ist ganz praktisch, zum Beispiel wenn man Bücher im Regal nach Autoren sortieren will.  Aber sie ist nicht besonders schnell.  Und weil Computer meistens viele Daten sortieren müssen, kennt die Informatik schnellere Sortier-Methoden, die für Computerprogramme besser geeignet sind.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Selection Sort Algorithmus: \href{https://de.wikipedia.org/wiki/Selectionsort}{\BrochureUrlText{https://de.wikipedia.org/wiki/Selectionsort}}
+  \item Algorithmus: \href{https://scratch.mit.edu}{\BrochureUrlText{https://scratch.mit.edu}}, \href{https://de.wikipedia.org/wiki/Algorithmus}{\BrochureUrlText{https://de.wikipedia.org/wiki/Algorithmus}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={StijfAlieke}, name={Alieke Stijf}, email={alieke_stijf@hotmail.com}, country=nl}
+\BrochureAddTaskAuthor{key={WillekesKyra}, name={Kyra Willekes}, email={kwillekes@eljakim.nl}, country=us}
+\BrochureAddTaskAuthor{key={OzdemirOzgur}, name={Özgür Özdemir}, email={ozguregitim@gmail.com}, country=tr}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={SchmidMariaAndrea}, name={Andrea Maria Schmid}, email={andrea.schmid3@phlu.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+
+\newpage}{}

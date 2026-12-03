@@ -1,0 +1,145 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{3}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Billes musicales}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{wrapfigure}{R}{134.2px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/taskbodyCH-compatible_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+Marta a un kit de construction pour assembler des circuits à billes musicaux. Il contient $6$ cloches (A à F), qui produisent chacune un son différent quand une bille les tape. Les cloches peuvent être fixées à $6$ positions différentes sur un support. Tu peux voir un circuit complet à droite.
+
+Une bille roule de haut en bas. Sur son chemin, elle commence par tomber sur la cloche du haut, puis sur une cloche de la deuxième rangée et enfin sur une cloche de la troisième rangée. Elle produit alors une mélodie à $3$ sons. Sur chaque cloche, la bille roule aléatoirement vers la gauche ou vers la droite – il y a donc plusieurs chemins possibles le long des cloches.
+
+\begin{tblr}{colspec={ @{} Q[co=1,l,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Pour le circuit du haut, il existe les chemins suivants:} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodies-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Marta aime certaines mélodies, mais d’autres pas du tout. C’est pour cela qu’elle veut construire un circuit sur lequel la bille peut parcourir…
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] | Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{… au moins les chemins suivants:} & \SetCell{f,font=\bfseries\setstretch{1.0}}{… mais en aucun cas les chemins suivants:} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+  {n’importe lequel des chemins avec les trois cloches \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/A-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/C-compatible_svg-tex.pdf_tex}\endgroup} et \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup}} & {tous les chemins avec les cloches \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup} et \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/F-compatible_svg-tex.pdf_tex}\endgroup}} \\ 
+  {n’importe lequel des chemins avec les deux cloches \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup} et \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup}} & {le chemin \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie1-compatible_svg-tex.pdf_tex}\endgroup}} \\ 
+  {le chemin \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie2-compatible_svg-tex.pdf_tex}\endgroup}} & {}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Aide Marta à fixer les billes aux bonnes positions.
+
+{\centering%
+\begingroup\def\svgwidth{248.2px}\input{\taskGraphicsFolder/graphics/question-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Lorsque les cloches sont fixées comme cela, …} & {les chemins suivants sont possibles:} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/solution-compatible_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodies-solution-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Parmi les chemins possibles sont tous les chemins souhaités par Marta, mais aucun des chemins \enquote{interdits}:
+
+\begin{itemize}
+  \item Le chemin C \ensuremath{\rightarrow} E \ensuremath{\rightarrow} A est un chemin avec les trois cloches A, C, E; le chemin C \ensuremath{\rightarrow} E \ensuremath{\rightarrow} B est un chemin avec les deux cloches B et E; et le chemin C \ensuremath{\rightarrow} F \ensuremath{\rightarrow} D est aussi possible.
+  \item La bille ne peut pas prendre un chemin passant par les cloches B et F, ni prendre le chemin B \ensuremath{\rightarrow} A \ensuremath{\rightarrow} D.
+\end{itemize}
+
+Comment faire pour déterminer ce positionnement des cloches? Nous devons faire en sorte que la bille puisse passer par tous les chemins souhaités, mais aucun des chemins interdits. Pour cela, nous ajoutons un à un les chemins souhaités tout en évitant les chemins interdits.
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\textbf{Étape 1: ajouter le chemin \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie2-compatible_svg-tex.pdf_tex}\endgroup}}} & {} \\ 
+  {C doit être fixé en haut, F dans la deuxième rangée et D dans la troisième rangée. Nous décidons de mettre F à la position de de droite, et D doit donc être soit au milieu, soit à droite de la troisième rangée.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/explanation1-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\textbf{Étape 2: ajouter les chemins avec \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/A-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/C-compatible_svg-tex.pdf_tex}\endgroup} et \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup}, et avec \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup} et \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup}}} & {} \\ 
+  {C est déjà fixé en haut. En dessous, E doit être dans un chemin avec A et dans un chemin avec B. Pour cela, il faut fixer E en dessus de A et de B. Il faut donc fixer E à gauche de la deuxièeme rangée et A et B à gauche ou au mileu de la troisième rangée.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{153.7px}\input{\taskGraphicsFolder/graphics/explanation2-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\textbf{Étape 3: éviter le chemin \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie1-compatible_svg-tex.pdf_tex}\endgroup}}
+
+Comme C est déjà fixé en haut, aucun chemin ne peut commencer par B.
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\textbf{Étape 4: éviter tous les chemins avec \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup} et \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/F-compatible_svg-tex.pdf_tex}\endgroup}}} & {} \\ 
+  {Comme C est déjà fixé tout en haut et F dans la deuxième rangée, il faut juste éviter que la bille puisse rouler de F à B. Dans la troisième rangée, il faut donc mettre B à gauche, A au milieu et D à droite.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{146.5px}\input{\taskGraphicsFolder/graphics/explanation3-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[c,m] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Il y a deux bonnes réponses possibles, car le positionnement symétrique des cloches permet à la bille de suivre les mêmes chemins.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/solution-compatible_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/solution2-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Tu as construit un circuit à billes en positionnant les cloches pour que les billes ne puissent parcourir que les chemins désirés et aucun des chemins interdits. Ton positionnement des cloches satisfait donc les conditions, ou \emph{contraintes}, de Marta. En informatique, de tels \emph{problèmes de satisfaction de contraintes} (CSP, \enquote{constraint satisfaction problem} en anglais) sont très fréquents, par exemple pour la création des horaires d’une école.
+
+Pour résoudre ces problèmes, il s’agit habituellement de choisir des éléments individuels pour qu’un ensemble de contraintes soit satisfaites et une solution trouvée. Un algorithme simple pour résoudre les CSP serait donc de combiner les éléments de manières différentes jusqu’à ce qu’une solution soit trouvée. Cela pourrait durer longtemps, même pour un ordinateur, s’il y a beaucoup de combinaisons possibles.
+
+Une meilleure stratégie est le \emph{retour sur trace}: les solutions possibles sont construites pas à pas en revenant un pas en arrière lors de contradictions. Cela permet d’exclure plusieurs mauvaises possibilités d’un coup.  On peut aussi appliquer cette méthode dans cet exercice du Castor: on choisit une cloche pour chaque position l’une après l’autre de manière à ce que toutes les contraintes soient satisfaites. Si ce n’est pas possible pour une position, on revient à la position précédente et y remplace la cloche par une autre avant de continuer.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Problème de satisfaction de contraintes (CSP): \href{https://fr.wikipedia.org/wiki/Probl\%C3\%A8me_de_satisfaction_de_contraintes}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Problème\_de\_satisfaction\_de\_contraintes}}
+  \item Retour sur trace: \href{https://fr.wikipedia.org/wiki/Retour_sur_trace}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Retour\_sur\_trace}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={HyyroHeikki}, name={Heikki Hyyro}, email={heikki.hyyro@tuni.fi}, country=fi}
+\BrochureAddTaskAuthor{key={PavarangkoonPraphan}, name={Praphan Pavarangkoon}, email={praphan@it.kmitl.ac.th}, country=th}
+\BrochureAddTaskAuthor{key={MasiulionyteDagieneVaida}, name={Vaida Masiulionytė-Dagienė}, email={vaida.masiulionyte-dagiene@mif.vu.lt}, country=lt}
+\BrochureAddTaskAuthor{key={NaughtonThomas}, name={Thomas Naughton}, email={tomn@cs.nuim.ie}, country=ie}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

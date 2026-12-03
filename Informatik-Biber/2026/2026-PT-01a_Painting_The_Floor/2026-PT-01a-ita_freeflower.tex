@@ -1,0 +1,168 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{4}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Tinto Azul}
+\renewcommand{\taskCountry}{PT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+L’imbianchino Tinto Azul è molto specializzato:  dipinge soltanto pavimenti composti da piastrelle quadrate \raisebox{-0.5ex}{\begingroup\def\svgwidth{24.5px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-tilewhite_svg-tex.pdf_tex}\endgroup}.
+
+Per farlo, esegue soltanto queste due azioni:
+
+\begin{tblr}{ @{} Q[c,m] Q[l,m] Q[c,m] @{} }
+  {} & {• dipingere di blu un’intera riga:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{32.5px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionblue_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {} & {• dipingere di rosso un’intera colonna:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{24.5px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionred_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+Tinto può anche ridipingere sopra i colori già stesi.  Alla fine, sul pavimento si ottiene un motivo blu e rosso.
+
+\begin{BrochureNoBreak}
+Un esempio: su un pavimento con tre righe e due colonne, Tinto può dipingere il motivo all’estrema destra in questo modo:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{426.4px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-taskbody_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Ora Tinto deve dipingere un pavimento e ha quattro idee. Una di esse è impossibile da creare.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quale motivo è impossibile da riprodurre?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] Q[c,m] @{} }
+  {A)} & {B)} & {C)} & {D)} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerA_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerB_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerC_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerD_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La risposta corretta è C.
+
+Dapprima spieghiamo in che modo Tinto è in grado di dipingere i motivi nelle risposte A, B e D.
+
+\begin{BrochureNoBreak}
+I passaggi necessari per pitturare il motivo nella risposta A sono sei. Tinto procede come segue:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{318.2px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explA_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Per ricostruire i singoli passaggi ragioniamo, per così dire, \enquote{a ritroso}:
+
+\begin{itemize}
+  \item Nell’ultimo passaggio ($6$) Tinto ha dipinto di rosso la colonna di sinistra. Questa colonna è l’unica completamente rossa. Nessuna delle sue piastrella verrà ricoperta, in seguito, di blu.
+  \item Nei due passaggi precedenti ($4$, $5$) Tinto ha dipinto di blu le due righe centrali. Più in là (nel passaggio $6$), la prima piastrella di ciascuna riga verrà ricoperta di rosso.
+  \item Nel passaggio precedente ($3$), Tinto ha colorato di rosso la colonna di destra. Sappiamo infatti che Tinto in seguito (passaggi $4$ e $5$) ricoprirà di blu le sue due piastrelle centrali, ma non le rispettive piastrelle in alto e in basso.
+  \item Per la medesima ragione, Tinto ha colorato di blu, sull’arco di due passaggi ($1$ e $2$), la riga superiore e quella inferiore.
+\end{itemize}
+
+\begin{BrochureNoBreak}
+Ragionamenti simili ci permettono di capire come Tinto abbia dipinto i motivi nelle risposte B e D:
+
+\nopagebreak
+
+Pavimento B:
+\end{BrochureNoBreak}
+
+{\centering%
+\begingroup\def\svgwidth{323.3px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explB_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+Pavimento D:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{323.3px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explD_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Per quale ragione Tinto non è in grado di dipingere il motivo della risposta C? Anche in questo caso potremmo procedere a ritroso. L’argomentazione è tuttavia complicata. Cambiamo pertanto l’approccio e facciamo leva sul fatto che il pavimento è composto da singoli quadrati disposti in quattro righe e quattro colonne. Assegniamo ad ogni riga e ad ogni colonna un numero da $1$ a $4$ e descriviamo le due azioni come segue:
+
+\begin{itemize}
+  \item Tinto dipinge una riga di blu \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionblue_svg-tex.pdf_tex}\endgroup}: B1 – B4
+  \item Tinto dipinge una colonna di rosso \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{13px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionred_svg-tex.pdf_tex}\endgroup}: R1 – R4
+\end{itemize}
+
+Il quadrato (\emph{x},\emph{y}) nella riga \emph{x} e nella colonna \emph{y} viene pitturata con le azioni B\emph{x} o R\emph{y}.
+
+{\centering%
+\begingroup\def\svgwidth{150.8px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explc-setup-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+Il colore attuale del quadrato (\emph{x},\emph{y}) ci consente di determinare quale delle due azioni sia stata eseguita per ultima: se il quadrato è blu, l’azione R\emph{y} viene eseguita, se del caso, prima di B\emph{x}, altrimenti vale il contrario.
+
+{\centering%
+\begingroup\def\svgwidth{124.1px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explC-graph-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+Determiniamo quest’ordine per tutti i quadrati e otteniamo il diagramma soprastante. Una freccia da una prima a una seconda azione indica che la prima azione è stata eseguita prima della seconda. Per il quadrato blu ($2$,$3$) c’è quindi una freccia che va da R3 a B2.
+
+Le frecce evidenziate in giallo ci permettono di scoprire una sottile contraddizione: R2 viene eseguita prima di B2, B2 viene eseguita prima di R4, R4 viene eseguita prima di B4, e, da ultimo, B4 dovrebbe venir prima di R2. B4 non può venire eseguita prima di R2 e, nel contempo, dopo R2. Proprio per questo motivo Tinto non sarà mai in grado di dipingere il motivo della risposta C.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Ogni motivo colorato ci fornisce un indizio su quale delle sue due azioni Tinto abbia eseguito per ultima. Le due azioni sono la base di ciò che le informatiche e gli informatici chiamano un \emph{procedimento deterministico}: l’esecuzione di ogni singola operazione porta da uno \emph{stato} (cioè da un motivo dipinto sul pavimento) ad un altro stato in modo unico e prestabilito. Lo \emph{stato finale} è determinato completamente dallo stato iniziale (in questo task partiamo da un pavimento privo di colore) e dalla sequenza delle operazioni.
+
+Se osserviamo un motivo e ci chiediamo se sia possibile o meno dipingerlo con le azioni a nostra disposizione, cerchiamo di ricostruire, partendo dallo stato finale, la sequenza delle azioni che ha portato, passo dopo passo, a tale stato. Questo tipo di ricostruzione a ritroso può aiutarci a scoprire errori di programmazione: durante il processo di \emph{debugging} verifichiamo in modo molto simile se, e come, un output errato di un programma possa essere stato prodotto dalla sequenza delle operazioni che abbiamo programmato.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Debugging: \href{https://it.wikipedia.org/wiki/Debugging}{\BrochureUrlText{https://it.wikipedia.org/wiki/Debugging}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={RibeiroPedro}, name={Pedro Ribeiro}, email={pribeiro@dcc.fc.up.pt}, country=pt}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={BockenhauerHansJoachim}, name={Hans-Joachim Böckenhauer}, email={hjb@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+
+\newpage}{}

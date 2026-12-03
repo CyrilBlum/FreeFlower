@@ -1,0 +1,167 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{4}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Rénovation de carrelage}
+\renewcommand{\taskCountry}{PT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Le peintre Tinto Azul est très spécialisé: il ne peint que les sols carrelés avec des catelles carrées \raisebox{-0.5ex}{\begingroup\def\svgwidth{24.5px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-tilewhite_svg-tex.pdf_tex}\endgroup}.
+
+Il ne fait que deux choses:
+
+\begin{tblr}{ @{} Q[c,m] Q[l,m] Q[c,m] @{} }
+  {} & {• Peindre toute une ligne en bleu:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{32.5px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionblue_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {} & {• Peindre toute une colonne en rouge:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{24.5px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionred_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+Tinto peut aussi repeindre par-dessus les couleurs déjà appliquées. À la fin, il a peint un motif bleu et rouge sur le sol.
+
+\begin{BrochureNoBreak}
+Voici un exemple: sur un sol composé de $3$ lignes et de $2$ colonnes, Tinto peut réaliser le motif tout à droite de la manière suivante:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{426.4px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-taskbody_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Lequel des motifs ci-dessous ne peut-il \emph{pas} peindre?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] Q[c,m] @{} }
+  {A)} & {B)} & {C)} & {D)} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerA_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerB_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerC_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerD_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La bonne réponse est C.
+
+Regardons comment Tinto peut peindre chacun des motifs des réponses A, B et D.
+
+\begin{BrochureNoBreak}
+Tinto peut peindre le motif de la réponse A en six étapes:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{318.2px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explA_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Pour trouver cette séquence, on peut réfléchir «à rebours», en commençant par la dernière étape:
+
+\begin{itemize}
+  \item À la dernière étape ($6$), Tinto a peint la colonne de gauche en rouge: cette colonne est entièrement rouge et aucune de ses cases n’a été recouverte de bleu.
+  \item Aux deux étapes précédentes ($4$ et $5$), Tinto a peint les deux lignes du milieu en bleu. Seule la colonne de gauche a été peinte en rouge par dessus ces deux lignes à l’étape $6$.
+  \item À l’étape d’avant ($3$), Tinto a peint la colonne de droite en rouge. Ses deux cases du milieu ont ensuite été recouvertes de bleu  aux étapes $4$ et $5$, mais pas celles du haut et du bas.
+  \item Tinto a donc forcément commencé par peindre en bleu la ligne du haut et celle du bas en deux étapes ($1$ et $2$).
+\end{itemize}
+
+En réfléchissant de manière similaire, nous pouvons trouver comment Tinto peut peindre les motifs des réponses B et D.
+
+\begin{BrochureNoBreak}
+Motif B:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{323.3px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explB_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+\begin{BrochureNoBreak}
+Motif D:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{323.3px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explD_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Mais pourquoi Tinto ne peut-il pas peindre le motif de la réponse C? Nous pourrions là aussi essayer de raisonner à rebours, mais le raisonnement devient assez compliqué. Il nous faut donc trouver une autre perspective. Nous utilisons le fait que le motif est composé de catelles disposés en $4$ lignes et $4$ colonnes. Nous attribuons un numéro de $1$ à $4$ à chaque ligne et à chaque colonne. Les opérations de peinture de Tinto peuvent être désignées comme cela:
+
+\begin{itemize}
+  \item Peindre une ligne en bleu \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionblue_svg-tex.pdf_tex}\endgroup}: B1 à B4
+  \item Peindre une colonne en rouge \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{13px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionred_svg-tex.pdf_tex}\endgroup}: R1 à R4
+\end{itemize}
+
+La catelle (\emph{x}, \emph{y)},qui se trouve dans la ligne \emph{x} et dans la colonne \emph{y} peut donc être colorée par les opérations B\emph{x} et R\emph{y}.
+
+{\centering%
+\begingroup\def\svgwidth{150.8px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explc-setup-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+La couleur de la catelle (\emph{x}, \emph{y}) nous indique laquelle de ces deux opérations de peinture Tinto a effectuée en dernier: si la catelle est bleue, cela signifie que R\emph{y} a été effectuée avant B\emph{x}. Si la catelle est rouge, c’est l’inverse. Prenons par exemple la catelle bleus ($2$,$3$) de la réponse C: nous pouvons en déduire que si R3 a été effectuée, elle l’a été avant B2.
+
+{\centering%
+\begingroup\def\svgwidth{124.1px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explC-graph-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+En déterminant cet ordre pour toutes les catelles, on obtient le diagramme de droite. Une flèche reliant une première opération à une deuxième indique que la première a été effectuée avant la deuxième. Pour la catelle ($2$,$3$), par exemple, une flèche va donc de l’action R3 vers l’action B2.
+
+En observant les flèches surlignées en jaune, nous remarquons une contradiction : R2 est effectuée avant B2, B2 avant R4, R4 avant B4 et, enfin, B4 devrait être effectuée avant R2. Mais B4 ne peut pas être effectuée à la fois avant et après R2! C’est précisément pour cette raison que Tinto ne peut pas peindre le motif de la réponse C.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Chaque motif nous donne une indication sur laquelle des deux opérations de peinture Tinto a effectuée en dernier. Ces deux opérations sont à la base de ce que les informaticiennes et informaticiens appellent un \emph{processus déterministe}: chaque exécution d’une opération fait passer d’un état (c’est-à-dire un motif) à un autre état selon des règles définies. L’\emph{état final} est entièrement déterminé par l’\emph{état initial} (ici, le sol non peint) et par la séquence des opérations de peinture.
+
+Lorsque nous observons un motif et nous demandons s’il a pu être réalisé par plusieurs opérations de peinture, nous essayons de retrouver, à partir de l’état final, la séquence d’opérations qui a permis de l’obtenir. Ce type de recherche à rebours peut être utile pour trouver des erreurs (des \emph{bugs}) dans un programme (\emph{déboguer}): on vérifie comme cela si – et comment – le résultat incorrect d’un programme a pu être obtenu à partir d’une séquence d’opérations programmées.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Bug: \href{https://fr.wikipedia.org/wiki/Bug_(informatique)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Bug\_(informatique)}}
+  \item Débogueur: \href{https://fr.wikipedia.org/wiki/D\%C3\%A9bogueur}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Débogueur}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={RibeiroPedro}, name={Pedro Ribeiro}, email={pribeiro@dcc.fc.up.pt}, country=pt}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={BockenhauerHansJoachim}, name={Hans-Joachim Böckenhauer}, email={hjb@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,176 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Feux synchronisés}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Les réseaux de Petri permettent de décrire le fonctionnement de systèmes.
+
+Un réseau de Petri simple se représente à l’aide de cercles et de carrés. Un carré possède:
+
+\begin{itemize}
+  \item des \emph{cercles d’entrée}, reconnaissables à une flèche qui va du cercle vers le carré;
+  \item des \emph{cercles de sortie}, reconnaissables à une flèche qui va du carré vers le cercle.
+\end{itemize}
+
+Un cercle peut contenir un jeton \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-DE-11-token_svg-tex.pdf_tex}\endgroup}. Si tous les cercles d’entrée d’un carré contiennent un jeton, alors le carré s’active. Quand le carré est activé, tous les cercles d’entrée deviennent vides et chaque cercle de sortie reçoit un jeton.
+
+Voici quelques exemples. Le troisième exemple est le seul dans lequel le carré n’est \emph{pas} activé.
+
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Avant} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Après} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Carré activé} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody1A_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody1B_svg-tex.pdf_tex}\endgroup}}} & {oui} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody2A_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody2B_svg-tex.pdf_tex}\endgroup}}} & {oui} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody3A_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody3B_svg-tex.pdf_tex}\endgroup}}} & {non} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody4A_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody4B_svg-tex.pdf_tex}\endgroup}}} & {oui} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+\end{tblr}
+
+\par}
+
+Le réseau de Petri suivant décrit le fonctionnement de deux feux de circulation pour piétons.
+Les jetons indiquent si un feu est rouge ou vert.
+Au départ, le feu $1$ est vert et le feu $2$ est rouge.
+
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[c,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody1-fra-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{64.9px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody-Ampeln-compatible_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+\par}
+
+
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Lesquelles des affirmations suivantes sont toujours vraies pour le réseau et les deux feux?
+Plusieurs affirmations peuvent être vraies.
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{enumerate}[A)]
+  \item Le feu $1$ ne peut jamais être rouge pendant que le feu $2$ est vert.
+  \item Les cercles de ce réseau de Petri ne contiennent jamais plus de $3$ jetons en tout.
+  \item Les deux feux ne sont jamais rouges en même temps.
+  \item Les deux feux ne sont jamais verts en même temps.
+\end{enumerate}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Les réponses B et D sont toujours vraies. Par contre, les réponses A et C sont fausses.
+
+\begin{BrochureNoBreak}
+Dans le réseau de Petri des feux de circulation, $4$ carrés sont activés l’un après l’autre avant que le réseau ne revienne à son état de départ. Considérons ces $4$ étapes. Pour faciliter les explications, nous avons donné une lettre à chaque carré:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-11-expla0-fra-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+\begin{BrochureNoBreak}
+\textbf{Étape 1:} dans l’état de départ, seul le carré b est activé, car c’est le seul dont tous les cercles d’entrée contiennent un jeton. Après son activation, le cercle d’entrée de B devient vide et chacun de ses cercles de sortie reçoit un jeton:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-11-expla1-fra-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Dans cet état, les deux feux sont rouges. L’affirmation C est donc fausse.
+
+\begin{BrochureNoBreak}
+\textbf{Étape 2:} seul le carré c est activé. On obtient alors l’état suivant:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-11-expla2-fra-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Dans cet état, le feu $1$ est rouge et le feu $2$ est vert. L’affirmation A est donc fausse.
+
+\begin{BrochureNoBreak}
+\textbf{Étape 3:} seul le carré d est activé. On obtient alors l’état suivant:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-11-expla3-fra-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Les deux feux sont rouges. Cela confirme que l’affirmation C est fausse.
+
+\textbf{Étape 4:} seul le carré a est activé. Le système revient alors à son état de départ.
+
+Ces quatre étapes se répètent toujours dans le même ordre. Les quatre états présentés sont donc les seuls états possibles du système. Les deux feux ne sont verts en même temps dans aucun de ces quatre états: l’affirmation D est donc correcte. De plus, à aucun moment les cercles du réseau de Petri ne contiennent plus de trois jetons en tout. L’affirmation B est donc également correcte.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Cet exercice du Castor utilise une forme simplifiée des \emph{réseaux de Petri}, un modèle mathématique issu de l’informatique théorique. Les réseaux de Petri ont été introduits dans les années $1960$ par \emph{Carl Adam Petri} dans sa thèse de doctorat. Il les a développés pour étudier des processus dans lesquels plusieurs actions peuvent se dérouler en même temps.
+
+L’un des grands avantages des réseaux de Petri est qu’ils permettent de représenter clairement et simplement plusieurs phénomènes: des actions qui se déroulent en parallèle, leur synchronisation et le partage de ressources. On peut ainsi examiner avec précision les différents états d’un système et les transitions entre ces états, tout en utilisant un modèle intuitif et facile à comprendre.
+
+Les réseaux de Petri sont utilisés dans de nombreux domaines pratiques, par exemple pour les feux de circulation, les protocoles de communication, les processus de production, les systèmes d’exploitation et les systèmes informatiques répartis. Cet exercice montre comment les réseaux de Petri permettent de représenter des systèmes réels et de vérifier certaines propriétés de sécurité. Par exemple, ils peuvent servir à vérifier que deux feux de circulation ne sont jamais verts en même temps.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Réseau de Petri: \href{https://fr.wikipedia.org/wiki/R\%C3\%A9seau_de_Petri}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Réseau\_de\_Petri}}
+  \item Carl Adam Petri: \href{https://fr.wikipedia.org/wiki/Carl_Adam_Petri}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Carl\_Adam\_Petri}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

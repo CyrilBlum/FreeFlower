@@ -1,0 +1,162 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Il gioco delle monete}
+\renewcommand{\taskCountry}{AT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+In un gioco ci sono
+
+\begin{itemize}
+  \item sei monete, numerate da $1$ a $6$, e
+  \item una tavola da gioco con i posti numerati da $1$ a $6$.
+\end{itemize}
+
+\begin{tblr}{colspec={ @{} Q[co=1,l,m] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {All’inizio del gioco le monete vengono disposte a caso sui posti, per esempio così:} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1A_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Lo scopo del gioco è mettere tutte le monete al posto giusto nel minor numero possibile di turni: la moneta $1$ sul posto $1$, la moneta $2$ sul posto $2$ e così via.
+
+Un turno è composto dai seguenti passi:
+
+\begin{tblr}{colspec={ @{} Q[r,h] Q[co=1,j,h] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Passo} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Esempio} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+  {1} & {Prendi la prima moneta da sinistra che si trova al posto sbagliato e spostala in alto, sopra il suo posto giusto.  In questo modo si libera un posto.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1B_svg-tex.pdf_tex}\endgroup}} \\ 
+  {2} & {Metti sul posto libero la moneta giusta (liberando così un altro posto) e continua in questo modo finché non si libera il posto sotto la moneta spostata in alto.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1C_svg-tex.pdf_tex}\endgroup}} \\ 
+  {} & {} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1D_svg-tex.pdf_tex}\endgroup}} \\ 
+  {3} & {Ora metti la moneta che si trova in alto sul suo posto giusto, che è libero. Il turno è così concluso e tutti i posti sono di nuovo occupati.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1E_svg-tex.pdf_tex}\endgroup}} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+\end{tblr}
+
+Si giocano altri round finché tutte le monete non sono al proprio posto.
+
+Ora vogliamo ricominciare il gioco da capo.  Le monete vengono di nuovo disposte a caso sui posti, ma in modo tale che nessuna moneta si trovi al posto giusto.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quanti turni servono \textbf{almeno}, in questo caso, per mettere ogni moneta al posto giusto? \\
+E quanti ne servono \textbf{al massimo}?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{enumerate}[A)]
+  \item almeno $1$ turno, al massimo $3$ turni
+  \item almeno $1$ turno, al massimo $6$ turni
+  \item almeno $2$ turni, al massimo $3$ turni
+  \item almeno $2$ turni, al massimo $6$ turni
+\end{enumerate}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La risposta corretta è A.
+
+Per prima cosa ci chiediamo quanti turni servano \emph{almeno} per mettere ogni moneta al posto giusto.
+
+\begin{wrapfigure}{L}{147.2px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02_explanation_min_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+Poiché all’inizio nessuna moneta si trova al posto giusto, serve sicuramente almeno un turno. Ma è possibile cavarsela con un solo turno?
+
+A sinistra si vede che è effettivamente possibile: tutte le monete si trovano esattamente un posto a destra rispetto al loro posto giusto, tranne la moneta $6$, che si trova sul posto $1$, tutto a sinistra.
+
+\begin{itemize}
+  \item Nel passo $1$ del turno, la moneta $6$ viene spostata in alto, sopra il posto $6$.
+  \item Nel passo $2$ tutte le altre monete possono essere spostate di un posto verso sinistra, cioè sul loro posto giusto. A quel punto il posto $6$ è libero, quindi
+  \item nel passo $3$ anche la moneta $6$ può essere messa al posto giusto.
+\end{itemize}
+
+\wrapfill
+E quanti turni servono \emph{al massimo}?
+
+Nell’esempio qui sopra, risolto in un solo turno, tutte e sei le monete formano un gruppo particolare: ogni moneta si trova su un posto che è quello giusto per un’altra moneta dello stesso gruppo.
+
+Le monete di un gruppo di questo tipo formano un \emph{ciclo}; nell’esempio qui sopra:  $6$ \ensuremath{\rightarrow} $1$ (significa: la moneta $6$ si trova sul posto della moneta $1$) \ensuremath{\rightarrow} $2$ \ensuremath{\rightarrow} $3$ \ensuremath{\rightarrow} $4$ \ensuremath{\rightarrow} $5$ \ensuremath{\rightarrow} $6$.
+
+Nell’esempio del testo del compito ci sono due cicli:  $2$ \ensuremath{\rightarrow} $1$ \ensuremath{\rightarrow} $3$ \ensuremath{\rightarrow} $2$ e $6$ \ensuremath{\rightarrow} $4$ \ensuremath{\rightarrow} $5$ \ensuremath{\rightarrow} $6$.
+
+\clearpage
+\begin{wrapfigure}{L}{147.2px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02_explanation_max_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+In ogni turno del gioco viene risolto esattamente un ciclo, cioè tutte le sue monete vengono messe al posto giusto.
+
+Poiché un ciclo è composto da almeno due monete, sei monete possono formare al massimo tre cicli.  In questo caso, il peggiore per il gioco, servono quindi al massimo tre turni per mettere ogni moneta al posto giusto.
+
+A sinistra si vede come la disposizione delle monete con i cicli $2$ \ensuremath{\rightarrow} $1$ \ensuremath{\rightarrow} $2$, $4$ \ensuremath{\rightarrow} $3$ \ensuremath{\rightarrow} $4$ e $6$ \ensuremath{\rightarrow} $5$ \ensuremath{\rightarrow} $6$ viene ordinata in tre turni.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Nel gioco delle monete di questo compito, le monete vengono \emph{ordinate}. Ordinare significa disporre dei dati secondo una determinata regola. I programmi per computer ordinano dati molto spesso: per esempio, mettono in ordine numeri in base al loro valore, file in base al nome oppure dati nella memoria di lavoro in base al momento dell’ultimo accesso.  Lo fanno perché, di solito, accedere a dati ordinati è molto più veloce che accedere a dati non ordinati.  In tutti questi esempi, l’ordinamento si basa su una \emph{relazione d’ordine}, che permette di confrontare gli oggetti tra loro.  I programmi possono quindi confrontare i valori di due oggetti per stabilire la loro posizione nella disposizione ordinata.  Per questo motivo, questo tipo di ordinamento si dice \emph{basato sul confronto}.
+
+Nel gioco delle monete, invece, è ogni moneta stessa a indicare dove deve andare, cioè sul posto con il suo stesso numero.  In questo modo, con il gioco delle monete si possono ordinare monete, o numeri, senza dover confrontare i loro valori.  Per questo motivo, questo tipo di ordinamento si dice \emph{non basato sul confronto}.
+
+Poiché nei sistemi informatici si ordinano dati molto spesso, è importante che gli algoritmi di ordinamento consumino meno risorse possibile.  Il nostro algoritmo di ordinamento del gioco delle monete, per esempio, per sistemare le monete ha bisogno quasi soltanto dei posti già presenti sulla tavola da gioco.  A parte lo spazio in più per la moneta che nel passo $1$ viene messa temporaneamente sopra il suo posto giusto, per tutti gli altri spostamenti bastano i posti esistenti.  In informatica, gli algoritmi di ordinamento che se la cavano essenzialmente con lo spazio di memoria già necessario per gli oggetti da ordinare si chiamano \enquote{algoritmi in loco} (in inglese: \emph{in-place}), perché riordinano gli oggetti \enquote{sul posto}.
+
+Oltre all’\emph{occupazione di memoria} di un algoritmo, l’informatica si interessa in particolare al suo \emph{tempo di esecuzione}, cioè al numero di passi che l’algoritmo deve compiere in funzione della dimensione dell’input.  Il tempo di esecuzione dell’algoritmo del gioco delle monete si può misurare in base al numero di spostamenti delle monete. Ogni moneta appartiene a un solo ciclo e quindi viene spostata in un solo turno, e una sola volta, sul suo posto giusto.  Inoltre, in ogni turno la prima moneta viene spostata anche sopra il suo posto giusto.  Con ${n}$ monete e ${m}$ turni, il numero di spostamenti è quindi ${n+m}$.  Poiché nel caso peggiore bisogna risolvere cicli di due monete, il numero di turni può essere al massimo ${n/2}$; si ottiene quindi un numero massimo di ${n + n/2 = 3/2·n}$ spostamenti.  In informatica, un tempo di esecuzione di questo tipo, che corrisponde essenzialmente alla dimensione ${n}$ dell’input, si dice \emph{lineare}.  Solo gli algoritmi di ordinamento non basati sul confronto possono avere un tempo di esecuzione lineare; a differenza di quelli basati sul confronto, però, si possono usare solo a determinate condizioni.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Algoritmo di ordinamento: \href{https://it.wikipedia.org/wiki/Algoritmo_di_ordinamento}{\BrochureUrlText{https://it.wikipedia.org/wiki/Algoritmo\_di\_ordinamento}}
+  \item Algoritmo in loco: \href{https://it.wikipedia.org/wiki/Algoritmo_in_loco}{\BrochureUrlText{https://it.wikipedia.org/wiki/Algoritmo\_in\_loco}}
+  \item Notazione O-grande: \href{https://it.wikipedia.org/wiki/O-grande}{\BrochureUrlText{https://it.wikipedia.org/wiki/O-grande}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={GudmundsdottirArnheidur}, name={Arnheiður Guðmundsdóttir}, email={arnheidur@sky.is}, country=is}
+\BrochureAddTaskAuthor{key={CavalcanteLeonardo}, name={Leonardo Cavalcante}, email={leonardo.cavalcante@upmat.com.br}, country=br}
+\BrochureAddTaskAuthor{key={PlanEmmanuel}, name={Emmanuel Plan}, email={easyplan@gmail.com}, country=ph}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

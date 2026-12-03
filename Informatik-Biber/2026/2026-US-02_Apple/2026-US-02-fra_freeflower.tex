@@ -1,0 +1,106 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{1}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{De la pomme au trognon}
+\renewcommand{\taskCountry}{US}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Dani a mangé une pomme rouge. Il a pris des photos de la pomme en la mangeant. Les photos ont été mélangées entre elles et avec d’autres photos.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Dans quel ordre Dani a-t-il pris les photos de la pomme rouge?
+
+{\centering%
+\begingroup\def\svgwidth{370.9px}\input{\taskGraphicsFolder/graphics/2026-US-02-task_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Voici la bonne réponse:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{1\linewidth}\input{\taskGraphicsFolder/graphics/2026-US-02-explanation1-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Quand on mange une pomme, il en reste de moins en moins. Pour que les photos soient dans le bon ordre, il doit donc rester moins de pomme sur chaque photo que sur la photo précédente, comme ci-dessus.
+
+\begin{enumerate}
+  \item La pomme rouge est encore entière.
+  \item Quelqu’un a croqué une fois dans la pomme rouge.
+  \item Presque la moitié de la pomme rouge a été mangée.
+  \item Quelqu’un a croqué dans l’autre côté de la pomme rouge.
+  \item Il ne reste plus que le trognon de la pomme rouge.
+\end{enumerate}
+
+Les photos \raisebox{-0.5ex}{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-US-02-applewithworm_svg-tex.pdf_tex}\endgroup} et \raisebox{-0.5ex}{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-US-02-pear_svg-tex.pdf_tex}\endgroup} ne sont pas des photos de la pomme rouge.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Sur les photos de la pomme rouge de Dani, il reste plus ou moins de pomme. On peut donc comparer deux photos et savoir laquelle a été prise en premier: sur la photo prise en premier, il y a plus de pomme que sur l’autre photo. C’est comme avec deux nombres: on peut savoir lequel est le plus petit. Les photos, comme les nombres, peuvent donc être arrangées dans un certain ordre.
+
+Quand des choses peuvent être arrangées dans un ordre, on peut les \emph{trier}: par exemple, on peut trier les nombres du plus petit au plus grand et les photos de la pomme rouge selon le moment où Dani les a prises. Dans cet exercice du Castor, nous avons trié les photos par taille de pomme décroissante: d’abord, nous avons choisi la photo où il restait le plus de pomme. Puis, parmi les photos restantes, nous avons à nouveau choisi celle où il restait le plus de pomme. Et ainsi de suite, jusqu’à ce que toutes les photos soient triées. En informatique, cette méthode de tri est bien connue et s’appelle le \emph{tri par sélection}. Cette méthode est très pratique, par exemple pour ranger des livres sur une étagère selon le nom de leur auteur, mais elle n’est pas très rapide. Comme les ordinateurs doivent souvent trier beaucoup de données, les informaticiens et informaticiennes connaissent d’autres méthodes de tri plus rapides qui conviennent mieux aux programmes informatiques.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Tri par sélection: \href{https://fr.wikipedia.org/wiki/Tri_par_s\%C3\%A9lection}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Tri\_par\_sélection}}
+  \item Algorithme: \href{https://scratch.mit.edu}{\BrochureUrlText{https://scratch.mit.edu}}, \href{https://fr.wikipedia.org/wiki/Algorithme}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Algorithme}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={StijfAlieke}, name={Alieke Stijf}, email={alieke_stijf@hotmail.com}, country=nl}
+\BrochureAddTaskAuthor{key={WillekesKyra}, name={Kyra Willekes}, email={kwillekes@eljakim.nl}, country=us}
+\BrochureAddTaskAuthor{key={OzdemirOzgur}, name={Özgür Özdemir}, email={ozguregitim@gmail.com}, country=tr}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={SchmidMariaAndrea}, name={Andrea Maria Schmid}, email={andrea.schmid3@phlu.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

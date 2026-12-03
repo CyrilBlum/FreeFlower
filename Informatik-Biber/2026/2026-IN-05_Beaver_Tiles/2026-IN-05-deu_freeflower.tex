@@ -1,0 +1,120 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{3}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Kopf oder Zahl}
+\renewcommand{\taskCountry}{IN}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Jede Biber-Münze hat zwei Seiten: \enquote{Kopf} \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-kopf_svg-tex.pdf_tex}\endgroup} und \enquote{Zahl} \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup}.
+
+\begin{BrochureNoBreak}
+Alex hat $7$ Münzen vor sich liegen:
+
+\nopagebreak
+
+\raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-kopf_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-kopf_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup}
+\end{BrochureNoBreak}
+
+Nun dreht Alex mehrere Male genau zwei Münzen gleichzeitig um.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Wie werden Alex’ Münzen NIE liegen?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{tblr}{ @{} Q[l,m] Q[l,m] @{} }
+  {A)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerA_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {B)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerB_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {C)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerC_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {D)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerD_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Antwort B ist richtig.
+
+Immer, nachdem Alex genau zwei Münzen umgedreht hat, zeigen die beiden Münzen andere Seiten als vorher.  Es gibt drei Möglichkeiten:
+
+\begin{enumerate}
+  \item Beide Münzen zeigen nun Zahl statt vorher Kopf,
+  \item beide zeigen nun Kopf statt vorher Zahl oder
+  \item eine zeigt nun Kopf statt vorher Zahl und die andere zeigt nun Zahl statt vorher Kopf.
+\end{enumerate}
+
+Die \emph{Kopf-Anzahl} der Münzen, also die Anzahl der Münzen, die Kopf zeigen, ändert sich
+entweder um $2$ (Möglichkeiten $1$ und $2$) oder um $0$ (Möglichkeit $3$).  Es gilt also:  Ist die Kopf-Anzahl zu Beginn gerade, bleibt sie immer gerade; und ist sie zu Beginn ungerade, bleibt sie immer ungerade.
+
+Zu Beginn ist die Kopf-Anzahl von Alex’ Münzen $2$, also gerade.  Durch das Drehen können Alex’ Münzen also nur so liegen, dass die Kopf-Anzahl gerade ist – so wie in den Antworten A (Kopf-Anzahl = $4$), C (Kopf-Anzahl = $4$) und D (Kopf-Anzahl = $2$).  Sie können aber nie so liegen, dass die Kopf-Anzahl ungerade ist.  Nur in Antwort B liegen die Münzen mit ungerader Kopf-Anzahl $3$.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+(Ganze) Zahlen können gerade oder ungerade sein; das nennt man auch ihre \emph{Parität}.  In der Antworterklärung oben haben wir festgestellt, dass sich die Parität der Kopf-Anzahl von Alex’ Münzen-Reihe nicht ändern kann, wenn Alex immer genau zwei Münzen gleichzeitig dreht.
+
+In der Informatik nennen wir eine Eigenschaft, die sich durch die Anwendung bestimmter Operationen nicht ändert, eine \emph{Invariante}.  Wer die Invariante dieser Biberaufgabe entdeckt, nämlich die Parität der Kopf-Anzahl, kann sehr einfach die richtige Antwort bestimmen und muss sie nicht durch Ausprobieren herausfinden.
+
+Invarianten werden in der Informatik häufig verwendet, zum Beispiel:
+
+\begin{itemize}
+  \item um zu überprüfen, ob Algorithmen korrekt funktionieren;
+  \item um zu beweisen, dass bestimmte Zustände nicht erreicht werden können; oder
+  \item um Systeme mit vielen möglichen Zuständen zu analysieren.
+\end{itemize}
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Invariante: \href{https://de.wikipedia.org/wiki/Invariante_(Informatik)}{\BrochureUrlText{https://de.wikipedia.org/wiki/Invariante\_(Informatik)}}
+  \item Parität: \href{https://de.wikipedia.org/wiki/Parit\%C3\%A4tsbit}{\BrochureUrlText{https://de.wikipedia.org/wiki/Paritätsbit}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={KhatriGeetanjali}, name={Geetanjali Khatri}, email={geetanjali.khatri@raspberrypi.org}, country=in}
+\BrochureAddTaskAuthor{key={KaragiannisAsterios}, name={Asterios Karagiannis}, email={asteriosathena@gmail.com}, country=gr}
+\BrochureAddTaskAuthor{key={RajiLiane}, name={Liane Raji}, email={lianeraji@gmail.com}, country=ps}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+
+\newpage}{}

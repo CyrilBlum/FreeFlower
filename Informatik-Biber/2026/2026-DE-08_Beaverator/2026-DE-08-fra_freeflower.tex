@@ -1,0 +1,127 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{3}
+\setcounter{taskAgeDifficulty5to6}{3}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Filtre à poisson}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+L’app \enquote{Poissons} peut modifier des images de poissons. Tu lui indiques comment avec des smileys.
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Un smiley a des yeux, un nez et une bouche qui peuvent chacun être grands ou petits. Voici un smiley avec tout qui est petit:} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{40.4px}\input{\taskGraphicsFolder/graphics/smiley_svg-tex.pdf_tex}\endgroup}} \\ 
+  {Voilà maintenant une image de poisson. L’app peut faire de grands ou petits yeux, bouche et nageoires. Voici un poisson avec tout en petit:} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/fishexample_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Dans l’app, tu choisis maintenant un smiley qui a quelque chose de grand. Suivant ce qui est grand, une des parties du poisson va aussi devenir grande:
+
+\begin{tblr}{colspec={ @{} Q[l,m] Q[l,m] Q[l,m] Q[co=1,l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\textbf{Smiley}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{40.4px}\input{\taskGraphicsFolder/graphics/smileyA_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{40.4px}\input{\taskGraphicsFolder/graphics/smileyB_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{40.4px}\input{\taskGraphicsFolder/graphics/smileyC_svg-tex.pdf_tex}\endgroup}} \\ 
+  {\textbf{Poisson}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/fishexampleA_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{38.2px}\input{\taskGraphicsFolder/graphics/fishexampleB_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{48.3px}\input{\taskGraphicsFolder/graphics/fishexampleC_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Voici une autre image de poisson. Chez ce poisson aussi, tout est petit: \raisebox{\dimexpr -0.5ex -1.5ex \relax}{\begingroup\def\svgwidth{49.1px}\input{\taskGraphicsFolder/graphics/fishN_svg-tex.pdf_tex}\endgroup}
+
+Dans l’app, tu choisis maintenant le smiley suivant: \raisebox{\dimexpr -0.5ex -2ex \relax}{\begingroup\def\svgwidth{40.4px}\input{\taskGraphicsFolder/graphics/smileyQ_svg-tex.pdf_tex}\endgroup}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Que devient l’image du poisson?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{tblr}{colspec={ @{} Q[r,m] Q[co=1,l,m] Q[l,m] Q[co=1,l,m] Q[l,m] Q[co=1,l,m] Q[r,m] Q[co=1,l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {A)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52px}\input{\taskGraphicsFolder/graphics/fishA_svg-tex.pdf_tex}\endgroup}} & {B)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52px}\input{\taskGraphicsFolder/graphics/fishB_svg-tex.pdf_tex}\endgroup}} & {C)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{54.1px}\input{\taskGraphicsFolder/graphics/fishC_svg-tex.pdf_tex}\endgroup}} & {D)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{48.3px}\input{\taskGraphicsFolder/graphics/fishD_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La bonne réponse est B.
+
+{\centering%
+\begingroup\def\svgwidth{52px}\input{\taskGraphicsFolder/graphics/fishB_svg-tex.pdf_tex}\endgroup\par}
+
+On peut reconnaître les règles suivantes en observant les exemples:
+
+\begin{itemize}
+  \item Si le smiley a de grands yeux, les yeux du poisson deviennent grands.
+  \item Si le smiley a un grand nez, la bouche du poisson devient grande.
+  \item Si le smiley a une grande bouche, les nageoires du poisson deviennent grandes.
+\end{itemize}
+
+{\centering%
+\begingroup\def\svgwidth{132px}\input{\taskGraphicsFolder/graphics/smiley_fish_explanation_svg-tex.pdf_tex}\endgroup\par}
+
+Le smiley de la question a de grands yeux, un petit nez et une grande bouche. En suivant les règles ci-dessus, les nageoires et les yeux du poisson doivent devenir grands. La bouche reste petite.
+
+Les autres réponses sont fausses:
+
+\begin{itemize}
+  \item Réponse A: les yeux sont petits,
+  \item Réponse C: la bouche est grande,
+  \item Réponse D: les yeux et les nageoires sont petits et la bouche est grande.
+\end{itemize}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+L’app de cet exercice génère une nouvelle image à partir de deux images données. Pour cela, certaines propriétés du smiley sont reportées au poisson: la taille des yeux du smiley détermine la taille des yeux du poisson, la taille du nez du smiley détermine la taille de la bouche du poisson et la taille de la bouche du smiley détermine la taille des nageoires. C’est l’idée qui est à la base des filtres d’images: les propriétés d’un objet sont reportées aux propriétés d’un autre objet de manière systématique. L’image de poisson donne ici la forme générale alors que l’image du smiley détermine les caractéristiques qui sont modifiées.
+
+En informatique, les filtres sont importants pour beaucoup de méthodes de traitement d’image. Les programmes modernes analysent des caractéristiques sur des images, par exemple des visages, des yeux ou d’autres objets, et utilisent ces informations pour modifier ou analyser d’autres images. Un exemple connu est le \emph{Style Transfer}, dans lequel le style d’une image – par exemple le style de peinture d’un tableau – est appliqué à une autre image.
+
+L’app de cet exercice du Castor traite les images d’après des règles données. Le Style Transfer, et beaucoup d’autre méthodes modernes, n’utilisent pas de règles données par des humains, mais des règles déduites par apprentissage machine en utilisant de nombreux exemples.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Style Transfer: \href{https://morphic.com/fr/ai-glossary/style-transfer}{\BrochureUrlText{https://morphic.com/fr/ai-glossary/style-transfer}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={SchmidMariaAndrea}, name={Andrea Maria Schmid}, email={andrea.schmid3@phlu.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

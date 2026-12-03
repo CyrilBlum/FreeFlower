@@ -1,0 +1,131 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{3}
+\setcounter{taskAgeDifficulty9to10}{2}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Il metodo di Muddy}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Su un nastro trasportatore arriva della frutta in quest’ordine: prima le mele \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-DE-10-apple_svg-tex.pdf_tex}\endgroup}, poi le banane \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{25.3px}\input{\taskGraphicsFolder/graphics/2026-DE-10-banana_svg-tex.pdf_tex}\endgroup} e infine le pere \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{11.5px}\input{\taskGraphicsFolder/graphics/2026-DE-10-pear_svg-tex.pdf_tex}\endgroup}.
+
+La talpa Muddy vuole sapere se sul nastro trasportatore arriva lo stesso numero di frutti per ciascun tipo.  Muddy sa distinguere le mele, le banane e le pere.  Purtroppo non sa contare; ha però a disposizione due cesti, che sa distinguere l’uno dall’altro.
+
+{\centering%
+\begingroup\def\svgwidth{212.9px}\input{\taskGraphicsFolder/graphics/2026-DE-10-taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+Con i frutti e i cesti può fare le seguenti azioni:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-putinto1_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-putinto2_svg-tex.pdf_tex}\endgroup}} & {mettere un frutto in uno dei cesti} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-takefrom1_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-takefrom2_svg-tex.pdf_tex}\endgroup}} & {prendere un frutto qualsiasi da uno dei cesti (Muddy non può vedere quale) e metterlo da parte} \\ 
+  \SetCell[c=2]{}{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-putaside_svg-tex.pdf_tex}\endgroup}} & & {prendere un frutto dal nastro e metterlo da parte}
+\end{tblr}
+
+Con queste azioni Muddy ha ideato un metodo per gestire i frutti che arrivano sul nastro trasportatore. Applica questo metodo a ogni nuovo frutto che gli arriva e continua finché il nastro trasportatore non è vuoto, oppure finché non prova a prendere un frutto da un cesto vuoto.  Se a quel punto sia il nastro trasportatore sia i due cesti sono vuoti, allora sul nastro è arrivato lo stesso numero di mele, banane e pere.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Come funziona il metodo di Muddy?
+
+{\centering%
+\begingroup\def\svgwidth{360.8px}\input{\taskGraphicsFolder/graphics/2026-DE-10-question-ita-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Muddy ha ideato questo metodo: mette tutte le mele nel cesto $1$ e tutte le banane nel cesto $2$, o viceversa. Dopodiché, per ogni pera sul nastro trasportatore prende esattamente una mela e una banana dai cesti e infine mette da parte anche la pera.
+
+{\centering%
+\begingroup\def\svgwidth{252.5px}\input{\taskGraphicsFolder/graphics/2026-DE-10-solution-ita-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+Solo se sul nastro arriva lo stesso numero di mele, banane e pere, i due cesti e il nastro trasportatore si svuotano nello stesso momento.  Guardando più da vicino, ci sono diversi casi in cui Muddy smette di applicare il suo metodo:
+
+\nopagebreak
+
+\textbf{Caso 1:} almeno un cesto è vuoto, ma sul nastro c’è ancora almeno una pera.  Allora, …
+\end{BrochureNoBreak}
+
+\begin{itemize}
+  \item se il cesto delle mele è vuoto, sul nastro sono arrivate più pere che mele;
+  \item se il cesto delle banane è vuoto, sul nastro sono arrivate più pere che banane.
+\end{itemize}
+
+\textbf{Caso 2:} il nastro trasportatore è vuoto, ma in almeno un cesto ci sono ancora dei frutti. Allora, …
+
+\begin{itemize}
+  \item se nel cesto ci sono ancora delle mele, sul nastro sono arrivate meno pere che mele;
+  \item se nel cesto ci sono ancora delle banane, sul nastro sono arrivate meno pere che banane.
+\end{itemize}
+
+\textbf{Caso 3:} il nastro trasportatore e i due cesti sono vuoti.  Allora sul nastro è arrivato lo stesso numero di frutti per ciascun tipo.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Muddy usa due cesti per confrontare il numero dei frutti.  Più precisamente, usa i cesti per \enquote{memorizzare} le mele e le banane finché non arrivano le pere.  Poiché tiene le mele e le banane separate, per ogni pera sul nastro può prendere, senza guardare, un frutto da ciascun cesto ed essere sicuro di aver preso in tutto una mela e una banana.
+
+In informatica esiste una struttura simile a quella di questo compito: è composta da un nastro di input (come il nastro trasportatore di Muddy) e da due \emph{pile} (cioè memorie, come i cesti di Muddy) e si chiama \emph{automa a due pile}.  A differenza dei cesti di Muddy, però, nelle pile regna l’ordine: ciò che è stato messo per ultimo nella pila viene tolto per primo.
+
+In generale, gli \emph{automi} hanno un ruolo importante nell’informatica teorica.  Un automa legge dei simboli di input: a seconda del simbolo letto e del suo stato attuale, esegue delle azioni e passa a uno stato successivo. L’input viene accettato se la parola è stata letta completamente ed è stato raggiunto uno stato finale. L’insieme di tutte le parole accettate costituisce il linguaggio che l’automa riconosce.  Un automa definisce quindi un \emph{linguaggio formale}, che in alternativa può essere descritto anche da una \emph{grammatica formale}.
+
+Nell’informatica teorica esiste infatti un legame fondamentale tra i \emph{linguaggi formali} (insiemi di parole), le \emph{grammatiche formali} (gli insiemi di regole che generano questi linguaggi) e gli \emph{automi} (i modelli di macchina che riconoscono, o accettano, questi linguaggi).  Determinati tipi di automi corrispondono a determinati tipi di grammatiche, e quindi di linguaggi.  Per esempio, un linguaggio accettato da un automa a pila con una sola pila viene chiamato, nella \emph{gerarchia di Chomsky} dei linguaggi formali, linguaggio libero dal contesto. I tipici linguaggi informatici, come i linguaggi di programmazione o di markup (per es. HTML), sono liberi dal contesto e possono essere elaborati rapidamente con algoritmi efficienti.
+
+Con una sola pila, o un solo cesto, Muddy potrebbe confrontare due tipi di frutta; con due pile, tre. E così via? No: in realtà è già la seconda pila a fare la differenza decisiva, e ulteriori pile non portano alcun vantaggio.  In informatica è infatti noto che un automa a due pile è già in grado di simulare una macchina di Turing.  La macchina di Turing si trova in cima alla gerarchia di Chomsky e può riconoscere qualsiasi linguaggio formale che sia calcolabile. La macchina di Turing, e quindi anche l’automa a due pile, è potente quanto qualsiasi computer moderno.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item linguaggio libero dal contesto (CFL – context-free language): \href{https://it.wikipedia.org/wiki/Linguaggio_libero_dal_contesto}{\BrochureUrlText{https://it.wikipedia.org/wiki/Linguaggio\_libero\_dal\_contesto}}
+  \item automa a due pile: \href{https://en.wikipedia.org/wiki/Two-Stack_Push_Down_Automaton}{\BrochureUrlText{https://en.wikipedia.org/wiki/Two-Stack\_Push\_Down\_Automaton}} (\href{https://it.wikipedia.org/wiki/Automa_a_pila}{\BrochureUrlText{https://it.wikipedia.org/wiki/Automa\_a\_pila}})
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,159 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Münzspiel}
+\renewcommand{\taskCountry}{AT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+In einem Spiel gibt es
+
+\begin{itemize}
+  \item $6$ Münzen mit den Nummern $1$ bis $6$ und
+  \item ein Spielbrett mit Plätzen $1$ bis $6$.
+\end{itemize}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Zu Beginn des Spiels werden die Münzen beliebig auf die Plätze gelegt, zum Beispiel so:} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1A_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Ziel des Spiels ist es, in möglichst wenigen Runden die Münzen auf die richtigen Plätze zu legen: Münze $1$ auf Platz $1$, Münze $2$ auf Platz $2$ und so weiter.
+
+Eine Runde besteht aus den folgenden Schritten:
+
+\begin{tblr}{colspec={ @{} Q[r,h] Q[co=1,j,h] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Schritt} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Beispiel} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+  {1} & {Nimm die erste Münze von links, die am falschen Platz liegt. Lege sie nach oben, über ihren richtigen Platz.  Ein Platz wird frei.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1B_svg-tex.pdf_tex}\endgroup}} \\ 
+  {2} & {Lege so lange die richtige Münze auf den aktuell freien Platz (und mache dadurch einen anderen Platz frei), bis der Platz unter der nach oben gelegten Münze frei wird.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1C_svg-tex.pdf_tex}\endgroup}} \\ 
+  {} & {} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1D_svg-tex.pdf_tex}\endgroup}} \\ 
+  {3} & {Lege die Münze von oben nun auf den freien, richtigen Platz. Damit ist die Runde zu Ende, und alle Plätze sind wieder belegt.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1E_svg-tex.pdf_tex}\endgroup}} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+\end{tblr}
+
+Die Runde wird so lange wiederholt, bis alle Münzen am richtigen Platz liegen.
+
+Nun beginnt das Spiel von vorne.  Die Münzen werden wieder beliebig auf die Plätze gelegt, aber so, dass keine Münze auf dem richtigen Platz liegt.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Wie viele Runden sind dann \textbf{mindestens} nötig, um jede Münze auf den richtigen Platz zu legen? \\
+Wie viele Runden sind dann \textbf{höchstens} dazu nötig?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{enumerate}[A)]
+  \item mindestens $1$ Runde, höchstens $6$ Runden
+  \item mindestens $2$ Runden, höchstens $3$ Runden
+  \item mindestens $1$ Runde, höchstens $3$ Runden
+  \item mindestens $2$ Runden, höchstens $6$ Runden
+\end{enumerate}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Antwort C ist richtig.
+
+Zuerst überlegen wir, wie viele Runden \emph{mindestens} nötig sind, um jede Münze auf den richtigen Platz zu legen.
+
+\begin{wrapfigure}{L}{147.2px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02_explanation_min_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+Da am Anfang keine Münze auf dem richtigen Platz liegt, ist sicher mindestens eine Runde nötig. Aber kann man mit einer Runde auskommen?
+
+Links sieht man, dass das tatsächlich möglich ist. Alle Münzen liegen genau einen Platz rechts neben dem richtigen Platz; mit Ausnahme der Münze $6$, die auf Platz $1$ ganz links liegt.
+
+\begin{itemize}
+  \item Im Runden-Schritt $1$ wird Münze $6$ nach oben gelegt, über Platz $6$.
+  \item In Schritt $2$ können alle anderen Münzen um einen Platz nach links, also auf den richtigen Platz gelegt werden. Dann ist Platz $6$ frei, so dass
+  \item in Schritt $3$ auch die Münze $6$ auf den richtigen Platz gelegt werden kann.
+\end{itemize}
+
+\wrapfill
+Und wie viele Runden sind \emph{höchstens} nötig?
+
+Im obigen Beispiel für eine Runde bilden alle sechs Münzen eine besondere Gruppe: Jede Münze liegt auf einem Platz, der für eine andere Münze aus dieser Gruppe richtig ist.
+
+Die Münzen einer solchen Gruppe bilden einen \emph{Zyklus}; im obigen Beispiel:  $6$ \ensuremath{\rightarrow} $1$ (bedeutet: Münze $6$ liegt auf dem Platz von Münze $1$) \ensuremath{\rightarrow} $2$ \ensuremath{\rightarrow} $3$ \ensuremath{\rightarrow} $4$ \ensuremath{\rightarrow} $5$ \ensuremath{\rightarrow} $6$.
+
+Im Beispiel aus der Aufgabenstellung gibt es zwei Zyklen:  $2$ \ensuremath{\rightarrow} $1$ \ensuremath{\rightarrow} $3$ \ensuremath{\rightarrow} $2$ und $6$ \ensuremath{\rightarrow} $4$ \ensuremath{\rightarrow} $5$ \ensuremath{\rightarrow} $6$.
+
+\clearpage
+\begin{wrapfigure}{L}{147.2px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02_explanation_max_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+In jeder Runde des Spiels wird genau ein Zyklus aufgelöst, werden also alle seine Münzen auf die richtigen Plätze gelegt.
+
+Da ein Zyklus aus mindestens zwei Münzen besteht, können sechs Münzen höchstens drei Zyklen enthalten.  In diesem für das Spiel schlechtesten Fall sind also höchstens drei Runden nötig, um jede Münze auf den richtigen Platz zu legen.
+
+Links sieht man, wie die Münz-Belegung mit den Zyklen $2$ \ensuremath{\rightarrow} $1$ \ensuremath{\rightarrow} $2$, $4$ \ensuremath{\rightarrow} $3$ \ensuremath{\rightarrow} $4$ und $6$ \ensuremath{\rightarrow} $5$ \ensuremath{\rightarrow} $6$ in drei Runden sortiert wird.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Beim Münzspiel in dieser Biberaufgabe werden die Münzen \emph{sortiert}. Sortieren bedeutet, Daten nach einer bestimmten Vorschrift anzuordnen. Computerprogramme sortieren sehr häufig und ordnen zum Beispiel Zahlen nach dem Wert, Dateien nach dem Namen oder Daten im Arbeitsspeicher nach dem Zeitpunkt des letzten Zugriffs an.  Sie tun das, weil der Zugriff auf sortierte Daten in der Regel sehr viel schneller ist als der auf unsortierte Daten.  In allen obigen Beispielen ist die Grundlage für das Sortieren eine \emph{Ordnung}, die Vergleiche zwischen Objekten erlaubt.  Die Programme können also die Werte zweier Objekte miteinander vergleichen, um die Position der Objekte in der sortierten Anordnung festzulegen.  Diese Art des Sortierens heisst deswegen \emph{vergleichsbasiert}.
+
+Im Münzspiel gibt jede Münze selbst an, wo sie hingehört, nämlich auf den Platz mit der gleichen Nummer wie die Münze.  So lassen sich mit dem Münzspiel Münzen bzw. Zahlen sortieren, ohne dass Vergleiche der Werte nötig sind.  Diese Art des Sortierens heisst deswegen \emph{nicht-vergleichsbasiert}.
+
+Weil Sortieren in Informatiksystemen so häufig passiert, ist es wichtig, dass Sortieralgorithmen möglichst wenig Ressourcen verbrauchen.  Unser Münzspiel-Sortieralgorithmus zum Beispiel benötigt zur Ablage der Münzen fast nur die ohnehin nötigen Plätze auf dem Spielbrett.  Abgesehen von dem zusätzlichen Platz für die Münze, die in Schritt $1$ vorübergehend über ihren richtigen Platz gelegt wird, werden für alle anderen Münz-Bewegungen nur die vorhandenen Plätze benötigt.  In der Informatik werden Sortieralgorithmen, die im Wesentlichen mit dem ohnehin für die zu sortierenden Objekte benötigten Speicherplatz auskommen, als \enquote{In-place-Algorithmen} bezeichnet, was bedeutet, dass sie die Objekte \enquote{an ihrem Platz} umordnen.
+
+Ausser für den \emph{Speicherbedarf} eines Algorithmus interessiert sich die Informatik insbesondere für seine \emph{Laufzeit}: die Anzahl der Schritte, die ein Algorithmus abhängig von der Grösse der Eingabe machen muss.  Die Laufzeit des Münzspiel-Algorithmus lässt sich anhand der Anzahl der Münzbewegungen messen. Jede Münze gehört zu genau einem Zyklus und wird deshalb nur in einer Runde bewegt, genau einmal auf den richtigen Platz.  Ausserdem wird in jeder Runde die erste Münze bewegt, über den richtigen Platz.  Bei ${n}$ Münzen und ${m}$ Runden ist die Anzahl Münzbewegungen also ${n+m}$.  Und weil die Anzahl der Runden höchstens ${n/2}$ sein kann, weil im schlechtesten Fall Zweier-Zyklen aufzulösen sind, ergibt sich eine maximale Anzahl von ${n + n/2 = 3/2·n}$ Bewegungen.  Eine solche Laufzeit, die im Wesentlichen der Eingabegrösse ${n}$ entspricht, heisst in der Informatik \emph{linear}.  Nur nicht-vergleichsbasierte Sortieralgorithmen können mit linearer Laufzeit auskommen, sind aber, im Gegensatz zu vergleichsbasierten Algorithmen, nur unter bestimmten Bedingungen anwendbar.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Sortierverfahren: \href{https://de.wikipedia.org/wiki/Sortierverfahren}{\BrochureUrlText{https://de.wikipedia.org/wiki/Sortierverfahren}}
+  \item O-Notation: \href{https://de.wikipedia.org/wiki/Landau-Symbole}{\BrochureUrlText{https://de.wikipedia.org/wiki/Landau-Symbole}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={GudmundsdottirArnheidur}, name={Arnheiður Guðmundsdóttir}, email={arnheidur@sky.is}, country=is}
+\BrochureAddTaskAuthor{key={CavalcanteLeonardo}, name={Leonardo Cavalcante}, email={leonardo.cavalcante@upmat.com.br}, country=br}
+\BrochureAddTaskAuthor{key={PlanEmmanuel}, name={Emmanuel Plan}, email={easyplan@gmail.com}, country=ph}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+
+\newpage}{}

@@ -1,0 +1,112 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{3}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Feu follet}
+\renewcommand{\taskCountry}{CZ}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Sur ce lac, il y a beaucoup d’îles reliées par des ponts.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-Taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+Le feu follet \raisebox{-0.5ex}{\begingroup\def\svgwidth{28.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-fire_svg-tex.pdf_tex}\endgroup} veut aller sur le volcan \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-rock_svg-tex.pdf_tex}\endgroup}. Il veut visiter autant d’îles que possible sur son chemin.
+
+Le feu follet doit passer par les ponts: l’eau du lac l’éteindrait. Mais comme les ponts sont en bois, ils brûlent quand le feu follet passe dessus. Il ne peut donc jamais passer deux fois par le même pont. Par contre, il peut passer plusieurs fois par la même île.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quel est le nombre maximal d’îles que le feu follet peut visiter?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La bonne réponse est $13$ îles.
+
+Pour cette explication, nous simplifions la représentation du lac: les îles deviennent des points, et les ponts deviennt des lignes.
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{137.8px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_division-compatible_svg-tex.pdf_tex}\endgroup}} & {Nous pouvons séparer les îles du lac en $4$ groupes: Les $4$ îles du bas (A), la dernière île avant le volcan en haut (D), et entre les deux, un groupe à gauche (B) et un groupe à droite (C). Nous pouvons considérer ces $4$ groupes séparément les uns des autres, car il n’y a toujours qu’un seul pont menant d’un groupe à un autre: le feu follet ne peut donc pas faire d’aller et retour entre les groupes. Il ne peut pas non plus visiter le groupe B et le groupe C, mais doit en choisir un des deux, car il n’y a pas de pont entre ces deux groupes. Finalement, nous constatons aussi qu’il y a des sous-groupes d’îles reliés au reste des îles par un seul pont (dans les rectangles bleus). Si le feu follet les visitait, il ne pourrait pas en revenir pour aller au volcan. On peut donc exclure ces groupes-là.}
+\end{tblr}
+
+Regardons maintenant chacun des $4$ groupes.
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{42.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_3_svg-tex.pdf_tex}\endgroup}} & {Le goupe A comporte $4$ îles et assez de ponts pour toutes les visiter en ne passant par chaque pont qu’une seule fois.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_6_svg-tex.pdf_tex}\endgroup}} & {Le groupe B comporte $9$ îles (on ne compte pas celles dans le rectangle bleu). Le feu follet ne peut pas toutes les visiter, il doit éviter au moins une île. Si le feu follet visitait cette île (marquée d’une étoile), il devrait en éviter au moins deux autres. Le feu follet peut donc visiter au maximum $8$ îles du groupe B.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{55.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_7_svg-tex.pdf_tex}\endgroup}} & {Le groupe C comporte $8$ îles (sans celles dans les rectangles bleus). Ici aussi, au moins une île doit être évitée (marquée d’une étoile): si le feu follet la visitait, il devrait en éviter au moins deux autres. Le feu follet peut donc visiter au maximum $7$ îles du groupe C.}
+\end{tblr}
+
+Le feu follet peut donc visiter au maximum $4$ îles du groupe A, $8$ îles du groupe B (en ne passant pas par C) et $1$ île du groupe D, donc $13$ îles en tout.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Pour expliquer la bonne réponse, nous avons modélisé les îles et les ponts à l’aide d’un \emph{graphe}. Cette structure mathématique est composée d’un ensemble de \emph{nœuds} et d’un autre ensemble de paires de nœuds reliés par des \emph{arêtes}. Le système d’îles du lac peut être facilement représenté par un graphe dans lequel les îles sont les nœuds et les ponts sont les arêtes.
+
+Il est très utile de modéliser un problème à l’aide d’un graphe, car beaucoup d’algorithmes existent pour trouver la solution de problèmes dans les graphes. Souvent, il s’agit de trouver des \emph{chemins}: un chemin est une suite de nœuds dans laquelle chaque nœud est relié au suivant par une arête.
+
+Pour beaucoup de problèmes dans les graphes, il faut trouver un chemin satisfaisant certaines conditions. Par exemple, dans cet exercice du Castor, il fallait trouver le chemin commençant en bas à gauche sur l’île du feu follet et finissant en haut à droite sur le volcan, avec le plus de nœuds possible et ne passant qu’une seule fois par chaque arête. D’autres problèmes ont des conditions similaires, comme le calcul d’itinéraire pour l’inspection de canalisations par un robot: le robot doit alors passer par toutes les arêtes (les tuyaux) en parcourant le plus court chemin possible.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Graphe: \href{https://fr.wikipedia.org/wiki/Graphe_(math\%C3\%A9matiques_discr\%C3\%A8tes)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Graphe\_(mathématiques\_discrètes)}}
+  \item Théorie des graphes: \href{https://fr.wikipedia.org/wiki/Th\%C3\%A9orie_des_graphes}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Théorie\_des\_graphes}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={VanicekJiri}, name={Jiří Vaníček}, email={vanicek@pf.jcu.cz}, country=cz}
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GeertAagrenDaniel}, name={Daniel Aagrén Geert}, email={danielaageert@gmail.com}, country=dk}
+\BrochureAddTaskAuthor{key={KaartoHeidi}, name={Heidi Kaarto}, email={heidi.kaarto@utu.fi}, country=fi}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={EscherleANora}, name={Nora A.~Escherle}, email={nora.escherle@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

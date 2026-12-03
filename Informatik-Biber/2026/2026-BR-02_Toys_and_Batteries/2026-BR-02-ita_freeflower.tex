@@ -1,0 +1,106 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{1}
+\setcounter{taskAgeDifficulty5to6}{1}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Giocattoli a batterie}
+\renewcommand{\taskCountry}{BR}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+I $4$ giocattoli di Bona hanno bisogno di batterie. \\
+I giocattoli funzionano solo quando tutti gli scomparti batterie sono pieni. \\
+Bona vuole che funzionino più giocattoli possibile.
+
+{\centering%
+\begingroup\def\svgwidth{382.4px}\input{\taskGraphicsFolder/graphics/2026-BR-02-challenge_svg-tex.pdf_tex}\endgroup\par}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Come bisogna mettere le batterie negli scomparti?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Se metti le pile negli scomparti in questo modo, riusciamo a far funzionare tre giocattoli:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{383.1px}\input{\taskGraphicsFolder/graphics/2026-BR-02-solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Non è possibile far funzionare tutti e quattro i giocattoli.  Per farlo ci servirebbero quattro pile lunghe, ma ce ne sono solo due.
+
+\begin{BrochureNoBreak}
+È possibile riporre le batterie in un altro modo?  Si potrebbero usare le pile lunghe per la macchinina, invece che per il razzo e il robot.  In questo caso però funzionerebbero solo la macchinina e l’elicottero:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{380.3px}\input{\taskGraphicsFolder/graphics/2026-BR-02-wrong_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Per far funzionare tre giocattoli, bisogna quindi mettere le pile negli scomparti esattamente come sopra.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Per trovare una risposta, si potrebbe provare a far funzionare i giocattoli uno dopo l’altro.  Meglio un uovo oggi che una gallina domani! Questo modo di procedere \enquote{goloso}, in cui si vuole avere il prima possibile un giocattolo che funziona, però non dà la soluzione migliore: se iniziamo a sinistra con la macchinina e per ogni giocattolo mettiamo nello scomparto più pile adatte possibile, alla fine funzionano solo due giocattoli (vedi sopra). Chi vuole trovare la soluzione migliore in modo sistematico e sicuro, deve provare tutti i modi possibili di mettere le pile negli scomparti.
+
+In informatica i problemi in cui si cerca la soluzione migliore (detta anche: ottimale) si chiamano \emph{problemi di ottimizzazione}.  Quando si usano i computer per cercare soluzioni ottimali, di solito devono elaborare molti dati, con molte risposte possibili. In quel caso il metodo \enquote{prova tutto} richiederebbe troppo tempo. Per questo l’informatica conosce tanti metodi per cercare soluzioni ottimali. Uno di questi si chiama \enquote{greedy}, in italiano: goloso. Il metodo greedy sceglie sempre come passo successivo quello che promette il guadagno più grande per risolvere il problema. Ma il metodo \enquote{greedy} non trova sempre la soluzione ottimale. Come abbiamo visto sopra, è così anche per i giocattoli di Bona.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Algoritmo greedy: \href{https://it.wikipedia.org/wiki/Algoritmo_greedy}{\BrochureUrlText{https://it.wikipedia.org/wiki/Algoritmo\_greedy}}
+  \item Problema di ottimizzazione: \href{https://it.wikipedia.org/wiki/Problema_di_ottimizzazione}{\BrochureUrlText{https://it.wikipedia.org/wiki/Problema\_di\_ottimizzazione}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={CavalcantiEmily}, name={Emily Cavalcanti}, email={emily.cavalcanti@upmat.com.br}, country=br}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,129 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{4}
+\renewcommand{\taskTitle}{Consigli dai contatti}
+\renewcommand{\taskCountry}{HU}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+A Zara piace guardare i video su ZickZock.
+Per proporre nuovi video, ZickZock usa i contatti dei suoi utenti.
+L’immagine mostra i contatti di Zara: Anna, Bert e Chloe sono contatti \emph{diretti}, mentre David, Elsa e Fred sono contatti \emph{indiretti}.
+
+{\centering%
+\begingroup\def\svgwidth{293.7px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-Friends-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+ZickZock propone a una persona tutti i video che i suoi contatti (diretti e indiretti) hanno visto e che lei non ha ancora visto, ma soltanto se:
+
+\begin{itemize}
+  \item un contatto diretto ha visto almeno due video uguali a quelli visti dalla persona;
+  \item un contatto indiretto ha visto almeno tre video uguali a quelli visti dalla persona.
+\end{itemize}
+
+La tabella mostra quali video hanno visto Zara e i suoi contatti (\raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}).
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-interactive_svg-tex.pdf_tex}\endgroup\par}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quali nuovi video propone ZickZock a Zara?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+ZickZock propone a Zara i video \raisebox{-0.5ex}{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-videoF_svg-tex.pdf_tex}\endgroup} e \raisebox{-0.5ex}{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-videoG_svg-tex.pdf_tex}\endgroup}.
+
+Si trova la risposta corretta analizzando la tabella dei video visti esattamente come fa ZickZock:
+
+\begin{tblr}{ @{} Q[l,m] Q[l,m] Q[c,m] Q[c,m] Q[c,m] Q[c,m] Q[c,m] Q[c,m] Q[c,m] Q[c,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Persona} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Contatto} & \SetCell{f,font=\bfseries\setstretch{1.0}}{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-videoA_svg-tex.pdf_tex}\endgroup} & \SetCell{f,font=\bfseries\setstretch{1.0}}{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-videoB_svg-tex.pdf_tex}\endgroup} & \SetCell{f,font=\bfseries\setstretch{1.0}}{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-videoC_svg-tex.pdf_tex}\endgroup} & \SetCell{f,font=\bfseries\setstretch{1.0}}{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-videoD_svg-tex.pdf_tex}\endgroup} & \SetCell{f,font=\bfseries\setstretch{1.0}}{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-videoE_svg-tex.pdf_tex}\endgroup} & \SetCell{f,font=\bfseries\setstretch{1.0}}{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-videoF_svg-tex.pdf_tex}\endgroup} & \SetCell{f,font=\bfseries\setstretch{1.0}}{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-videoG_svg-tex.pdf_tex}\endgroup} & \SetCell{f,font=\bfseries\setstretch{1.0}}{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-videoH_svg-tex.pdf_tex}\endgroup} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {Zara} & {} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {} & {} & {} & {} \\ 
+  {Anna} & {diretto} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-check_highlited_svg-tex.pdf_tex}\endgroup}}} & {} & {} & {} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {} \\ 
+  {\textbf{Bert}} & {\textbf{diretto}} & {} & {} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-check_highlited_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-check_highlited_svg-tex.pdf_tex}\endgroup}}} & {} & {} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{13px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-reco_svg-tex.pdf_tex}\endgroup}}} & {} \\ 
+  {Chloe} & {diretto} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-check_highlited_svg-tex.pdf_tex}\endgroup}}} & {} & {} & {} & {} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {David} & {indiretto} & {} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-check_highlited_svg-tex.pdf_tex}\endgroup}}} & {} & {} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {} & {} \\ 
+  {\textbf{Elsa}} & {\textbf{indiretto}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-check_highlited_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-check_highlited_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-check_highlited_svg-tex.pdf_tex}\endgroup}}} & {} & {} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{13px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-reco_svg-tex.pdf_tex}\endgroup}}} & {} & {} \\ 
+  {Fred} & {indiretto} & {} & {} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-check_highlited_svg-tex.pdf_tex}\endgroup}}} & {} & {} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{10.8px}\input{\taskGraphicsFolder/graphics/2026-hu-01b-check_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+Nella prima riga vediamo quali video ha visto Zara. Ora confrontiamo questi video con quelli visti dai suoi contatti.
+
+\begin{itemize}
+  \item Per prima cosa consideriamo i contatti diretti Anna, Bert e Chloe. Bert è l’unico contatto diretto che ha visto almeno due video uguali a quelli di Zara (\raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-check_highlited_svg-tex.pdf_tex}\endgroup}).  Perciò ZickZock propone l’unico video che Bert ha visto e Zara non ancora (\raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{13px}\input{\taskGraphicsFolder/graphics/2026-HU-01b-reco_svg-tex.pdf_tex}\endgroup}).  ZickZock non propone invece i video di Anna e di Chloe, poiché non hanno visto almeno due video uguali a quelli di Zara.
+  \item Dopodiché consideriamo i contatti indiretti David, Elsa e Fred. Elsa è l’unico contatto indiretto che ha visto almeno tre video uguali a quelli di Zara. Perciò ZickZock propone l’unico video che Elsa ha visto e Zara non ancora. ZickZock non propone invece i video di David e di Fred, poiché non hanno visto almeno tre video uguali a quelli di Zara.
+\end{itemize}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+ZickZock è un \emph{sistema di raccomandazione}. Forse conosci già qualcosa di simile grazie ad app come Netflix, YouTube o Spotify, che ti propongono video, canzoni o altri contenuti che potrebbero piacerti.
+
+L’app ZickZock di questo compito usa una forma semplice di un metodo che in informatica si chiama \emph{filtraggio collaborativo}, in cui i suggerimenti nascono dal confronto con altre persone. L’algoritmo di suggerimento dell’app cerca altri utenti a cui piacciono le stesse cose che piacciono a te, o cose simili. Se questi utenti hanno visto un video o ascoltato una canzone che tu non conosci ancora, l’app può proporti proprio quel video o quella canzone.
+
+In questo compito non sono stati considerati tutti gli altri utenti, ma soltanto i contatti.  Anche i social network come Facebook o LinkedIn usano i contatti o altre informazioni \enquote{sociali} per i loro suggerimenti: possono per esempio tenere conto di chi è collegato con chi, di quali gruppi o temi interessano a una persona o di quali post guardano persone simili. In questo modo possono suggerire nuovi contatti, gruppi, post o contenuti.
+
+I sistemi di raccomandazione possono però usare anche altri metodi. Nelle \emph{raccomandazioni basate sui contenuti}, l’algoritmo dell’app tiene conto soprattutto dei contenuti che ti hanno interessato finora. Se in un’app di notizie leggi spesso articoli sullo spazio, l’app potrebbe proporti altri articoli su razzi, pianeti o nuove missioni spaziali.
+
+Questi suggerimenti sono utili, perché ti aiutano a trovare più facilmente cose che corrispondono ai tuoi interessi. Tuttavia, possono anche contribuire a creare una \emph{bolla di filtraggio}: l’app ti mostra soprattutto cose simili a quelle che ti piacciono già, e così rischi di perderti cose importanti o sorprendenti di altri ambiti.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Sistema di raccomandazione: \href{https://it.wikipedia.org/wiki/Sistema_di_raccomandazione}{\BrochureUrlText{https://it.wikipedia.org/wiki/Sistema\_di\_raccomandazione}}
+  \item Filtraggio collaborativo: \href{https://it.wikipedia.org/wiki/Collaborative_filtering}{\BrochureUrlText{https://it.wikipedia.org/wiki/Collaborative\_filtering}}
+  \item Bolla di filtraggio: \href{https://it.wikipedia.org/wiki/Bolla_di_filtraggio}{\BrochureUrlText{https://it.wikipedia.org/wiki/Bolla\_di\_filtraggio}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={CepedaMaria}, name={Maria Cepeda}, email={marimar@aurovirtual.com}, country=mx}
+\BrochureAddTaskAuthor{key={SkupasBronius}, name={Bronius Skūpas}, email={bronius@gmail.com}, country=lt}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

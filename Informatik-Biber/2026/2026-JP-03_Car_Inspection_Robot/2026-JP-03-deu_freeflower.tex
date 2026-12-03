@@ -1,0 +1,152 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{3}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Auto-Fabrik}
+\renewcommand{\taskCountry}{JP}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{BrochureNoBreak}
+In einer Fabrik werden diese fünf Automodelle gebaut:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{360.8px}\input{\taskGraphicsFolder/graphics/2026-JP-03-taskbody_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Ein Roboter erkennt bei neu gebauten Autos diese Merkmale:
+
+\begin{itemize}
+  \item Autofarbe: blau oder rot
+  \item Logo: Stern oder Herz
+  \item Türen: zwei (nur vorne) oder vier (vorne und hinten)
+  \item Dach: offen oder geschlossen
+  \item Scheinwerfer: rund oder eckig
+\end{itemize}
+
+Der Roboter soll für jedes neue Auto eindeutig bestimmen, zu welchem Modell es gehört. \\
+Informatikerin Binia sagt: Dazu braucht der Roboter nur drei Merkmale zu betrachten.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Welche drei Merkmale sind das? Kreise sie ein.
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+Autofarbe, Logo, Türen, Dach, Scheinwerfer
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Der Roboter kann für jedes neue Auto eindeutig dessen Modell bestimmen, wenn er die Autofarbe, das Dach und die Scheinwerfer betrachtet.
+
+Mit jedem Merkmal kann der Roboter die Modelle in zwei Gruppen einteilen. Mit der richtigen Kombination aus drei Merkmalen kann er die Modelle in Gruppen einteilen, in denen jeweils nur noch ein Modell enthalten ist; dann kann er ein neues Auto diesem Modell zuordnen.  Um die richtigen drei Merkmale zu finden, kann man so vorgehen:
+
+\begin{tblr}{colspec={ @{} Q[l,h] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{182.6px}\input{\taskGraphicsFolder/graphics/2026-JP-03-explanation1_svg-tex.pdf_tex}\endgroup}} & {Man fängt mit einem Merkmal an, zum Beispiel mit der Autofarbe, und teilt die Automodelle in zwei Gruppen: blaue und rote.} \\ 
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{209.3px}\input{\taskGraphicsFolder/graphics/2026-JP-03-explanation2_svg-tex.pdf_tex}\endgroup}} & {Als nächstes sucht man ein Merkmal, mit dem man möglichst beide Gruppen weiter aufteilen kann. Das funktioniert mit dem Dach, denn mit Autofarbe und Dach erhält man vier Gruppen: zwei blaue Modelle mit offenem Dach, ein blaues Modell mit geschlossenem Dach, ein rotes Modell mit offenem Dach, ein rotes Modell mit geschlossenem Dach.} \\ 
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{217.9px}\input{\taskGraphicsFolder/graphics/2026-JP-03-explanation3_svg-tex.pdf_tex}\endgroup}} & {Jetzt muss nur noch die Gruppe mit zwei Modellen aufgeteilt werden. Dazu eignet sich das Merkmal Scheinwerfer, denn eines der blauen Modelle mit offenem Dach hat runde Scheinwerfer, das andere eckige.}
+\end{tblr}
+
+Es gibt nur eine richtige Antwort. Die folgende Tabelle zeigt, dass nur die Merkmalskombination Autofarbe, Dach und Scheinwerfer für jedes Modell anders ist. Über diese Merkmalskombination können alle Automodelle voneinander unterschieden - und neue Autos eindeutig einem Modell zugeordnet werden.
+
+\begin{tblr}{ @{} Q[r,m] Q[l,m] Q[c,m] Q[c,m] Q[c,m] Q[c,m] Q[c,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Nummer} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Modell} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Autofarbe} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Logo} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Türen} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Dach} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Scheinwerfer} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {1} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{54.8px}\input{\taskGraphicsFolder/graphics/2026-JP-03-auto1_svg-tex.pdf_tex}\endgroup}}} & {blau} & {Stern} & {vorne und hinten} & {geschlossen} & {rund} \\ 
+  {2} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{49.8px}\input{\taskGraphicsFolder/graphics/2026-JP-03-auto2_svg-tex.pdf_tex}\endgroup}}} & {blau} & {Stern} & {nur vorne} & {offen} & {rund} \\ 
+  {3} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-JP-03-auto3_svg-tex.pdf_tex}\endgroup}}} & {rot} & {Stern} & {vorne und hinten} & {geschlossen} & {rund} \\ 
+  {4} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{54.8px}\input{\taskGraphicsFolder/graphics/2026-JP-03-auto5_svg-tex.pdf_tex}\endgroup}}} & {rot} & {Herz} & {vorne und hinten} & {offen} & {rund} \\ 
+  {5} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{64.9px}\input{\taskGraphicsFolder/graphics/2026-JP-03-auto4_svg-tex.pdf_tex}\endgroup}}} & {blau} & {Stern} & {nur vorne} & {offen} & {eckig}
+\end{tblr}
+
+Bei jeder anderen Merkmalskombination können mindestens zwei Automodelle nicht voneinander unterschieden werden:
+
+\begin{tblr}{ @{} Q[l,m] Q[c,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Merkmalskombination} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Automodelle mit gleichen Merkmalen} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {Autofarbe, Logo, Türen} & {$2$ und 5} \\ 
+  {Autofarbe, Logo, Dach} & {$2$ und 5} \\ 
+  {Autofarbe, Logo, Scheinwerfer} & {$1$ und 2} \\ 
+  {Autofarbe, Türen, Dach} & {$2$ und 5} \\ 
+  {Autofarbe, Türen, Scheinwerfer} & {$3$ und 4} \\ 
+  {Logo, Türen, Dach} & {$1$ und $3$ sowie $2$ und 5} \\ 
+  {Logo, Türen, Scheinwerfer} & {$1$ und 3} \\ 
+  {Logo, Dach, Scheinwerfer} & {$1$ und 3} \\ 
+  {Türen, Dach, Scheinwerfer} & {$1$ und 3}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+In dieser Biberaufgabe soll ein Roboter Objekte (Autos) nach bestimmten Merkmalen (wie der Farbe) verschiedenen Gruppen (nämlich Automodellen) eindeutig zuordnen.  Für eine solche Zuordnung – Fachleute sprechen auch von \emph{Klassifikation} – kann das Programm des Roboters mit einem \emph{Entscheidungsbaum} arbeiten.  Ein Entscheidungsbaum gibt vor, welche Merkmale der Roboter in welcher Reihenfolge prüfen soll und zu welchen Zuordnungen die Ergebnisse der Prüfungen führen.
+
+Ein Programm zu schreiben, das Zuordnungen anhand eines Entscheidungsbaums trifft, ist nicht allzu schwierig. Schwieriger ist es, den Entscheidungsbaum aufzubauen, also die Entscheidungsmerkmale und ihre Reihenfolge geschickt zu wählen.  Man könnte alle möglichen Entscheidungsbäume ausprobieren, um den richtigen zu finden.  Weil es meist sehr viele mögliche Entscheidungsbäume gibt, ist dieses Vorgehen aber zu aufwändig.  Stattdessen kann man \emph{heuristisch} vorgehen und Beobachtungen über die zuzuordnenden Objekte nutzen.  Man wählt z. B. \enquote{Farbe} als erstes Entscheidungsmerkmal, weil sich abhängig von der Farbe zwei etwa gleich grosse Gruppen von Autos bzw. Automodellen bilden lassen. Als zweites Entscheidungsmerkmal wählt man nicht das \enquote{Logo}, denn alle blauen Autos haben den Stern als Logo, sodass die Prüfung dieses Merkmals bei der Zuordnung nicht weiterhilft.
+
+\begin{BrochureNoBreak}
+So sieht der Entscheidungsbaum für den Roboter in dieser Biberaufgabe aus:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-JP-03-informatics-compatibile_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Der Ansatz, einen Entscheidungsbaum anhand von Beispielen zu generieren, lässt sich sogar automatisieren. Bereits in den 1980er-Jahren haben sich Informatiker im Rahmen der Forschung zu \emph{Wissensbasierten Systemen} und \emph{Maschinellem Lernen} damit auseinandergesetzt, wie man Entscheidungsbäume aus Beispielfällen und beobachteten Merkmalshäufigkeiten ableiten kann.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Entscheidungsbaum: \href{https://de.wikipedia.org/wiki/Entscheidungsbaum}{\BrochureUrlText{https://de.wikipedia.org/wiki/Entscheidungsbaum}}
+  \item Wissensbasierte Systeme: \href{https://inf-schule.de/ki/menueansicht/basiswissen_ki/lernarten/erkundung_WissensbasierteSysteme}{\BrochureUrlText{https://inf-schule.de/ki/menueansicht/basiswissen\_ki/lernarten/erkundung\_WissensbasierteSysteme}}
+  \item Maschinelles Lernen: \href{https://de.wikipedia.org/wiki/Maschinelles_Lernen}{\BrochureUrlText{https://de.wikipedia.org/wiki/Maschinelles\_Lernen}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={ShimadaItsuki}, name={Itsuki Shimada}, email={a8124104@gsuite.si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={MatsuzawaYoshiaki}, name={Yoshiaki Matsuzawa}, email={matsuzawa@si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={ShimabukuMaiko}, name={Maiko Shimabuku}, email={shimabuku.m@gmail.com}, country=jp}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+
+\newpage}{}

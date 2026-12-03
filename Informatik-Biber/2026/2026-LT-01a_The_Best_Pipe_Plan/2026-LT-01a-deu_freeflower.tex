@@ -1,0 +1,143 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Geralds Garten}
+\renewcommand{\taskCountry}{LT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Gärtner Gerald hat in seinem Blumengarten ein neues Sprinkler-System installiert.
+
+Dazu hat Gerald die Skizze unten benutzt.  Auf der Skizze sieht man:
+
+\begin{itemize}
+  \item die Pumpe \raisebox{-0.5ex}{\begingroup\def\svgwidth{25.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-pump_svg-tex.pdf_tex}\endgroup}
+  \item alle Sprinkler \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-LT-01-sprinkler_svg-tex.pdf_tex}\endgroup} und
+  \item alle Stellen \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-LT-01-connection_svg-tex.pdf_tex}\endgroup}, wo Gerald Schläuche verlegen konnte.
+\end{itemize}
+
+{\centering%
+\begingroup\def\svgwidth{276.4px}\input{\taskGraphicsFolder/graphics/2026-LT-01-body-compatible-withoutletters_svg-tex.pdf_tex}\endgroup\par}
+
+In der Skizze steht auch, wie viele Meter Schlauch an den einzelnen Stellen benötigt werden.
+
+Gerald hat Schläuche nicht an allen Stellen verlegt, sondern nur so, dass
+
+\begin{itemize}
+  \item alle Sprinkler von der Pumpe her Wasser bekommen \textbf{und}
+  \item insgesamt so wenige Meter Schlauch wie möglich benötigt werden.
+\end{itemize}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Wo hat Gerald Schläuche verlegt?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+So ist es richtig:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{276.4px}\input{\taskGraphicsFolder/graphics/2026-LT-01-answer-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Zur leichteren Erklärung haben wir die Sprinkler mit Buchstaben bezeichnet.  Ausserdem unterscheiden wir die Schlauch-Verlege-Stellen nach der dort jeweils benötigten Schlauch-Länge.  Schliesslich sprechen wir von einem \emph{Schläuche-Zyklus}, wenn man von einem Sprinkler (oder der Pumpe) aus starten und so entlang verlegter Schläuche gehen kann, dass man wieder zum Start zurück kommt; allerdings darf man dabei an keinem Schlauch mehr als einmal entlang gehen.
+
+Um die richtige Antwort zu finden, kann man nun folgende Strategie anwenden:
+
+\begin{itemize}
+  \item Gehe die Stellen der Länge nach durch; starte mit der kürzesten.
+  \item Verlege dabei an einer Stelle genau dann einen Schlauch, wenn dadurch \emph{kein} Zyklus entsteht.
+\end{itemize}
+
+Warum ist es sinnvoll, keine Zyklen entstehen zu lassen?  Ein Schläuche-Zyklus benötigt mehr Schlauchmeter als nötig.  Aus einem Zyklus kann man nämlich immer einen Schlauch entfernen, und trotzdem bekommen alle Sprinkler im Zyklus weiterhin Wasser.  Wenn wir beispielsweise die Schläuche in Geralds Garten mit den Längen $4$, $5$ und $6$ schon verlegt haben und nun ausserdem den 7-Meter-Schlauch zwischen E und F verlegen, entsteht ein Zyklus E, F, J, I, E, ohne dass ein zusätzlicher Sprinkler Wasser bekommt.  Einen Schlauch zwischen E und F kann man sich also sparen.  Weil die Strategie mit den kürzesten Stellen bzw. Schläuchen anfängt, wird aus möglichen Zyklen der längste Schlauch eingespart. So werden insgesamt so wenige Meter Schlauch benötigt wie möglich.
+
+Die obige Strategie ergibt immer eine Verlegung, die so wenige Meter Schlauch wie möglich benötigt und alle Sprinkler mit der Pumpe verbindet.  Für Geralds Garten funktioniert die Strategie so:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation1-compatible_svg-tex.pdf_tex}\endgroup}} & {An allen Stellen der Längen $1$ bis $6$ wird ein Schlauch verlegt, weil dadurch kein Zyklus entsteht.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation2-compatible_svg-tex.pdf_tex}\endgroup}} & {An den Stellen der Länge $7$ wird\begin{itemize}
+  \item zwischen B und F ein Schlauch verlegt, aber
+  \item zwischen E und F kein Schlauch verlegt, weil dadurch der Zyklus E, F, J, I, E entstünde.
+\end{itemize}
+
+} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation3-compatible_svg-tex.pdf_tex}\endgroup}} & {Zwischen A und E (Länge $8$) wird kein Schlauch verlegt, weil dadurch der Zyklus A, B, F, J, I, E, A entstünde.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation4-compatible_svg-tex.pdf_tex}\endgroup}} & {Zwischen G und K (Länge $9$) wird ein Schlauch verlegt.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation5-compatible_svg-tex.pdf_tex}\endgroup}} & {An den Stellen der Länge $10$ wird\begin{itemize}
+  \item zwischen D und H sowie H und L je ein Schlauch verlegt, aber
+  \item zwischen F und G kein Schlauch verlegt, weil dadurch der Zyklus F, G, K, J, F entstünde.
+\end{itemize}
+
+} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation6-compatible_svg-tex.pdf_tex}\endgroup}} & {Zwischen B und C (Länge $11$) wird ein Schlauch verlegt.}
+\end{tblr}
+
+An allen Stellen der Länge $12$ wird kein Schlauch verlegt, weil dadurch jeweils ein Zyklus entstünde; du findest sicher jeweils selbst heraus, welcher.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Pumpe, Sprinkler und Schlauch-Stellen bilden aus Sicht der Informatik zusammen einen \emph{Graphen}.  Das ist eine Struktur aus Objekten, den \emph{Knoten}, und Objekt-Paaren, den \emph{Kanten}.  In dieser Biberaufgabe sind Pumpe und Sprinkler die Knoten, und die Schlauch-Stellen zwischen zwei Sprinklern (bzw. einem Sprinkler und der Pumpe) sind die Kanten.  Ausserdem haben die Kanten Werte, nämlich die Schlauch-Meter; diese Werte nennt man auch die \emph{Gewichte} der Kanten.
+
+Graphen werden häufig eingesetzt, um Netzwerke zu modellieren, zum Beispiel aus Verkehrswegen, Stromleitungen oder Glasfaserkabeln.  Dabei bringt das Verlegen von Leitungen, Schienen oder Ähnlichem Kosten mit sich.  Um Kosten zu sparen, kann man den Teilgraph suchen, bei dem jeweils zwei Knoten immer über eine oder mehrere Kanten miteinander verbunden sind, der aber nur einen möglichst kleinen und kostengünstigen Teil der Kanten enthält (also den Teil mit dem geringstem Gesamtgewicht).  In der Informatik wird ein solcher Teilgraph als \emph{minimaler Spannbaum} bezeichnet. Die oben beschriebene Strategie, einen minimalen Spannbaum zu finden, ist als \emph{Algorithmus von Kruskal} bekannt.
+
+Dieser Algorithmus gehört zur Klasse der Greedy-Algorithmen (wörtlich: gierige Algorithmen). Diese Algorithmen treffen bei der Konstruktion einer Lösung in jedem Schritt die aktuell beste, \enquote{gierigste} Entscheidung (hier: wähle immer die kürzeste noch verfügbare Schlauchstelle), ohne zu prüfen, wie sich das auf spätere Schritte auswirkt. Bei der Suche nach einem minimalen Spannbaums führt diese lokale Strategie garantiert zur global besten Lösung.  In der Praxis sparen \enquote{gierige} Algorithmen viel Geld und Ressourcen, weil sie schnell Lösungen finden und leicht zu implementieren sind.  Allerdings finden sie nur für bestimmte Probleme optimale Lösungen.  Dass ein gegebenes Problem dazugehört, sollte man erst beweisen, bevor man es \enquote{gierig} lösen will.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Algorithmus von Kruskal: \href{https://de.wikipedia.org/wiki/Algorithmus_von_Kruskal}{\BrochureUrlText{https://de.wikipedia.org/wiki/Algorithmus\_von\_Kruskal}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={DagieneValentina}, name={Valentina Dagienė}, email={valentina.dagiene@mif.vu.lt}, country=lt}
+\BrochureAddTaskAuthor{key={KinciusVaidotas}, name={Vaidotas Kinčius}, email={vaidotas.kincius@gmail.com}, country=lt}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+
+\newpage}{}

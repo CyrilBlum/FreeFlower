@@ -1,0 +1,145 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Saut à cheval}
+\renewcommand{\taskCountry}{NL}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-NL-01-illustration_svg-tex.pdf_tex}\endgroup}} & {Un cavalier se déplace par sauts sur un plateau de jeu à $25$ cases.  \\ À chaque saut, il peut se déplacer des deux manières suivantes:\begin{itemize}
+  \item $2$ cases à l’horizontale et $1$ case à la verticale; ou
+  \item $2$ cases à la verticale et $1$ à l’horizontale.
+\end{itemize}
+
+}
+\end{tblr}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,h] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {L’image montre tous les sauts possibles depuis la case centrale.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-NL-01-possible_jumps_svg-tex.pdf_tex}\endgroup}} \\ 
+  {Le cavalier part maintenant de la case $21$ et ne s’arrête que sur les cases numérotées. Il passe exactement une fois par chacune d’entre elles.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-NL-01_challenge_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quel est l’ordre des cases sur lesquelles le cavalier s’est arrêté?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Voici la bonne réponse:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{462.5px}\input{\taskGraphicsFolder/graphics/2026-NL-01_correctanswer_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+On peut déduire la séquence de sauts du cavalier des règles et de l’arrangement du plateau de jeu:
+
+\begin{itemize}
+  \item Le cavalier doit s’arrêter sur la case $1$ en dernier, car il ne peut y arriver que depuis la case $12$, et de là ne peut revenir qu’à la case $12$, ce qui n’est pas permis. Les deux dernières cases sont donc $12$, puis $1$. (12\ensuremath{\rightarrow}$1$)
+  \item Le cavalier peut arriver sur la case $12$ en sautant de la case $21$ ou de la case $3$. Comme la case $21$ est la case de départ, elle ne peut pas être aussi l’avant-avant-dernière. La cavalier vient donc de la case $3$. (3\ensuremath{\rightarrow}12\ensuremath{\rightarrow}$1$)
+  \item Au départ, le cavalier peut sauter sur la case $12$ et sur la case $18$ depuis la case $21$. La case $12$ est déjà l’avant-dernière case de la séquence et ne peut donc pas être aussi la deuxième. La deuxième case ne peut être que la case $18$. (21\ensuremath{\rightarrow}$18$)
+\end{itemize}
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_1_svg-tex.pdf_tex}\endgroup}} & {Nous connaissons maintenant le début (21\ensuremath{\rightarrow}$18$) et la fin (3\ensuremath{\rightarrow}12\ensuremath{\rightarrow}$1$) de la séquence de sauts (flèches vertes).}
+\end{tblr}
+
+Quelques constatations nous aident à compléter la séquence:
+
+\begin{itemize}
+  \item le cavalier peut sauter sur exactement deux cases depuis chacune des cases $25$, $16$, et $10$.
+\end{itemize}
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_2_svg-tex.pdf_tex}\endgroup}} & {Les groupes de cases $7$–16$-13$, $18$–25$-14$ et $13$–10$-3$ (traitillés bleus) doivent donc faire partie de la séquence, mais la direction n’est pas encore claire.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_3_svg-tex.pdf_tex}\endgroup}} & {Il ne manque qu’un saut aux cases $7$ et $14$. Comme le cavalier peut sauter de l’un à l’autre, 7$-14$ (ligne orange) fait aussi partie de la séquence.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_4_full_svg-tex.pdf_tex}\endgroup}} & {Nous avons terminé: le cavalier s’arrête exactement une fois sur chacune des cases numérotées. La direction des sauts peut être déduite simplement en partant de la case $21$ et en suivant les lignes.}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+En informatique, beaucoup de problèmes peuvent être modélisés à l’aide de \emph{graphes}. Un graphe est constitué de nœuds, qui représentent des objets, et d’arêtes, qui représentent les liens entre ces objets. N’importe quoi peut être un objet: par exemple, on peut représenter des réseaux routiers, des liaisons aériennes ou des réseaux de communication sous forme de graphes.
+
+\begin{BrochureNoBreak}
+Dans cet exercice du Castor, un graphe est aussi très utile: si l’on considère les cases comme des nœuds, les arêtes représentent alors la possibilité de sauter d’une case à une autre.  Voici le graphe des sauts du cavalier. Les arêtes qui font partie de la séquence de sauts de la solution sont représentées en vert:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{290.1px}\input{\taskGraphicsFolder/graphics/2026-NL-01-graph_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Une classe importante de problèmes liés aux graphes consiste à trouver un chemin qui satisfasse certaines conditions.
+Un exemple bien connu est la recherche d’un \emph{chemin hamiltonien}: il s’agit d’un chemin qui suit les arêtes d’un graphe en passant par chaque nœud exactement une fois. La séquence de sauts recherchée dans cet exercice du Castor est donc un chemin hamiltonien.
+
+Les chemins hamiltoniens ont des applications particulièrement intéressantes lorsque les arêtes du graphe ont des poids, par exemple lorsqu’elles représentent des distances entre des lieux. Le circuit le plus court passant par tous les lieux du graphe représentant les lieux et les distances est alors le chemin hamiltonien (ou cycle hamiltonien, si on revient au nœud de départ) dont la somme des poids des arêtes est la plus petite.
+
+Même si la question \enquote{Existe-t-il un chemin hamiltonien dans un graphe?} peut être formulée simplement, elle fait partie des problèmes classiques difficiles de l’informatique. On ne connaît aujourd’hui toujours aucun algorithme efficace capable de trouver un chemin hamiltonien dans n’importe quel graphe, ni de prouver qu’il n’en existe pas.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Graphe hamiltonien: \href{https://fr.wikipedia.org/wiki/Graphe_hamiltonien}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Graphe\_hamiltonien}}
+  \item Théorie des graphes: \href{https://fr.wikipedia.org/wiki/Th\%C3\%A9orie_des_graphes}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Théorie\_des\_graphes}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={WillekesKyra}, name={Kyra Willekes}, email={kwillekes@eljakim.nl}, country=nl}
+\BrochureAddTaskAuthor{key={VlastuinMarcel}, name={Marcel Vlastuin}, email={kwillekes@eljakim.nl}, country=nl}
+\BrochureAddTaskAuthor{key={StijfAlieke}, name={Alieke Stijf}, email={alieke_stijf@hotmail.com}, country=nl}
+\BrochureAddTaskAuthor{key={KaleliogluFiliz}, name={Filiz Kalelioğlu}, email={filizk@baskent.edu.tr}, country=tr}
+\BrochureAddTaskAuthor{key={SebaljDasovicDarija}, name={Darija Dasovic Sebalj}, email={darija@ucitelji.hr}, country=hr}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

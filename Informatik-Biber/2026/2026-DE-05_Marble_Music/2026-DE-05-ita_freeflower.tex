@@ -1,0 +1,146 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{3}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Biglie musicali}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{wrapfigure}{R}{134.2px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/taskbodyCH-compatible_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+Marta ha un kit per costruire piste per biglie musicali. Ci sono sei campanelle, da A a F, e ognuna suona in modo diverso quando una biglia ci cade sopra. Le campanelle si possono fissare su una struttura, in sei posizioni. A destra c’è una pista per biglie già pronta.
+
+Una biglia scende lungo la pista dall’alto verso il basso. Lungo il suo percorso cade sulla campanella più in alto, su una campanella della seconda fila e su una della terza fila. Così si sente una melodia di tre note.  Su ogni campanella la biglia rotola a caso verso sinistra o verso destra, quindi ci sono diversi percorsi della biglia lungo le campanelle.
+
+\begin{tblr}{colspec={ @{} Q[co=1,l,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Nella pista illustrata sopra si possono percorrere i seguenti tragitti:} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodies-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Marta ama molto certe melodie, mentre altre non le piacciono per niente. Perciò vuole costruire una pista in cui siano presenti …
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] | Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{… almeno i seguenti percorsi, …} & \SetCell{f,font=\bfseries\setstretch{1.0}}{… ma in nessun caso i seguenti percorsi:} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+  {un percorso qualsiasi con le tre campanelle \vspace{\BrochureParSkip}\\ \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/A-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/C-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup}} & {tutti i percorsi con le due campanelle \vspace{\BrochureParSkip}\\ \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/F-compatible_svg-tex.pdf_tex}\endgroup}} \\ 
+  {un percorso qualsiasi con le due campanelle \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup}} & {il percorso \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie1-compatible_svg-tex.pdf_tex}\endgroup}} \\ 
+  {il percorso \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie2-compatible_svg-tex.pdf_tex}\endgroup}} & {}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Aiuta Marta a fissare le campanelle nelle posizioni giuste.
+
+{\centering%
+\begingroup\def\svgwidth{248.2px}\input{\taskGraphicsFolder/graphics/question-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Se le campanelle sono fissate così, …} & {ci sono questi percorsi della biglia:} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/solution-compatible_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodies-solution-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+In questo modo sono presenti tutti i percorsi desiderati, ma nessuno di quelli vietati:
+
+\begin{itemize}
+  \item Il percorso C \ensuremath{\rightarrow} E \ensuremath{\rightarrow} A è un percorso con le tre campanelle A, C, E; il percorso C \ensuremath{\rightarrow} E \ensuremath{\rightarrow} B è un percorso con le due campanelle B ed E; e c’è anche il percorso C \ensuremath{\rightarrow} F \ensuremath{\rightarrow} D.
+  \item La biglia non può seguire né un percorso con le note B e F, né il percorso B \ensuremath{\rightarrow} A \ensuremath{\rightarrow} D.
+\end{itemize}
+
+Come si può determinare questa disposizione? Dobbiamo fare in modo che la biglia possa seguire tutti i percorsi desiderati, evitando quelli vietati. Per riuscirci, consideriamo un percorso desiderato alla volta e successivamente escludiamo quelli vietati. Per farlo, inseriamo nella pista per biglie un percorso desiderato dopo l’altro e poi evitiamo i percorsi vietati.
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\textbf{Passo 1: inserire il percorso \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie2-compatible_svg-tex.pdf_tex}\endgroup}}} & {} \\ 
+  {La campanella C deve essere posizionata in alto, F nella seconda fila e D nella terza. Scegliamo di collocare F a destra; di conseguenza, D dovrà trovare posto al centro o a destra nella terza fila.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/explanation1-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\textbf{Passo 2: inserire i percorsi con \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/A-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/C-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup} e con \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup}}} & {} \\ 
+  {C è già posizionata in alto. Sotto di essa, E deve far parte sia di un percorso con A che di uno con B; perciò E deve trovarsi sopra A e B. Di conseguenza, E andrà nella seconda fila a sinistra, mentre A e B nella terza fila a sinistra o al centro.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{153.7px}\input{\taskGraphicsFolder/graphics/explanation2-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\textbf{Passo 3: evitare il percorso \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie1-compatible_svg-tex.pdf_tex}\endgroup}}
+
+Dato che C è già posizionata in cima, non vi è alcun percorso che possa iniziare con B.
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\textbf{Passo 4: evitare tutti i percorsi con \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup} e \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/F-compatible_svg-tex.pdf_tex}\endgroup}}} & {} \\ 
+  {Visto che C è già in cima e F nella seconda fila, dobbiamo solo impedire alla biglia di passare da F a B. Pertanto, nella terza fila posizioneremo B a sinistra, A al centro e D a destra.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{146.5px}\input{\taskGraphicsFolder/graphics/explanation3-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[c,m] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {In totale ci sono $2$ soluzioni corrette, poiché anche la disposizione speculare delle campanelle genera gli stessi $4$ percorsi.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/solution-compatible_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/solution2-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Hai posizionato e combinato le campanelle in una pista in modo che la biglia segua esclusivamente percorsi desiderati e nessun percorso vietato. Questa configurazione soddisfa le condizioni (i vincoli o constraints) imposte da Marta. In informatica, i cosiddetti \emph{problemi di soddisfacimento di vincoli} (in inglese \emph{constraint satisfaction problems}, CSP) sono estremamente comuni, ad esempio nella pianificazione dell’orario scolastico.
+
+Di norma si tratta di selezionare singoli elementi affinché la loro combinazione soddisfi un insieme di requisiti, giungendo a una soluzione valida. Un approccio ingenuo per risolvere i CSP consisterebbe nel testare le combinazioni una dopo l’altra fino a trovarne una corretta; tuttavia, se le combinazioni possibili sono molte, il carico di lavoro diventa proibitivo persino per un computer.
+
+Una strategia ben più efficiente è il backtracking (ovvero \enquote{tornare sui propri passi}): le soluzioni vengono costruite in modo incrementale, passo dopo passo, annullando l’ultima mossa non appena si incontra una contraddizione. In questo modo si scartano immediatamente numerose opzioni non valide. Questo metodo si applica direttamente anche a questo problema: si sceglie una campanella alla volta per ciascuna posizione, verificando che tutte le condizioni siano rispettate; qualora si arrivi a un vicolo cieco, si torna sui propri passi rimpiazzando la scelta precedente.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Problemi di soddisfacimento di vincoli (CSP): \href{https://it.wikipedia.org/wiki/Problema_di_soddisfacimento_di_vincoli}{\BrochureUrlText{https://it.wikipedia.org/wiki/Problema\_di\_soddisfacimento\_di\_vincoli}}
+  \item Backtracking: \href{https://it.wikipedia.org/wiki/Backtracking}{\BrochureUrlText{https://it.wikipedia.org/wiki/Backtracking}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={HyyroHeikki}, name={Heikki Hyyro}, email={heikki.hyyro@tuni.fi}, country=fi}
+\BrochureAddTaskAuthor{key={PavarangkoonPraphan}, name={Praphan Pavarangkoon}, email={praphan@it.kmitl.ac.th}, country=th}
+\BrochureAddTaskAuthor{key={MasiulionyteDagieneVaida}, name={Vaida Masiulionytė-Dagienė}, email={vaida.masiulionyte-dagiene@mif.vu.lt}, country=lt}
+\BrochureAddTaskAuthor{key={NaughtonThomas}, name={Thomas Naughton}, email={tomn@cs.nuim.ie}, country=ie}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

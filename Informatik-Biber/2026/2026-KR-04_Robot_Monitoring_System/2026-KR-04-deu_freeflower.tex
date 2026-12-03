@@ -1,0 +1,118 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{2}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Sirup-Fabrik}
+\renewcommand{\taskCountry}{KR}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Eine Fabrik stellt Sirup her. Einige Aufgaben werden von Robotern erledigt.
+
+Ein Bildschirm zeigt $2$ Tabellen mit Informationen zu den $6$ Robotern:
+
+\begin{itemize}
+  \item Links stehen jeweils Hersteller und aktueller Standort,
+  \item rechts die Funktion und der Akkustand.
+\end{itemize}
+
+Beide Tabellen enthalten die Nummern der Roboter.
+
+{\centering%
+\begingroup\def\svgwidth{482px}\input{\taskGraphicsFolder/graphics/2026-KR-04-taskbody-deu-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+Wenn der Akkustand eines Roboters unter $30$~\% liegt, muss er an die Ladestation.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Ein Roboter muss an die Ladestation.  Was ist sein Standort?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{enumerate}[A)]
+  \item Lager
+  \item Flaschenabfüllung
+  \item Versand
+  \item Sirupküche
+\end{enumerate}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Antwort B ist richtig.
+
+{\centering%
+\begingroup\def\svgwidth{461.8px}\input{\taskGraphicsFolder/graphics/2026-KR-04-explanation1-deu-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+Rechts ist zu sehen, dass Roboter R-$02$ einen Akkustand von nur $25$~\% hat. Weil das unter $30$~\% liegt, muss Roboter R-$02$ an die Ladestation.  Sein Standort ist die Flaschenabfüllung, wie man links sehen kann.
+
+{\centering%
+\begingroup\def\svgwidth{482px}\input{\taskGraphicsFolder/graphics/2026-KR-04-explanation2-deu-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+Antwort A ist nicht richtig: Im Lager ist nur Roboter R-$01$.  Er muss nicht zur Ladestation, da sein Akkustand mit $85$~\% über $30$~\% liegt.
+
+Antwort C ist nicht richtig: Im Versand ist nur Roboter R-$03$.  Er muss nicht zur Ladestation, da sein Akkustand mit $48$~\% über $30$~\% liegt.
+
+Antwort D ist nicht richtig: In der Sirupküche sind die Roboter R-$04$ und R-$06$.  Beide müssen nicht zur Ladestation, da ihr Akkustand mit $90$~\% bzw. $55$~\% über $30$~\% liegt.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Die Tabellen in dieser Biberaufgabe zeigen Daten zu den Robotern in der Limonadenfabrik. Die Datensätze in den Zeilen der linken Tabelle enthalten den Hersteller und den Standort des Roboters, die Datensätze in der rechten Tabelle enthalten die Funktion und den Akkustand.  Weil beide Tabellen ausserdem die Roboter-Nummer enthalten, kann man die Daten aus beiden Tabellen miteinander verknüpfen und so den Standort des Roboters bestimmen, der an die Ladestation muss.
+
+In der Informatik spricht man von einer \emph{Datenbank}, wenn Daten zu Objekten (z. B. Roboter in einer Produktion, Kunden eines Unternehmens oder Artikel in einem Online-Shop) in mehreren Tabellen gespeichert sind und die Daten aus den Tabellen über \emph{Schlüssel} zusammengeführt werden können. In jeder Tabelle einer Datenbank muss ein Schlüssel eindeutig sein, darf also nur in einer Zeile vorkommen. Bei einem Schlüssel handelt es sich deshalb meistens um eine Identifikationsnummer, zum Beispiel eine Kundennummer oder Artikelnummer; in dieser Biberaufgabe ist die Roboter-Nummer ein Schlüssel.  Mit Hilfe der Schlüssel ist es in Datenbanken auch möglich, mit der Operation \emph{Join} aus mehreren Tabellen eine neue Tabelle zu erzeugen.  Deren Zeilen enthalten dann die Daten aus allen Tabellen zusammen.
+
+Das Zusammenführen von Information aus verschiedenen Datenquellen wird als \emph{Informationsintegration} bezeichnet. Informationsintegration passiert sehr häufig, z. B. im Online-Shop, um den Lagerbestand eines Artikels zu überprüfen, oder in der Forschung, bei der Zusammenführung von Daten verschiedener Messinstrumente. In dieser Biberaufgabe musstest du Information aus zwei Tabellen zusammenführen.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Datenbanken: \href{https://de.wikipedia.org/wiki/Datenbank}{\BrochureUrlText{https://de.wikipedia.org/wiki/Datenbank}}
+  \item Informationsintegration: \href{https://de.wikipedia.org/wiki/Informationsintegration}{\BrochureUrlText{https://de.wikipedia.org/wiki/Informationsintegration}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={JeonYongju}, name={Yong-ju Jeon}, email={yyongju@gknu.ac.kr}, country=kr}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+
+\newpage}{}

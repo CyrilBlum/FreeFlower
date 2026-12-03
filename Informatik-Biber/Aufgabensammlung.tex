@@ -5,6 +5,13 @@
 
 \input{Informatik-Biber/biber_kompatibilitaet.tex}
 
+\usepackage{setspace}
+
+\UseTblrLibrary{booktabs}
+\UseTblrLibrary{varwidth}
+\SetTblrInner{rowsep=0.5pt}
+
+
 \begin{document}
 
 %% Project-specific Preambles
@@ -24,8 +31,65 @@
 \tableofcontents
 \newpage
 
-\chapter{Informatik-Biber 2026}
+\newcommand\BiberFolderRoot{}
+\newcommand\BiberLang{}
+\newcommand\BrochureTask[2]{%
+	\BiberAufgabe{\BiberFolderRoot/#1_#2}{#1}{#1-\BiberLang_freeflower}
+	}
 
-\BiberAufgabe{Informatik-Biber/2026/2026-CH-08_Beaver_Dam}{2026-CH-08}{2026-CH-08-deu_freeflower}
+\newcommand\AllTasks{
+\BrochureTask{2026-MX-03}{The_Safe_Tunnel}
+\BrochureTask{2026-US-02}{Apple}
+\BrochureTask{2026-BR-02}{Toys_and_Batteries}
+\BrochureTask{2026-EC-01}{Amelias_Messages}
+\BrochureTask{2026-HU-01a}{VideoRecommendation}
+\BrochureTask{2026-CH-03a}{Laptops}
+\BrochureTask{2026-CZ-05}{Lights_in_the_hall}
+\BrochureTask{2026-DE-01}{Bens_Walk}
+\BrochureTask{2026-DE-07}{Robot_Patrol}
+\BrochureTask{2026-KR-04}{Robot_Monitoring_System}
+\BrochureTask{2026-SI-01a}{Homework}
+\BrochureTask{2026-AT-01}{Snowmobile_Taxi}
+\BrochureTask{2026-CH-06}{Azulejos}
+\BrochureTask{2026-DE-08}{Beaverator}
+\BrochureTask{2026-IN-05}{Beaver_Tiles}
+\BrochureTask{2026-DE-09}{Square_Discovery}
+\BrochureTask{2026-JP-03}{Car_Inspection_Robot}
+\BrochureTask{2026-LT-01a}{The_Best_Pipe_Plan}
+\BrochureTask{2026-HU-01b}{VideoRecommendation}
+\BrochureTask{2026-CZ-02}{Fire_sprite}
+\BrochureTask{2026-DE-10}{Two_Stacks}
+\BrochureTask{2026-JP-05}{Secret_Toy_Delivery}
+\BrochureTask{2026-AU-04}{Motorised_Rollers}
+\BrochureTask{2026-KR-09}{The_Best_of_K_Ramyeon}
+\BrochureTask{2026-CH-08}{Beaver_Dam}
+\BrochureTask{2026-JP-02a}{Watering_Drone}
+\BrochureTask{2026-JP-02b}{Watering_Drone}
+\BrochureTask{2026-DE-05}{Marble_Music}
+\BrochureTask{2026-AT-02}{Coins}
+\BrochureTask{2026-NL-01}{Jumping_horse}
+\BrochureTask{2026-MX-02b}{Taco_Order}
+\BrochureTask{2026-US-03b}{Hide_and_Seek}
+\BrochureTask{2026-PT-01a}{Painting_The_Floor}
+\BrochureTask{2026-DE-11}{Petri_Lights}
+\BrochureTask{2026-SA-03}{Squares_Challenge}
+\BrochureTask{2026-DE-90}{NeighbourHelp}
+}
+\renewcommand\BiberFolderRoot{Informatik-Biber/2026}
+
+
+\chapter{Informatik-Biber 2026}
+\renewcommand\BiberLang{deu}
+\AllTasks
+
+\chapter{Castor Informatique 2026}
+\renewcommand\BiberLang{fra}
+\AllTasks
+
+\chapter{Castoro Informatico 2026}
+\renewcommand\BiberLang{ita}
+\AllTasks
+
+
 
 \end{document}

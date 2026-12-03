@@ -1,0 +1,124 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{2}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Am Rad drehen}
+\renewcommand{\taskCountry}{AU}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Eine Kugel \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{13px}\input{\taskGraphicsFolder/graphics/2026-AU-04_Ball_svg-tex.pdf_tex}\endgroup} soll sich durch eine Anordnung identischer Kugelräder \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-AU-04_Roller_svg-tex.pdf_tex}\endgroup} bewegen.  Ein Kugelrad hat ein Fach, in das die Kugel perfekt hineinpasst.
+
+Ein Motor dreht die Räder langsam, alle in derselben Richtung und mit derselben konstanten Geschwindigkeit. Die Drehrichtung der Räder kann mit einem Schalter jederzeit geändert werden.
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{94.5px}\input{\taskGraphicsFolder/graphics/2026-AU-04_Align_svg-tex.pdf_tex}\endgroup}} & {Durch die Drehung können die Fächer zweier benachbarter Räder aufeinander treffen.  Dann rollt die Kugel nach unten.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{94.5px}\input{\taskGraphicsFolder/graphics/2026-AU-04_No_Align_svg-tex.pdf_tex}\endgroup}} & {Bei dieser Anordnung treffen keine zwei Fächer jemals aufeinander.  Die Kugel bleibt im oberen Rad.}
+\end{tblr}
+
+Die Stopper \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{7.2px}\input{\taskGraphicsFolder/graphics/2026-AU-04_Stopper_svg-tex.pdf_tex}\endgroup} zwischen den Rädern verhindern, dass die Kugel zwischen die Räder rollen oder ganz aus der Anordnung herausfallen kann.
+
+Hier siehst du eine grössere Anordnung von Kugelrädern.  Die Kugel wird in das oberste Rad gelegt. Unter den Rädern sind einige Eimer.
+
+{\centering%
+\begingroup\def\svgwidth{461.8px}\input{\taskGraphicsFolder/graphics/2026-AU-04_RollerArray_svg-tex.pdf_tex}\endgroup\par}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+In welchen Eimern kann die Kugel landen?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+So ist es richtig:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{461.8px}\input{\taskGraphicsFolder/graphics/2026-AU-04_solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Um die richtige Antwort zu finden, könnten wir versuchen, im Kopf die Drehungen aller Räder zu simulieren.  Das ist aber sehr schwierig. Wir helfen uns deshalb mit einer Beobachtung: Damit die Kugel von einem Rad in ein anderes Rad rollen kann, müssen die Fächer der beiden Räder in diesem Moment in die entgegengesetzte Richtung zeigen.  Weil die Räder sich alle in derselben Richtung und mit derselben Geschwindigkeit drehen, stellen wir fest: Wenn zwei Fächer zu einem Zeitpunkt in entgegengesetzte Richtungen zeigen, trifft das auch zu jedem anderen Zeitpunkt zu.
+
+Das bedeutet:  In der Startanordnung können wir für benachbarte Räder untersuchen, ob ihre Fächer in die entgegengesetzte Richtung zeigen. Wenn ja, wissen wir dank der obigen Feststellung, dass die Kugel vom oberen ins untere Rad rollen kann.  Wenn nicht, können die Fächer niemals aufeinander treffen und die Kugel wird niemals von oben nach unten rollen.  Wir beginnen die Untersuchung beim obersten Rad, in das die Kugel hineingesetzt wird und können so alle Wege bestimmen, die die Kugel durch die Anordnung nehmen kann.
+
+{\centering%
+\begingroup\def\svgwidth{461.8px}\input{\taskGraphicsFolder/graphics/2026-AU-04_explanation-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{itemize}
+  \item Die Kugel wird in Rad A gelegt. Von den drei benachbarten Rädern (B, C und D) zeigt nur das Fach von Rad D in entgegengesetzte Richtung wie das Fach von Rad A.  Die Kugel kann also von Rad A nur zu Rad D rollen.
+  \item Von Rad D aus kann die Kugel entsprechen nur zu Rad E rollen.
+  \item Von Rad E aus kann die Kugel nur zu Rad F rollen.
+  \item Von Rad F aus gibt es mehrere Möglichkeiten: Die Fächer von sowohl Rad G als auch Rad H zeigen in entgegengesetzte Richtung wie das Rad von Fach F.  Je nach Drehrichtung rollt die Kugel zu Rad G oder zu Rad H.
+  \item Von Rad G aus kann die Kugel nur zu Rad I rollen.  Von dort aus landet sie im linken der drei angehakten Eimer.
+  \item Von Rad H aus kann die Kugel zu Rad K oder zu Rad J rollen.
+  \item Von Rad K aus landet sie im rechten der drei Eimer, von Rad J aus im mittleren oder rechten Eimer.
+\end{itemize}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+In dieser Biberaufgabe solltest du das Verhalten einer Anordnung von Kugelrädern analysieren, um herauszufinden, in welchen Eimern die Kugel landen \emph{kann}. Wer diese Anordnung bzw. das gesamte Räder-System selbst entwickelt hat, könnte auf die gleiche Weise überprüfen, dass die Kugel in genau den Eimern landet, in denen sie landen \emph{soll}. Die Überprüfung, ob ein (informatisches) System bestimmte Eigenschaften besitzt oder bestimmten Anforderungen genügt, wird in der Informatik \emph{Systemverifikation} genannt.  Je gravierender die Folgen der Fehlfunktion eines Systems sein kann, desto wichtiger ist die Verifikation:  Zum Beispiel sollte bei Software zur Anzeige von Röntgenbildern verifiziert werden, dass das Bild niemals links-rechts gespiegelt angezeigt wird, weil das fatale Folgen für Patientinnen und Patienten haben könnte.
+
+Oft ist es jedoch schwierig zu beweisen, wie sich ein komplexes System verhält. Zuerst könnte man versuchen, das System zu \emph{testen}. Allerdings kann man das immer nur in einer begrenzten Anzahl unterschiedlicher Situationen tun.  Häufig gibt es aber unendlich viele mögliche Situationen, zum Beispiel verschiedene Texteingaben für einen Chatbot, Wetterbedingungen beim autonomen Fahren oder die möglichen Abfolgen von Drehungen in dieser Aufgabe. Dann ist Testen nicht ausreichend, um sicher zu sein, dass das System Anforderungen immer erfüllt.
+
+Ein anderer Ansatz ist die \emph{formale Verifikation}, bei der man formal beweist, wie sich das System unter bestimmten Bedingungen verhält. Für die Kugelräder haben wir gezeigt, dass die Kugel nur von einem Rad zu einem anderen rollen kann, wenn ihre Fächer in entgegengesetzte Richtungen zeigen.  Wenn ein System sich dynamisch verändert, aber eine bestimmte Eigenschaft dabei immer gleich bleibt, nennt man dies eine \emph{Invariante}. Invarianten sind ein wichtiges Hilfsmittel, um komplexe Systeme zu verstehen, nicht nur in der Informatik.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Verifikation: \href{https://de.wikipedia.org/wiki/Verifizierung_und_Validierung}{\BrochureUrlText{https://de.wikipedia.org/wiki/Verifizierung\_und\_Validierung}}, \href{https://www.johner-institut.de/blog/iec-62304-medizinische-software/verifizierung-und-validierung-von-medizinprodukten/}{\BrochureUrlText{https://www.johner-institut.de/blog/iec-62304-medizinische-software/verifizierung-und-validierung-von-medizinprodukten/}}, \href{https://www.em.cs.uni-frankfurt.de/index.php?id=160}{\BrochureUrlText{https://www.em.cs.uni-frankfurt.de/index.php?id=160}}
+  \item Programmverifikation: \href{https://www.studysmarter.de/studium/ingenieurwissenschaften/automatisierung-in-der-informationstechnologie/programmverifikation/}{\BrochureUrlText{https://www.studysmarter.de/studium/ingenieurwissenschaften/automatisierung-in-der-informationstechnologie/programmverifikation/}}, \href{https://wirtschaftslexikon.gabler.de/definition/programmverifikation-46218}{\BrochureUrlText{https://wirtschaftslexikon.gabler.de/definition/programmverifikation-46218}}
+  \item Invarianten: \href{https://loeh.app.uni-regensburg.de/seminars/invarianten.pdf}{\BrochureUrlText{https://loeh.app.uni-regensburg.de/seminars/invarianten.pdf}}, \href{https://de.wikipedia.org/wiki/Invariante_(Informatik)}{\BrochureUrlText{https://de.wikipedia.org/wiki/Invariante\_(Informatik)}}, \href{https://de.wikipedia.org/wiki/Invariante_(Mathematik)}{\BrochureUrlText{https://de.wikipedia.org/wiki/Invariante\_(Mathematik)}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={WetherellChris}, name={Chris Wetherell}, email={chris.wetherell@amt.edu.au}, country=au}
+\BrochureAddTaskAuthor{key={BuckieGraeme}, name={Graeme Buckie}, email={graeme.buckie@amt.edu.au}, country=au}
+\BrochureAddTaskAuthor{key={AlmajhadEsraa}, name={Esraa Almajhad }, email={e.majhad@gmail.com}, country=sa}
+\BrochureAddTaskAuthor{key={CoolsaetKris}, name={Kris Coolsaet}, email={kris.coolsaet@ugent.be}, country=be}
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+
+\newpage}{}

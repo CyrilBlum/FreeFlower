@@ -1,0 +1,109 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{3}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{1}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Azulejos}
+\renewcommand{\taskCountry}{CH}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Ana wohnt in Portugal. Auf ihrer Hauswand verlegt sie Reihen mit je $4$ Plättli (sogenannte Azulejos).
+
+Jede Plättlireihe soll sich von der Reihe direkt darüber an genau einer Stelle unterscheiden.
+Dann liegen die Plättli richtig.
+
+Ana ist noch nicht fertig: $3$ Reihen fehlen.
+
+{\centering%
+\begingroup\def\svgwidth{220.8px}\input{\taskGraphicsFolder/graphics/2026-CH-06_taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Wie liegen die 3 Plättlireihen richtig auf der Wand?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+So ist es richtig:
+
+\begin{tblr}{colspec={ @{} Q[l,h] Q[co=1,j,h] Q[l,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{132px}\input{\taskGraphicsFolder/graphics/2026-CH-06_solution_svg-tex.pdf_tex}\endgroup}} & {Tatsächlich ändert sich in dieser Anordnung von Reihe zu Reihe immer genau ein Plättli. Die geänderten Stellen sind durch grüne Rahmen markiert.} & {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{114.7px}\input{\taskGraphicsFolder/graphics/2026-CH-06-explanation1_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {So findest du die richtige Antwort: Für eine Reihe (A), die schon auf der Wand liegt und unter der noch eine Reihe fehlt, suchst~du die einzige Reihe (B) heraus, die an genau einer Stelle anders ist.  Jetzt fehlt unter dieser neuen Reihe eine Reihe, und du suchst wieder die einzige Reihe heraus, die dazu passt. Auf diese Weise legst du Reihe für Reihe, bis die Wand fertig ist.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{146.5px}\input{\taskGraphicsFolder/graphics/2026-CH-06-explanation_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+\begin{BrochureNoBreak}
+Die Plättli in dieser Biberaufgabe haben nur zwei verschiedene Muster. Deshalb kann man die Reihen auch als Folgen aus Nullen und Einsen, also als Bitreihe vorstellen: $0$ für das eine Muster, $1$ für das andere. Für Anas Wand gilt: Ein Reihe muss sich an genau einer Stelle von einer Nachbarreihe unterscheiden.  Eine Folge von Bitreihen, für die das Gleiche gilt (eine Bitreihe unterscheidet sich von der vorigen in genau einem Bit), nennt man \emph{Gray-Code}. Anas Wand entspricht also diesem Gray-Code:
+
+\nopagebreak
+
+$0101$, $1101$, $1100$, $1110$, $0110$, $0010$, $0011$, 0111
+\end{BrochureNoBreak}
+
+Beachte: In einem Gray-Code muss man sich die Bitreihen im Kreis angeordnet vorstellen.  Die erste Reihe muss sich deshalb von der letzten Reihe in genau einem Bit unterscheiden.
+
+Gray-Codes werden unter anderem bei technischen Geräten verwendet. Ein Beispiel: An einem Lautsprecher gibt es einen Drehknopf, mit dem man die Lautstärke einstellen kann. Die Stellung des Knopfes reguliert also die Lautstärke. Während der Drehknopf verstellt wird, gibt ein Sensor die aktuelle Position über drei Leitungen an einen Computer weiter. Jede einzelne Leitung überträgt dabei entweder den Wert $0$ oder den Wert $1$. So werden acht aufeinanderfolgende Positionen des Knopfes unterschieden. Wird dabei ein Gray-Code verwendet, ändert sich beim Drehen des Knopfes immer nur der Wert einer einzigen Leitung. Es werden sprunghafte Änderungen der Lautstärke verhindert, die mit einem anderen Code auftreten könnten.
+
+{\centering%
+\begingroup\def\svgwidth{191.9px}\input{\taskGraphicsFolder/graphics/2026-CH-06-volume-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item \emph{Gray-Code}: \href{https://de.wikipedia.org/wiki/Gray-Code}{\BrochureUrlText{https://de.wikipedia.org/wiki/Gray-Code}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={BohnkeNils}, name={Nils Böhnke}, email={nils-boehnke@t-online.de}, country=de}
+\BrochureAddTaskAuthor{key={SchmerenbeckDirk}, name={Dirk Schmerenbeck}, email={schmerenbeck@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletJeanPhilippe}, name={Jean-Philippe Pellet}, email={jean-philippe.pellet@hepl.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+
+\newpage}{}

@@ -1,0 +1,143 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Gettoni in caduta}
+\renewcommand{\taskCountry}{SA}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Questo gioco è composto da una tavola con delle pareti e da una serie di gettoni colorati. In un angolo la tavola ha un’apertura, attraverso la quale si possono inserire i gettoni uno alla volta.
+
+Dopo l’inserimento di un gettone, succede quanto segue:
+
+\begin{enumerate}
+  \item Il gettone cade il più in basso possibile, finché non incontra una parete o un altro gettone.
+  \item La tavola ruota di $90$°:
+
+\begin{itemize}
+  \item verso destra, se l’apertura si trova in alto a sinistra, e
+  \item verso sinistra, se l’apertura si trova in alto a destra
+\end{itemize}
+
+
+  \item Il gettone cade di nuovo il più in basso possibile.
+\end{enumerate}
+
+\textbf{Esempio con una tavola per 4 gettoni}
+
+{\centering%
+\begingroup\def\svgwidth{448.8px}\input{\taskGraphicsFolder/graphics/2026-SA-03_example_svg-tex.pdf_tex}\endgroup\par}
+
+Alla fine la tavola è piena e i gettoni formano un motivo.
+
+\begin{tblr}{ @{} Q[l,m] Q[l,m] @{} }
+  {Ora giochiamo con una tavola per $9$ gettoni:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{57px}\input{\taskGraphicsFolder/graphics/2026-SA-03_empty_board_svg-tex.pdf_tex}\endgroup}}} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {I gettoni devono formare questo motivo:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{57.7px}\input{\taskGraphicsFolder/graphics/2026-SA-03_colored_board_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+In quale ordine bisogna inserire i gettoni per ottenerlo?
+
+{\centering%
+\begingroup\def\svgwidth{230.2px}\input{\taskGraphicsFolder/graphics/2026-SA-03_question_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+La risposta corretta è la seguente:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{230.2px}\input{\taskGraphicsFolder/graphics/2026-SA-03_answer_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Nell’esempio con la tavola piccola, alla fine il primo gettone si trova nell’angolo opposto all’apertura, il secondo alla sua destra e il terzo alla sua sinistra, mentre l’ultimo gettone si trova nell’angolo vicino all’apertura.
+
+Con la tavola per $9$ gettoni succede qualcosa di simile: quando vengono inseriti, i gettoni cadono prima fino al bordo o fino alla prossima posizione occupata. In questo modo vengono riempite per prime le caselle esterne opposte all’apertura, a cominciare da quella nell’angolo opposto all’apertura.
+
+Nel motivo, il gettone nero \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{17.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_stone_black_svg-tex.pdf_tex}\endgroup} si trova nell’angolo opposto all’apertura. Deve quindi essere inserito per primo e, dopo la rotazione, cade nel suo angolo. Seguono il gettone blu \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{17.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_stone_blue_svg-tex.pdf_tex}\endgroup} e il gettone magenta \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{17.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_stone_purple_svg-tex.pdf_tex}\endgroup}, che scivolano verso il gettone nell’angolo, il primo da destra e il secondo da sinistra. I bordi opposti all’apertura vengono poi completati nelle loro caselle esterne – prima a destra, poi a sinistra – da due gettoni neri \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{17.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_stone_black_svg-tex.pdf_tex}\endgroup}.
+
+In questo modo la tavola con $9$ caselle libere è diventata una tavola con $4$ caselle libere.  Questa viene riempita come nell’esempio della consegna, con una differenza: dopo l’inserimento dei primi cinque gettoni, l’apertura si trova in alto a destra.  Ciò significa che per primo va inserito il gettone arancione \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{17.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_stone_orange_svg-tex.pdf_tex}\endgroup}, che tra le $4$ caselle interne occupa l’angolo opposto all’apertura; i due gettoni successivi scivolano poi verso di esso prima da sinistra e poi da destra. Nell’esempio, invece, il secondo e il terzo gettone avevano occupato prima la casella a destra e poi quella a sinistra dell’angolo.
+
+\begin{BrochureNoBreak}
+Qui si vede come i gettoni vengono inseriti esattamente nell’ordine indicato sopra e formano il motivo richiesto:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{1\linewidth}\input{\taskGraphicsFolder/graphics/2026-SA-03_explanation_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Non è però necessario simulare il gioco passo dopo passo per determinare l’ordine corretto dei gettoni: lo si può indicare direttamente per tavole di qualsiasi dimensione.  Per farlo usiamo la regola che abbiamo scoperto sopra:  vista dall’apertura, la tavola viene riempita dall’esterno verso l’interno, per così dire \enquote{a strati}. In ogni strato le caselle vengono riempite a partire dall’angolo opposto all’apertura, e la direzione cambia da uno strato all’altro. (Questo dipende dal fatto che ogni strato ha un numero dispari di caselle.)  Da questa regola si ricava direttamente l’ordine in cui vengono occupate le caselle della tavola – qui mostrato per tavole da $9$ e da $16$ gettoni.
+
+\begin{tblr}{ @{} Q[c,m] Q[c,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{81.5px}\input{\taskGraphicsFolder/graphics/2026-SA-03_expl3x3-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{105.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_expl4x4-compatible_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Le regole del gioco di scorrimento di questo compito del Castoro forniscono direttamente un algoritmo con cui è possibile determinare il motivo che una sequenza di input di gettoni forma nella tavola: si simula l’esecuzione delle regole, ovvero l’inserimento dei gettoni, le rotazioni della tavola e i conseguenti cambiamenti di posizione dell’ultimo gettone inserito. Nella spiegazione della risposta corretta abbiamo trovato anche un secondo algoritmo con lo stesso scopo: esso calcola per ogni posizione nella sequenza di input la casella in cui il gettone corrispondente deve essere collocato. I gettoni di una specifica sequenza di input possono quindi essere posizionati direttamente sulle caselle adatte.
+
+Abbiamo sostenuto che questi due algoritmi hanno lo stesso effetto. In informatica si direbbe che sono semanticamente equivalenti. Due algoritmi \emph{semanticamente equivalenti} possono essere descritti in modo diverso e portare a processi di esecuzione completamente differenti a fronte dello stesso input. Tuttavia, per ogni possibile input, entrambi producono sempre lo stesso output. La semantica o l’effetto degli algoritmi giocano un ruolo importante, ad esempio, nell’ottimizzazione di un programma (come durante la compilazione del programma in codice macchina) o nella verifica formale dei programmi. In questi e in vari altri ambiti è fondamentale dimostrare formalmente quale sia l’effetto di un programma o di un algoritmo, oppure che due versioni differenti di un programma producano il medesimo effetto.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Semantica Formale: \href{https://it.wikipedia.org/wiki/Semantica_formale}{\BrochureUrlText{https://it.wikipedia.org/wiki/Semantica\_formale}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={KhabtiAtheer}, name={Atheer Khabti}, email={khabti-atheer@hotmail.com}, country=sa}
+\BrochureAddTaskAuthor{key={KaragiannisAsterios}, name={Asterios Karagiannis}, email={asteriosathena@gmail.com}, country=gr}
+\BrochureAddTaskAuthor{key={RajiLiane}, name={Liane Raji}, email={lianeraji@gmail.com}, country=ps}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+
+\newpage}{}

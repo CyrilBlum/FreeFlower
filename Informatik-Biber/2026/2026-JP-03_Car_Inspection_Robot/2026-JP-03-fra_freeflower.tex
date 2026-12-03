@@ -1,0 +1,156 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{3}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Modèles de voiture}
+\renewcommand{\taskCountry}{JP}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{BrochureNoBreak}
+Une usine construit ces $5$ modèles de voiture:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{360.8px}\input{\taskGraphicsFolder/graphics/2026-JP-03-taskbody_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Un robot évalue les propriétés suivantes sur les nouvelles voitures:
+
+\begin{itemize}
+  \item Couleur: bleue ou rouge
+  \item Logo: étoile ou cœur
+  \item Portes: $2$ (juste devant) ou $4$ (devant et derrière)
+  \item Toit: ouvert ou fermé
+  \item Phares: ronds ou carrés
+\end{itemize}
+
+Le robot doit déterminer sans doute possible le modèle de chaque nouvelle voiture. Binia, l’informaticienne de l’usine, dit qu’il n’a besoin d’évaluer que $3$ propriétés pour cela.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quelles sont ces 3 propriétés? Encerle-les.
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+Couleur, Logo, Portes, Toit, Phares
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Le robot peut déteminer le modèle de chaque nouvelle voiture dont il connaît la couleur, le toit et la forme de phares.
+
+Chaque propriété permet au robot de répartir les modèles en deux groupes. En utilisant la bonne combinaison de $3$ propriétés, il peut former des groupes ne contenant qu’un seul modèle et y assigner chaque nouvelle voiture. Voici une méthode pour trouver ces $3$ propriétés:
+
+\begin{tblr}{colspec={ @{} Q[l,h] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{182.6px}\input{\taskGraphicsFolder/graphics/2026-JP-03-explanation1_svg-tex.pdf_tex}\endgroup}} & {On commence avec une propriété, par exemple la couleur, et on répartit les modèles de voiture en deux groupes: bleu et rouge.} \\ 
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{209.3px}\input{\taskGraphicsFolder/graphics/2026-JP-03-explanation2_svg-tex.pdf_tex}\endgroup}} & {Ensuite, on cherche une propriété qui permette de séparer chacun des deux groupes en deux. Cela marche avec le toit, car on peut faire $4$ groupes en séparant les modèles d’après leur couleur et leur toit: deux modèles bleus avec un toit ouvert, un modèle bleu avec un toit fermé, un modèle rouge avec un toit ouvert et un modèle rouge avec un toit fermé.} \\ 
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{217.9px}\input{\taskGraphicsFolder/graphics/2026-JP-03-explanation3_svg-tex.pdf_tex}\endgroup}} & {Il ne reste plus qu’à diviser le groupe contenant deux modèles. Pour cela, on peut utiliser la propriété des phares, car l’un des modèles de voiture bleu avec le toit ouvert a des phares ronds et l’autre des phares carrés.}
+\end{tblr}
+
+Il n’y a qu’une seule bonne réponse. Le tableau suivant montre que la seule combinaison de propriétés qui est différente pour chaque modèle de voiture est couleur, toit et phares. Cette combinaison permet de différencier tous les modèles de voiture les uns des autres, et d’assigner chaque nouvelle voiture à un modèle.
+
+\begin{tblr}{ @{} Q[r,m] Q[l,m] Q[c,m] Q[c,m] Q[c,m] Q[c,m] Q[c,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Numéro} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Modèle} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Couleur} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Logo} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Portes} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Toit} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Phares} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {1} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{54.8px}\input{\taskGraphicsFolder/graphics/2026-JP-03-auto1_svg-tex.pdf_tex}\endgroup}}} & {bleue} & {étoile} & {4} & {fermé} & {ronds} \\ 
+  {2} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{49.8px}\input{\taskGraphicsFolder/graphics/2026-JP-03-auto2_svg-tex.pdf_tex}\endgroup}}} & {bleue} & {étoile} & {2} & {ouvert} & {ronds} \\ 
+  {3} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-JP-03-auto3_svg-tex.pdf_tex}\endgroup}}} & {rouge} & {étoile} & {4} & {fermé} & {ronds} \\ 
+  {4} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{54.8px}\input{\taskGraphicsFolder/graphics/2026-JP-03-auto5_svg-tex.pdf_tex}\endgroup}}} & {rouge} & {cœur} & {4} & {ouvert} & {ronds} \\ 
+  {5} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{64.9px}\input{\taskGraphicsFolder/graphics/2026-JP-03-auto4_svg-tex.pdf_tex}\endgroup}}} & {bleue} & {étoile} & {2} & {ouvert} & {carrés}
+\end{tblr}
+
+Avec chaque autre combinaison de propriétés, il y a au moins deux modèles de voiture qui ne peuvent pas être différenciés l’un de l’autre:
+
+\begin{tblr}{ @{} Q[l,m] Q[c,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Combinaison} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Modèles avec les mêmes propriétés} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {Couleur, logo, portes} & {$2$ et 5} \\ 
+  {Couleur, logo, toit} & {$2$ et 5} \\ 
+  {Couleur, logo, phares} & {$1$ et 2} \\ 
+  {Couleur, portes, toit} & {$2$ et 5} \\ 
+  {Couleur, portes, phares} & {$3$ et 4} \\ 
+  {Logo, portes, toit} & {$1$ et $3$ ainsi que $2$ et 5} \\ 
+  {Logo, portes, phares} & {$1$ et 3} \\ 
+  {Logo, toit, phares} & {$1$ et 3} \\ 
+  {Portes, toit, phares} & {$1$ et 3}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Dans cet exercice du Castor, un robot doit \emph{classifier} des objets (les voitures) en différents groupes (les modèles de voiture) d’après certaines propriétés (comme la couleur). Pour faire une telle \emph{classification}, le robot peut utiliser un \emph{arbre de décision}. Un arbre de décision détermine dans quel ordre le robot doit inspecter quelles propriétés, et à quelle classification cette inspection doit mener.
+
+Ce n’est pas très compliqué d’écrire un programme qui classifie à l’aide d’un arbre de décision. Ce qui est plus difficile, c’est de construire l’arbre de décision, c’est-à-dire de choisir les propriétés et leur ordre d’inspection. On pourrait essayer tous les arbres de décision pour trouver le bon, mais comme il y a souvent beaucoup d’arbres possibles, cette méthode prend trop de temps. Au lieu de cela, on peut appliquer une méthode \emph{heuristique} et utiliser des observations faites sur les objets à classifier. Par exemple, on peut choisir la couleur comme première propriété parce que cela forme deux groupes avec plus ou moins le même nombre de modèles de voiture. On ne choisit ensuite pas le logo comme deuxième propriété, car toutes les voitures bleues ont le même logo, ce qui ne nous permet pas d’avancer dans la classification.
+
+\begin{BrochureNoBreak}
+Voici l’arbre de décision pour cet exercice du Castor:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-JP-03-informatics-fra-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+
+
+Il est possible d’automatiser la génération d’un arbre de décision en se basant sur des exemples. Dans les années $1980$ déjà, dans le cadre de la recherche sur l’\emph{apprentissage automatique} et les \emph{systèmes à base de connaissances}, des informaticiennes et des informaticiens ont étudié comment dériver des arbres de décision à partir d’exemples et de la fréquence des propriétés observées.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Arbre de décision: \href{https://fr.wikipedia.org/wiki/Arbre_de_d\%C3\%A9cision}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Arbre\_de\_décision}}
+  \item Systèmes à base de connaissances: \href{https://www.techniques-ingenieur.fr/ressources-documentaires/technologies-de-l-information-th9/technologies-logicielles-architectures-des-systemes-ti402/systemes-a-bases-de-connaissances-h3740Maschinelles_Lernen}{\BrochureUrlText{https://www.techniques-ingenieur.fr/ressources-documentaires/technologies-de-l-information-th9/technologies-logicielles-architectures-des-systemes-ti402/systemes-a-bases-de-connaissances-h3740Maschinelles\_Lernen}}
+  \item Apprentissage automatique: \href{https://fr.wikipedia.org/wiki/Apprentissage_automatique}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Apprentissage\_automatique}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={ShimadaItsuki}, name={Itsuki Shimada}, email={a8124104@gsuite.si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={MatsuzawaYoshiaki}, name={Yoshiaki Matsuzawa}, email={matsuzawa@si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={ShimabukuMaiko}, name={Maiko Shimabuku}, email={shimabuku.m@gmail.com}, country=jp}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

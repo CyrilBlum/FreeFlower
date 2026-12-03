@@ -1,0 +1,122 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{3}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{1}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Taxi in motoslitta}
+\renewcommand{\taskCountry}{AT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{wrapfigure}{R}{216.5px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-AT-01_town-compatible_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+È inverno a Castoropoli!
+
+Nel villaggio ci sono cinque fermate, da A a E. La mappa a destra mostra i collegamenti diretti in autobus tra le fermate. Su ogni collegamento gli autobus viaggiano in entrambe le direzioni.
+
+Lara ha dei taxi in motoslitta. Offre un collegamento diretto in taxi tra due fermate sempre e solo quando tra queste due fermate \emph{non} c’è un collegamento diretto in autobus.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quale mappa mostra i collegamenti diretti in taxi di Lara?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  {A)} & {B)} & {C)} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-A-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-B-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-C-compatible_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+\begin{tblr}{ @{} Q[c,m] Q[c,m] @{} }
+  {D)} & {E)} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-D-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-E-compatible_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+\par}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La risposta corretta è D.
+
+Ecco come puoi trovare la risposta corretta:  per ogni coppia di fermate tra le quali non c’è un collegamento diretto in autobus, disegni una linea tratteggiata sulla mappa degli autobus. Per farlo, scegli una dopo l’altra tutte le fermate da A a E.  Per la fermata scelta verifichi, per ciascuna delle altre fermate, se tra le due c’è un collegamento diretto in autobus. Se non c’è, disegni una linea tra le due fermate.
+
+Un esempio: dalla fermata \textbf{B} ci sono collegamenti diretti in autobus verso \textbf{A} e verso \textbf{D}, ma non verso \textbf{C} e verso \textbf{E}.  Quindi disegni una nuova linea tra \textbf{B} e \textbf{C} e un’altra tra \textbf{B} ed \textbf{E}.
+
+\begin{BrochureNoBreak}
+Alla fine si ottiene questa mappa, in cui tra due fermate qualsiasi c’è sempre un collegamento, in autobus oppure in taxi in motoslitta (le nuove linee sono tratteggiate):
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_bus-map-solution-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Le nuove linee sono i collegamenti diretti che mancano.  Poiché Lara offre un collegamento diretto in taxi proprio lì, le nuove linee (insieme alle fermate) formano esattamente la mappa dei taxi in motoslitta di Lara – come nella risposta \textbf{D}.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+
+
+Le cinque fermate, insieme ai collegamenti diretti in autobus, formano una rete: la rete degli autobus di Castoropoli.  Le reti hanno un ruolo importante in informatica, per esempio le reti stradali e ferroviarie nei navigatori.  Quando un’app collega tra loro i suoi utenti come contatti, si parla anche di \enquote{reti sociali} (in inglese \emph{social network}).
+
+Per rappresentare le reti, l’informatica usa una struttura chiamata \emph{grafo}. Un grafo è composto da \emph{nodi} e da \emph{archi}.  I nodi rappresentano le cose collegate tra loro, mentre gli archi sono coppie di nodi e rappresentano i collegamenti.  Anche la rete degli autobus di Castoropoli si può rappresentare come un grafo: le fermate sono i nodi e i collegamenti diretti in autobus sono gli archi.
+
+Nel grafo della rete degli autobus, Lara cerca proprio le coppie di nodi (cioè le coppie di fermate) che non sono archi (cioè che non hanno un collegamento diretto in autobus).  In informatica si direbbe che Lara cerca il \emph{grafo complementare} del grafo della rete degli autobus. Un grafo complementare ha esattamente gli stessi nodi del grafo originale, ma inverte i collegamenti:  una coppia di nodi è un arco del grafo complementare se e solo se non è un arco del grafo originale.
+
+La mappa dei taxi in motoslitta di Lara mostra quindi il grafo complementare del grafo della rete degli autobus.  È interessante notare che alcuni problemi difficili da risolvere su un grafo possono diventare più semplici sul suo grafo complementare.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Grafo: \href{https://it.wikipedia.org/wiki/Grafo}{\BrochureUrlText{https://it.wikipedia.org/wiki/Grafo}}
+  \item Grafo complementare: \href{https://it.wikipedia.org/wiki/Grafo_complemento}{\BrochureUrlText{https://it.wikipedia.org/wiki/Grafo\_complemento}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={BaumannLiam}, name={Liam Baumann}, email={liam.baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,103 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{1}
+\setcounter{taskAgeDifficulty5to6}{1}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Batterien}
+\renewcommand{\taskCountry}{BR}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Bonas $4$ Spielzeuge brauchen Batterien. \\
+Die Batterie-Box unter einem Spielzeug muss voll sein.  Dann funktioniert das Spielzeug. \\
+Bona möchte, dass möglichst viele Spielzeuge funktionieren.
+
+{\centering%
+\begingroup\def\svgwidth{382.4px}\input{\taskGraphicsFolder/graphics/2026-BR-02-challenge_svg-tex.pdf_tex}\endgroup\par}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Wie müssen die Batterien in die Boxen gelegt werden?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Wenn man die Batterien so in die Boxen legt, funktionieren drei Spielzeuge:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{383.1px}\input{\taskGraphicsFolder/graphics/2026-BR-02-solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Es ist nicht möglich, dass alle vier Spielzeuge funktionieren.  Dazu bräuchten wir vier lange Batterien, es gibt aber nur zwei.  Mehr als drei Spielzeuge können also nicht funktionieren.
+
+\begin{BrochureNoBreak}
+Gibt es vielleicht noch eine andere Möglichkeit, die Batterien so zu legen, dass drei Spielzeuge funktionieren?  Man könnte die langen Batterien anstatt für Rakete und Roboter für das Auto gebrauchen.  Dann funktioniert das Auto, aber ansonsten kann nur noch der Hubschrauber funktionieren:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{380.3px}\input{\taskGraphicsFolder/graphics/2026-BR-02-wrong_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Damit drei Spielzeuge funktionieren, müssen also die Batterien genau so in die Boxen gelegt werden wie oben.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Um eine Antwort zu finden, könnte man die Spielzeuge der Reihe nach zum Funktionieren bringen.  Was man hat, das hat man!  Dieses \enquote{gierige} Vorgehen, bei dem es möglichst schnell ein funktionierendes Spielzeug geben soll, liefert aber nicht die beste Lösung:  Wenn wir links beim Auto anfangen und bei jedem Spielzeug möglichst viele passende Batterien in die Box legen, funktionieren am Ende nur zwei Spielzeuge - siehe oben.  Wer systematisch und ganz sicher die beste Lösung finden will, muss alle Möglichkeiten ausprobieren, die Batterien in die Boxen zu legen.
+
+Probleme, bei denen eine beste (oder auch: optimale) Lösung gesucht ist, kennt die Informatik als \emph{Optimierungsprobleme}.  Wenn Computer für die Suche nach optimalen Lösungen verwendet werden, müssen sie meistens viele Daten verarbeiten, mit vielen möglichen Antworten. Dann würde die Methode \enquote{alles ausprobieren} viel zu lange dauern. Die Informatik kennt deshalb zahlreiche Methoden zur Suche nach optimalen Lösungen. Eine davon heisst \enquote{greedy}, auf Deutsch: gierig. Die Greedy-Methode führt immer denjenigen nächsten Schritt aus, der am meisten Zugewinn bei der Lösung des Problems verspricht. Aber die optimale Lösung wird \enquote{greedy} nicht immer gefunden. Wie wir oben gesehen haben, ist das auch bei Bonas Spielzeugen so.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Greedy: \href{https://wiki.neuro.tu-berlin.de/home/teaching/2025ss-AlgoDat-SE/algorithms/greedy-algorithm}{\BrochureUrlText{https://wiki.neuro.tu-berlin.de/home/teaching/2025ss-AlgoDat-SE/algorithms/greedy-algorithm}} oder \href{https://de.wikipedia.org/wiki/Greedy-Algorithmus}{\BrochureUrlText{https://de.wikipedia.org/wiki/Greedy-Algorithmus}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={CavalcantiEmily}, name={Emily Cavalcanti}, email={emily.cavalcanti@upmat.com.br}, country=br}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+
+\newpage}{}

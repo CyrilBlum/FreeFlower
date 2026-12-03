@@ -1,0 +1,104 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{1}
+\setcounter{taskAgeDifficulty5to6}{1}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Jouets à piles}
+\renewcommand{\taskCountry}{BR}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Les $4$ jouets de Bona ont besoin de piles.
+Le compartiment pour les piles sous un jouet doit être plein pour que le jouet fonctionne. Bona aimerait qu’autant de jouets que possible fonctionnent.
+
+{\centering%
+\begingroup\def\svgwidth{382.4px}\input{\taskGraphicsFolder/graphics/2026-BR-02-challenge_svg-tex.pdf_tex}\endgroup\par}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Comment Bona doit-elle placer les piles?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+$3$ jouets fonctionnent lorsque l’on place les piles de cette manière:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{383.1px}\input{\taskGraphicsFolder/graphics/2026-BR-02-solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Ce n’est pas possible de faire fonctionner les $4$ jouets. Pour cela, nous aurions besoin de $4$ longues piles, mais il n’y en a que $2$. On ne peut donc pas faire fonctionner plus de $3$ jouets.
+
+\begin{BrochureNoBreak}
+Y a-t-il peut-être une autre possibilité de placer les piles pour faire fonctionner $3$ jouets? On pourrait utiliser les longues piles pour la voiture au lieu de les placer dans la fusée et le robot. La voiture fonctionnerait alors, mais il ne resterait de piles que pour l’hélicoptère:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{380.3px}\input{\taskGraphicsFolder/graphics/2026-BR-02-wrong_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+La solution du haut est donc la seule qui fasse fonctionner $3$ jouets.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Pour trouver une solution, on pourrait essayer de faire fonctionner les jouets les uns après les autres: chaque jouet qui fonctionne est bon à prendre! Ce processus \enquote{glouton} fait rapidement marcher un jouet, mais ne donne pas la meilleure solution: si l’on commence par la voiture à gauche en mettant le plus de piles possible dans le compartiment de chaque jouet, seuls $2$ jouets fonctionnent à la fin (voir plus haut). Si l’on veut procéder de manière sûre et systématique, il faut tester toutes les possibilités de placer les piles dans les compartiments.
+
+Les problèmes pour lesquels la meilleure solution (la solution \enquote{optimale}) est recherchée sont appelés \emph{problèmes d’optimisation} en informatique. Lorsque des ordinateurs sont utilisés pour rechercher des solutions optimales, ils doivent souvent traiter beaucoup de données et de réponses possibles. Cela durerait trop longtemps de tout essayer. C’est pour cela que de nombreuses méthodes informatiques existent pour rechercher des solutions optimales: l’une d’elles s’appelle \emph{algorithme glouton}. Cet algorithme sélectionne toujours comme étape suivante celle qui promet le plus grand gain pour la solution du problème. Mais cette approche ne va pas forcément toujours trouver la solution optimale. C’est le cas pour le problème de Bona ci-dessus.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Algorithme glouton: \href{https://fr.wikipedia.org/wiki/Algorithme_glouton}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Algorithme\_glouton}}
+  \item Optimisation: \href{https://fr.wikipedia.org/wiki/Optimisation_(math\%C3\%A9matiques)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Optimisation\_(mathématiques)}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={CavalcantiEmily}, name={Emily Cavalcanti}, email={emily.cavalcanti@upmat.com.br}, country=br}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

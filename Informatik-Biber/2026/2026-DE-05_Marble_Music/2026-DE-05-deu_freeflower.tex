@@ -1,0 +1,144 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{3}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Murmelmusik}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{wrapfigure}{R}{134.2px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/taskbodyCH-compatible_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+Marta hat einen Baukasten für musikalische Murmelbahnen. Er hat sechs Glocken, A bis F, die alle unterschiedlich klingen, wenn eine Murmel darauf fällt.  Die Glocken können an einem Gestell an sechs Stellen befestigt werden. Rechts ist eine fertige Murmelbahn.
+
+Eine Murmel läuft von oben nach unten durch eine Bahn und fällt auf ihrem Weg auf die oberste Glocke, eine Glocke in der zweiten und eine in der dritten Reihe. So erklingt eine Melodie aus drei Tönen.  Auf jeder Glocke rollt die Murmel zufällig nach links oder rechts, so dass es verschiedene Murmelwege entlang den Glocken gibt.
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Bei der Murmelbahn oben gibt es diese Murmelwege:} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodies-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Marta mag bestimmte Melodien sehr und andere gar nicht.  Deshalb will sie eine Murmelbahn bauen, so dass es …
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] | Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{… mindestens diese Murmelwege, …} & \SetCell{f,font=\bfseries\setstretch{1.0}}{… aber keinesfalls diese Murmelwege gibt:} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+  {irgendein Weg mit den drei Glocken \vspace{\BrochureParSkip}\\ \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/A-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/C-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup}} & {alle Wege mit den beiden Glocken \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/F-compatible_svg-tex.pdf_tex}\endgroup}} \\ 
+  {irgendein Weg mit den beiden Glocken \vspace{\BrochureParSkip}\\ \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup}} & {der Weg \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie1-compatible_svg-tex.pdf_tex}\endgroup}} \\ 
+  {der Weg \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie2-compatible_svg-tex.pdf_tex}\endgroup}} & {}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Hilf Marta, die Glocken an den richtigen Stellen zu befestigen.
+
+{\centering%
+\begingroup\def\svgwidth{248.2px}\input{\taskGraphicsFolder/graphics/question-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {So sind die Glocken richtig befestigt:} & {Es gibt diese \enquote{erlaubten} Murmelwege:} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/solution-compatible_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodies-solution-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Darunter sind alle gewünschten, aber keine \enquote{verbotenen} Wege:
+
+\begin{itemize}
+  \item Der Weg C \ensuremath{\rightarrow} E \ensuremath{\rightarrow} A ist ein Weg mit den drei Glocken A, C, E; der Weg C \ensuremath{\rightarrow} E \ensuremath{\rightarrow} B ist ein Weg mit den beiden Glocken B und E; und der Weg C \ensuremath{\rightarrow} F \ensuremath{\rightarrow} D ist auch enthalten.
+  \item Die Murmel kann weder auf einem Weg mit den Tönen B und F noch auf dem Weg B \ensuremath{\rightarrow} A \ensuremath{\rightarrow} D laufen.
+\end{itemize}
+
+Wie lässt sich diese Befestigung der Glocken bestimmen? Wir müssen dafür sorgen, dass die Murmel auf allen gewünschten Wegen, aber nicht auf einem verbotenen Weg laufen kann. Dazu fügen wir nach und nach die gewünschten Wege in die Murmelbahn ein und vermeiden dann die verbotenen Wege.
+
+\begin{tblr}{colspec={ @{} Q[co=1,l,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\textbf{Schritt 1: Weg \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie2-compatible_svg-tex.pdf_tex}\endgroup} einfügen}} & {} \\ 
+  {C muss oben, F in der zweiten Reihe und D in der dritten Reihe befestigt werden.  Wir entscheiden uns für F für die rechte Stelle; dann muss D an die mittlere oder rechte Stelle der dritten Reihe.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/explanation1-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\begin{tblr}{colspec={ @{} Q[co=1,l,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\textbf{Schritt 2: Wege mit \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/A-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/C-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup} bzw. \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup}, \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/E-compatible_svg-tex.pdf_tex}\endgroup} einfügen}} & {} \\ 
+  {C ist bereits oben befestigt. Darunter muss E sowohl in einem Weg mit A als auch in einem mit B vorkommen.  Dazu muss E oberhalb von A oder B befestigt werden.  Also müssen E in der zweiten Reihe links sowie A und B in der dritten Reihe links oder mittig befestigt werden.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{153.7px}\input{\taskGraphicsFolder/graphics/explanation2-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\textbf{Schritt 3: Weg \raisebox{-0.5ex}{\begingroup\def\svgwidth{137.1px}\input{\taskGraphicsFolder/graphics/melodie1-compatible_svg-tex.pdf_tex}\endgroup} vermeiden}
+
+Weil C bereits oben befestigt ist, kann es keinen Weg geben, der mit B beginnt.
+
+\begin{tblr}{colspec={ @{} Q[co=1,l,m] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\textbf{Schritt 4: alle Wege mit \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/B-compatible_svg-tex.pdf_tex}\endgroup} und \raisebox{-0.5ex}{\begingroup\def\svgwidth{31.7px}\input{\taskGraphicsFolder/graphics/F-compatible_svg-tex.pdf_tex}\endgroup} vermeiden}} & {} \\ 
+  {Weil C bereits ganz oben und F in der zweiten Reihe befestigt ist, muss nur vermieden werden, dass die Murmel von F auf B rollen kann. Also müssen in der dritten Reihe B links, A in der Mitte und D rechts befestigt werden.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{146.5px}\input{\taskGraphicsFolder/graphics/explanation3-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[c,m] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Insgesamt gibt es $2$ richtige Lösungen, da die Anordnung der Glocken auch gespiegelt die selben $4$ Murmelwege ergeben.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/solution-compatible_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{134.2px}\input{\taskGraphicsFolder/graphics/solution2-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Du hast die Glocken so befestigt und zu einer Murmelbahn kombiniert, dass es für die Murmel nur gewünschte Wege und keine verbotenen Wege gibt.  Deine Kombination der Stellen für die verschiedenen Glocken erfüllt (engl.: satisfies) also Martas Bedingungen (engl.: constraints).   In der Informatik kommen solche \emph{constraint satisfaction problems} (CSPs) sehr häufig vor, zum Beispiel bei der Erstellung von Stundenplänen in einer Schule.
+
+Dabei geht es üblicherweise darum, einzelne Elemente so auszuwählen, dass deren Kombination eine Menge von vorgegebenen Bedingungen erfüllt und damit eine Lösung darstellt. Ein einfacher Algorithmus für CSPs wäre also, solange verschiedene Kombinationen von Elementen auszuprobieren, bis eine Lösung gefunden ist. Wenn es aber viele Kombinationen gibt, kann das so viel Arbeit sein, dass es selbst für einen Computer sehr aufwändig wäre, eine Lösung so zu berechnen.
+
+Eine bessere Strategie ist \emph{Backtracking}: Dabei baut man mögliche Lösungen Schritt für Schritt auf und nimmt den letzten Schritt zurück, wenn ein Widerspruch auftaucht. So werden gleich viele ungeeignete Möglichkeiten ausgeschlossen. Auch in dieser Biberaufgabe lässt sich diese Strategie anwenden: Man wählt nach und nach für eine Stelle eine Glocke aus, so dass alle Bedingungen erfüllt sind. Wenn das an einer Stelle nicht möglich ist, geht man zur vorigen Stelle zurück und tauscht die dafür gewählte Glocke gegen eine andere aus.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Constraint satisfaction problems (CSP): \href{https://de.wikipedia.org/wiki/Constraint-Satisfaction-Problem}{\BrochureUrlText{https://de.wikipedia.org/wiki/Constraint-Satisfaction-Problem}}
+  \item Backtracking: \href{https://de.wikipedia.org/wiki/Backtracking}{\BrochureUrlText{https://de.wikipedia.org/wiki/Backtracking}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={HyyroHeikki}, name={Heikki Hyyro}, email={heikki.hyyro@tuni.fi}, country=fi}
+\BrochureAddTaskAuthor{key={PavarangkoonPraphan}, name={Praphan Pavarangkoon}, email={praphan@it.kmitl.ac.th}, country=th}
+\BrochureAddTaskAuthor{key={MasiulionyteDagieneVaida}, name={Vaida Masiulionytė-Dagienė}, email={vaida.masiulionyte-dagiene@mif.vu.lt}, country=lt}
+\BrochureAddTaskAuthor{key={NaughtonThomas}, name={Thomas Naughton}, email={tomn@cs.nuim.ie}, country=ie}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+
+\newpage}{}

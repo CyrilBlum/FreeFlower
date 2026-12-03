@@ -1,0 +1,167 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{4}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Tinto Azul}
+\renewcommand{\taskCountry}{PT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Malermeister Tinto Azul ist sehr spezialisiert:  Er streicht nur Böden an, die aus quadratischen Fliesen \raisebox{-0.5ex}{\begingroup\def\svgwidth{24.5px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-tilewhite_svg-tex.pdf_tex}\endgroup} bestehen.
+
+Dabei macht er nur diese zwei Sachen:
+
+\begin{tblr}{ @{} Q[c,m] Q[l,m] Q[c,m] @{} }
+  {} & {• eine ganze Zeile blau anstreichen:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{32.5px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionblue_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {} & {• eine ganze Spalte rot anstreichen:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{24.5px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionred_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+Tinto kann Farben auch wieder überstreichen.  Am Ende hat er ein blau-rotes Muster auf den Boden gemalt.
+
+\begin{BrochureNoBreak}
+Ein Beispiel: Auf einen Boden mit $3$ Zeilen und $2$ Spalten kann Tinto das Muster ganz rechts malen, und zwar so:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{426.4px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-taskbody_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Nun soll Tinto einen Boden mit $4$ Zeilen und $4$ Spalten anstreichen.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Welches Muster kann er nicht malen?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] Q[c,m] @{} }
+  {A)} & {B)} & {C)} & {D)} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerA_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerB_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerC_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{98.9px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-answerD_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Antwort C ist richtig.
+
+Für die Antworten A, B und D geben wir an, wie Tinto das jeweilige Muster malen kann.
+
+\begin{BrochureNoBreak}
+Das Muster von Antwort A kann Tinto in sechs Schritten so malen:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{318.2px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explA_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Man kann das herausfinden, indem man sozusagen \enquote{rückwärts denkt}:
+
+\begin{itemize}
+  \item Im letzten Schritt ($6$) hat Tinto die linke Spalte rot angestrichen. Denn diese Spalte ist vollständig rot angestrichen und an keiner Stelle blau überstrichen.
+  \item In zwei Schritten davor ($4$, $5$) hat Tinto die beiden mittleren Zeilen blau angestrichen. Diese beiden Zeilen werden danach nur in der linken Spalte rot überstrichen  (Schritt $6$).
+  \item Im Schritt davor ($3$) hat Tinto die rechte Spalte rot angestrichen. Ihre mittleren beiden Felder hat er später überstrichen (Schritte $4$, $5$), aber die Felder oben und unten nicht.
+  \item Auch deshalb muss Tinto zuerst in zwei Schritten ($1$, $2$) die obere und die untere Zeile blau angestrichen haben.
+\end{itemize}
+
+\begin{BrochureNoBreak}
+Mit ähnlichen Überlegungen finden wir heraus, wie Tinto die Muster aus den Antworten B und D malen kann:
+
+\nopagebreak
+
+Boden B:
+\end{BrochureNoBreak}
+
+{\centering%
+\begingroup\def\svgwidth{323.3px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explB_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+Boden D:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{323.3px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explD_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Aber warum kann Tinto das Muster in Antwort C nicht malen? Auch hier könnten wir versuchen, rückwärts zu denken. Die Argumentation gestaltet sich allerdings schwierig. Wir brauchen eine andere Perspektive und nutzen die Tatsache, dass das Muster aus einzelnen Quadraten besteht, die in $4$ Zeilen und $4$ Spalten angeordnet sind. Wir geben den Zeilen und Spalten jeweils Nummern von $1$ bis $4$. Tintos Färbeoperationen bezeichnen wir so:
+
+\begin{itemize}
+  \item eine Zeile blau \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionblue_svg-tex.pdf_tex}\endgroup} anstreichen: B1 bis B4
+  \item eine Spalte rot \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{13px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-actionred_svg-tex.pdf_tex}\endgroup} anstreichen: R1 bis R4
+\end{itemize}
+
+Das Quadrat (\emph{x},\emph{y}) in Zeile \emph{x} und Spalte \emph{y} kann also durch B\emph{x} und R\emph{y} eine Farbe bekommen.
+
+{\centering%
+\begingroup\def\svgwidth{150.8px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explc-setup-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+An der Farbe des Quadrats (\emph{x},\emph{y}) kann man sehen, welche dieser beiden Färbeoperationen Tinto zuletzt ausgeführt hat: Ist das Quadrat blau, kam R\emph{y} vor B\emph{x}, ansonsten umgekehrt. Für das blaue Quadrat ($2$,$3$) in Antwort C können wir zum Beispiel sagen, dass R3, falls überhaupt, vor B2 ausgeführt wurde.
+
+{\centering%
+\begingroup\def\svgwidth{124.1px}\input{\taskGraphicsFolder/graphics/2026-PT-01a-explC-graph-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+Wenn wir für alle Quadrate diese Reihenfolge bestimmen, entsteht das Diagramm. Ein Pfeil von einer ersten zu einer zweiten Färbeoperation zeigt, dass die erste vor der zweiten ausgeführt wurde. Für das blaue Quadrat ($2$,$3$) führt also ein Pfeil von R3 zu B2.
+
+Anhand der gelb markierten Pfeile entdecken wir einen Widerspruch: R2 kommt vor B2, B2 kommt vor R4, R4 kommt vor B4 und B4 soll, schließlich, vor R2 kommen. B4 kann aber nicht gleichzeitig vor und nach R2 ausgeführt werden. Genau deswegen kann Tinto das Muster in Antwort C nicht malen.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Jedes Muster liefert uns einen Hinweis darauf, welche seiner beiden \enquote{Anstreich-Operationen} Tinto zuletzt ausgeführt hat. Die zwei Operationen sind Grundlage für das, was Informatikerinnen und Informatiker als \emph{deterministischen Prozess} bezeichnen: Jede Anwendung einer Operation führt von einem \emph{Zustand} (d.h. von einem Muster) auf festgelegte Weise zu einem anderen Zustand. Der \emph{Endzustand} wird vollständig durch den Anfangszustand (hier: der ungestrichene Boden) und die Abfolge der Anstreich-Operationen bestimmt.
+
+Wenn wir ein Muster betrachten und uns fragen, ob es durch eine Folge von Anstreich-Operationen gemalt worden sein könnte, versuchen wir aus dem Endzustand die Operations-Abfolge zu ermitteln, die zu diesem Endzustand geführt hat.  Diese Art der Rückverfolgung kann bei der Suche nach Programmierfehlern (engl. \emph{Debugging}) hilfreich sein:  Man prüft in ganz ähnlicher Weise, ob und wie eine fehlerhafte Programmausgabe durch eine Abfolge der programmierten Operationen entstanden sein kann.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Debugging: \href{https://de.wikipedia.org/wiki/Debuggen}{\BrochureUrlText{https://de.wikipedia.org/wiki/Debuggen}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={RibeiroPedro}, name={Pedro Ribeiro}, email={pribeiro@dcc.fc.up.pt}, country=pt}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={BockenhauerHansJoachim}, name={Hans-Joachim Böckenhauer}, email={hjb@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+
+\newpage}{}

@@ -1,0 +1,158 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{4}
+\setcounter{taskAgeDifficulty11to13}{4}
+\renewcommand{\taskTitle}{Aide de voisinage}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+La castor Belinda a besoin de troncs d’arbre. Chaque jour, un voisin différent dépose un tronc devant sa hutte à lui. Belinda aimerait pouvoir trouver une manière de décrire son chemin jusqu’au tronc qui soit vraie pour chaque jour. Peux-tu aider Belinda à trouver cette description?
+
+Tu peux pour cela utiliser les instructions suivantes:
+
+\begin{tblr}{colspec={ @{} Q[l,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Instruction} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Explication} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_move-compatible_svg-tex.pdf_tex}\endgroup}} & {Belinda avance d’exactement une case vers l’avant. Si elle arrive sur une case avec un tronc, elle le prend automatiquement.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_turn-compatible_svg-tex.pdf_tex}\endgroup}} & {Belinda se tourne vers la droite ou la gauche en restant sur la même case.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_repeat-compatible_svg-tex.pdf_tex}\endgroup}} & {Les instructions que tu glisses dans ce bloc sont répétées (\BrochureInlineCode{repeat} = répète).} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_repeat_condition-compatible_svg-tex.pdf_tex}\endgroup}} & {Clique sur la flèche à droite du champ clair pour choisir combien de fois les instructions doivent être répétées. \vspace{\BrochureParSkip}\\ Avec \BrochureInlineCode{until}, tu peux vérifier:\begin{itemize}
+  \item si Belinda se trouve directement devant une hutte (\BrochureInlineCode{lodgeFront}), ou
+  \item si Belinda a déjà ramassé le tronc (\BrochureInlineCode{foundLog}).
+\end{itemize}
+
+Si c’est le cas, la répétition s’arrête après la dernière instruction du bloc \BrochureInlineCode{repeat}.
+Si tu ne sélectionnes rien, les instructions se répètent sans arrêt.}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+\begin{wrapfigure}{r}{1.5cm}\vspace{-1.5em}\qrcode[height=1.5cm,level=L]{https://wettbewerb.informatik-biber.ch/?action=question_standalone&que_id=4525&t=aa627f34491d8f4f}\end{wrapfigure}
+
+Écris la description d’un chemin qui permet à Belinda d’arriver sur la case avec un tronc chacun des trois jours. Elle ne doit pas continuer jusqu’à un autre voisin après avoir pris un tronc d’arbre.
+
+
+
+\wrapfill
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-90_1_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-90_2_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-90_3_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {\emph{Jour 1}} & {\emph{Jour 2}} & {\emph{Jour 3}}
+\end{tblr}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\textbf{Voici une bonne réponse:}
+
+\input{\taskFolder/\taskBrochureFile_verbatim0.tex}
+
+Pour arriver à un tronc d’arbre chaque jour, il faut d’abord observer que les chemins peuvent être décrits en utilisant un motif qui se répète:
+
+\input{\taskFolder/\taskBrochureFile_verbatim1.tex}
+
+Le chemin que Belinda parcourt peut être décrit par la réflexion horizontale d’un L.
+
+Pour arriver jusqu’au voisin avec le tronc le troisième jour, on peut écrire les instructions trois fois de suite. Cela permet aussi à Belinda de ramasser les troncs les deux jours d’avant. Cette description contient $27$ instructions.  Pour la racourcir, on peut aussi répéter les instructions correspondant au motif. Pour cela, on les place dans un bloc \BrochureInlineCode{repeat} et on choisit \BrochureInlineCode{3} répétitions:
+
+\input{\taskFolder/\taskBrochureFile_verbatim2.tex}
+
+La description contient ainsi $10$ instructions au lieu de $27$.
+
+Nous avons trouvé une description pour le chemin de Belinda, mais la solution d’utiliser \BrochureInlineCode{repeat} un nombre de fois fixe n’est pas vraiment satisfaisante. En effet, si le village des castors comprenait, par exemple, cinq huttes au lieu de trois, nous devrions adapter le nombre de répétitions.
+
+Nous résolvons ce problème en considérant la deuxième contrainte de Belinda: si elle a ramassé un tronc, elle ne veut pas aller jusqu’au voisin suivant. Ce serait la cas si nous utilisions \BrochureInlineCode{repeat} avec un nombre fixe de répétitions. Par exemple, le premier jour, Belinda irait encore jusqu’aux huttes des deuxième et troisième voisins après avoir ramassé le tronc chez le premier voisin.
+
+Nous utilisons donc la condition \BrochureInlineCode{until foundLog} dans le bloc \BrochureInlineCode{repeat} au lieu d’un nombre fixe:
+
+\input{\taskFolder/\taskBrochureFile_verbatim3.tex}
+
+Maintenant, les instructions du bloc sont répétées jusqu’à ce que Belinda se trouve sur une case avec un tronc. Avant que les instructions du bloc \BrochureInlineCode{repeat} ne soient répétées une fois de plus, la condition \BrochureInlineCode{until foundLog} est vérifiée pour savoir si un tronc a déjà été ramassé ou pas. Si oui, les instructions ne sont plus répétées et Belinda ne continue pas jusqu’au prochain voisin.
+
+\textbf{Note:} même si Belinda a déjà ramassé le tronc après le quatrième \BrochureInlineCode{move} et que la condition \BrochureInlineCode{until foundLog} est satisfaite, les $3$ instructions suivantes sont exécutées. En effet, la vérification de la condition \BrochureInlineCode{until foundLog} n’a lieu qu’une fois que toutes les instructions du bloc \BrochureInlineCode{repeat} ont été exécutées. Belinda ne s’arrête donc pas tout de suite après avoir ramassé le tronc, mais continue jusqu’à sa prochaine position de départ (mais pas jusqu’au prochain voisin).
+
+\input{\taskFolder/\taskBrochureFile_verbatim4.tex}
+
+\begin{BrochureNoBreak}
+\textbf{Plus en détail:} nous avons décrit le chemin de Belinda en utilisant un motif. Dans le bloc \BrochureInlineCode{repeat}, le motif est divisé en deux parties:
+
+\nopagebreak
+
+Partie $1$: le chemin jusqu’au tronc
+\end{BrochureNoBreak}
+
+\input{\taskFolder/\taskBrochureFile_verbatim5.tex}
+
+Partie $2$: le chemin jusqu’à la nouvelle position de départ
+
+\input{\taskFolder/\taskBrochureFile_verbatim6.tex}
+
+Si tu divises ton parcours en deux parties comme cela, Belinda peut prendre n’importe quel chemin jusqu’au tronc \textbf{et} n’importe chemin jusqu’à son prochain lieu de départ (position $1$ pour le deuxième tronc et position $2$ pour le troisième tronc) tout en ramassant chaque tronc sans continuer jusqu’au voisin suivant.
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_pattern_svg-tex.pdf_tex}\endgroup\par}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Un \emph{invariant de boucle} est une propriété qui est vraie avant et après chaque itération (répétition) d’une boucle. Un \emph{invariant} permet de décrire l’état d’un système et de vérifier si une méthode est correcte. Très souvent, des invariants sont utilisés dans les boucles pour montrer que certaines conditions sont respectées à chaque itération de la boucle.
+Dans notre exemple, nous devons positionner notre castor pour que sa position de départ (avant une itération de la boucle) et sa position finale (après une itération de la boucle) soient identiques. La position du castor est ici déterminée par son orientation et la position de la prochaine hutte.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Invariant de boucle: \href{https://fr.wikipedia.org/wiki/Invariant_de_boucle}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Invariant\_de\_boucle}}
+  \item Boucle: \href{https://fr.wikipedia.org/wiki/Structure_de_contr\%C3\%B4le\#Boucles}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Structure\_de\_contrôle\#Boucles}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={SchmerenbeckDirk}, name={Dirk Schmerenbeck}, email={schmerenbeck@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={HartmannJens}, name={Jens Hartmann}, email={hartmannj@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={PelletJeanPhilippe}, name={Jean-Philippe Pellet}, email={jean-philippe.pellet@hepl.ch}, country=ch}
+\BrochureAddTaskAuthor{key={KinciusVaidotas}, name={Vaidotas Kinčius}, email={vaidotas.kincius@gmail.com}, country=lt}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,109 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{1}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{La mela di Dani}
+\renewcommand{\taskCountry}{US}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Dani ha mangiato una mela rossa. \\
+Mentre la mangiava, ha scattato alcune foto alla mela. \\
+Ora le foto si sono mescolate, anche con altre foto.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+In quale ordine Dani ha scattato le foto della mela rossa?
+
+{\centering%
+\begingroup\def\svgwidth{370.9px}\input{\taskGraphicsFolder/graphics/2026-US-02-task_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+La risposta corretta è la seguente:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{1\linewidth}\input{\taskGraphicsFolder/graphics/2026-US-02-explanation1-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Quando si mangia una mela, ne rimane sempre di meno.  Nell’ordine corretto, quindi, in ogni foto si deve vedere meno mela che nella foto precedente – proprio come qui sopra:
+
+\begin{enumerate}
+  \item La mela rossa è ancora intera.
+  \item La mela rossa ha un morso.
+  \item La mela rossa è mangiata quasi per metà.
+  \item La mela rossa ha un morso anche dall’altro lato.
+  \item Della mela rossa è rimasto solo il torsolo.
+\end{enumerate}
+
+Le foto \raisebox{-0.5ex}{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-US-02-applewithworm_svg-tex.pdf_tex}\endgroup} e \raisebox{-0.5ex}{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-US-02-pear_svg-tex.pdf_tex}\endgroup} non sono foto della mela rossa.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Nelle foto di Dani si vede ogni volta una quantità diversa di mela rossa.  Per questo si possono confrontare due foto e stabilire con certezza che la foto in cui si vede più mela è stata scattata prima dell’altra.  Succede lo stesso con due numeri diversi: si può sempre stabilire con certezza quale dei due è più piccolo.  Per questo si può dire che le foto, proprio come i numeri, hanno un ordine.
+
+Quando le cose hanno un ordine, si possono mettere in sequenza: i numeri secondo la loro grandezza e le foto della mela rossa secondo il momento in cui Dani le ha scattate.  Questa operazione si chiama anche ordinamento.  In questo compito abbiamo ordinato dalla mela più grande alla più piccola, in questo modo:  per prima cosa abbiamo preso la foto in cui la mela era più grande.  Poi, tra le foto rimaste, abbiamo preso di nuovo quella in cui la mela era più grande.  E così via.  Questo metodo di ordinamento è conosciuto in informatica e ha persino un nome inglese: \emph{Selection Sort} (ordinamento per selezione).  È un metodo molto pratico, per esempio quando si vogliono ordinare i libri di uno scaffale per autore, ma non è particolarmente veloce.  Poiché di solito i computer devono ordinare moltissimi dati, l’informatica conosce metodi di ordinamento più veloci e più adatti ai programmi per computer.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Algoritmo Selection Sort: \href{https://it.wikipedia.org/wiki/Selection_sort}{\BrochureUrlText{https://it.wikipedia.org/wiki/Selection\_sort}}
+  \item Algoritmo: \href{https://scratch.mit.edu}{\BrochureUrlText{https://scratch.mit.edu}}, \href{https://it.wikipedia.org/wiki/Algoritmo}{\BrochureUrlText{https://it.wikipedia.org/wiki/Algoritmo}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={StijfAlieke}, name={Alieke Stijf}, email={alieke_stijf@hotmail.com}, country=nl}
+\BrochureAddTaskAuthor{key={WillekesKyra}, name={Kyra Willekes}, email={kwillekes@eljakim.nl}, country=us}
+\BrochureAddTaskAuthor{key={OzdemirOzgur}, name={Özgür Özdemir}, email={ozguregitim@gmail.com}, country=tr}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={SchmidMariaAndrea}, name={Andrea Maria Schmid}, email={andrea.schmid3@phlu.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

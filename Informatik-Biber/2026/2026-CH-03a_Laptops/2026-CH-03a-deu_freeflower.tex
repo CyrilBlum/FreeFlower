@@ -1,0 +1,141 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{1}
+\setcounter{taskAgeDifficulty7to8}{1}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Laptops}
+\renewcommand{\taskCountry}{CH}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+$4$ Kinder besuchen den Informatikkurs. Jedes Kind benutzt immer den gleichen Laptop.
+
+Nach dem Unterricht legen sie ihre Laptops in $2$ Kisten. Sie stapeln die Laptops so, dass jeder seinen Laptop am nächsten Tag direkt von oben herausnehmen kann, ohne die anderen Laptops umräumen zu müssen.
+
+Heute verlassen sie den Raum nach dem Unterricht in dieser Reihenfolge:
+
+\begin{enumerate}
+  \item Ali
+  \item Bea
+  \item Cleo
+  \item Dan
+\end{enumerate}
+
+Wegen dem Stundenplan wissen sie bereits, dass sie morgen in dieser Reihenfolge zum Unterricht kommen:
+
+\begin{enumerate}
+  \item Bea
+  \item Ali
+  \item Dan
+  \item Cleo
+\end{enumerate}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Wie stapeln die Kinder heute die Laptops, wenn sie den Raum verlassen?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+{\centering%
+\begin{tblr}{colspec={ @{} Q[r,f] Q[co=1,l,m] Q[r,f] Q[co=1,l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {A)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerA-compatible_svg-tex.pdf_tex}\endgroup}} & {B)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerB-compatible_svg-tex.pdf_tex}\endgroup}} \\ 
+  {C)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerC-compatible_svg-tex.pdf_tex}\endgroup}} & {D)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerD-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\par}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Antwort B ist richtig.
+
+Wir prüfen die vier Antworten, ob sie zu den Reihenfolgen heute und morgen passen.
+
+\textbf{Antwort B}: Heute können die Kinder die Laptops so stapeln wie in Antwort B: Ali und Bea legen ihre Laptops nacheinander in die linke Kiste, Cleo und Dan ihre Laptops nacheinander in die rechte Kiste.
+
+Wenn die Kinder morgen ihre Laptops nehmen wollen, nehmen Bea und Ali ihre Laptops nacheinander aus der linken Kiste und Dan und Cleo ihre Laptops nacheinander aus der rechten Kiste. Antwort B ist also richtig.
+
+\textbf{Antwort A} Heute können die Kinder die Laptops so stapeln wie in Antwort A: Ali legt seinen Laptop in die linke Kiste, Bea ihren in die rechte, dann Cleo ihren in die linke und Dan seinen in die rechte Kiste.
+
+Aber wenn Bea morgen als erste ihren Laptop nehmen will, muss sie vorher Dans Laptop aus der rechten Kiste holen. Antwort A ist also falsch.
+
+\textbf{Antwort C}: Heute können die Kinder die Laptops \emph{nicht} so stapeln wie in Antwort C:  Wenn Ali als erster seinen Laptop in eine der Kisten legt, kann sein Laptop nur unten in der Kiste liegen; hier liegt der Laptop aber oben in der rechten Kiste. Antwort C ist also falsch.
+
+\textbf{Antwort D}: Heute können die Kinder die Laptops so stapeln wie in Antwort D: Ali legt seinen Laptop in die rechte Kiste, Bea ihren in die linke, dann Cleo ihren in die rechte und Dan seinen in die linke Kiste. Das ist die gleiche Stapelung wie in Antwort A, nur mit vertauschten Kisten.
+
+Und auch hier kann Bea morgen nicht als erste ihren Laptop nehmen, ohne vorher Dans Laptop aus der – in diesem Fall linken – Kiste zu holen.  Antwort D ist also auch falsch.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Aus den Laptop-Kisten kann immer nur der oberste Laptop entnommen werden. Derjenige Laptop, der als letzter in die Kiste gelegt wird, muss zuerst herausgenommen werden. Die beiden Laptops in einer Kiste bilden nämlich einen Stapel.
+
+Auch die Informatik kennt \emph{Stapel}. Ein Informatik-Stapel, häufig auch mit dem englischen Wort \enquote{Stack} bezeichnet, ist eine nützliche Datenstruktur, wenn es darum geht, Daten während einer Berechnung vorübergehend zu speichern.
+
+Bei der Verwendung eines Stacks kann ein Programm zwei Aktionen ausführen: Es kann ein Element auf den Stapel legen (engl.: push) oder das Element entnehmen (engl.: pop), das sich gerade oben auf dem Stapel befindet. So realisiert ein Stack das Speicherprinzip \emph{LIFO} (kurz für engl.: last in, first out).
+
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[c,m] @{} }
+  \SetCell{f}{\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\dp\strutbox \relax}{\begingroup\def\svgwidth{50.5px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_TiCT-push2_svg-tex.pdf_tex}\endgroup}}} & \SetCell{f}{\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\dp\strutbox \relax}{\begingroup\def\svgwidth{26.7px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_TiCT-pop2_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {PUSH} & {POP}
+\end{tblr}
+
+\par}
+
+Hätten die Kinder nur eine Laptop-Kiste, könnten die Laptops nur einen Stapel bilden.  Dann müssten die Kinder nach dem LIFO-Prinzip beim Beginn des Informatikunterrichts die Laptops in genau der umgekehrten Reihenfolge nehmen, wie sie die Laptops am Ende der vorigen Stunde in die Kiste gelegt haben. Mit zwei Kisten haben die Kinder mehr Möglichkeiten, wie sie die Laptops stapeln und wieder nehmen können. Der zweite Stapel erhöht also die Flexibiltät, und so kann bei der Vereinbarung der Kinder in dieser Biberaufgabe die Herausnehme-Reihenfolge morgen eben anders sein als die umgekehrte Hineinlege-Reihenfolge heute.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item \emph{Stack (Stapelspeicher, LIFO)}: \href{https://de.wikipedia.org/wiki/Stapelspeicher}{\BrochureUrlText{https://de.wikipedia.org/wiki/Stapelspeicher}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={FrohlichNadine}, name={Nadine Fröhlich}, email={nadine.froehlich@unibas.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={TabeshYahya}, name={Yahya Tabesh}, email={yahya.tabesh@gmail.com}, country=ir}
+\BrochureAddTaskAuthor{key={TemplonuevoEzra}, name={Ezra Templonuevo}, email={ejtemplonuevo@gmail.com}, country=ph}
+\BrochureAddTaskAuthor{key={EscherleANora}, name={Nora A.~Escherle}, email={nora.escherle@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+
+\newpage}{}

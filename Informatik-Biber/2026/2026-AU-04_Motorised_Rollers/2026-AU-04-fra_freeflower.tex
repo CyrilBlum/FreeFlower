@@ -1,0 +1,127 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{2}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Ça tourne rond}
+\renewcommand{\taskCountry}{AU}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Une boule \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{13px}\input{\taskGraphicsFolder/graphics/2026-AU-04_Ball_svg-tex.pdf_tex}\endgroup} doit se déplacer à travers un ensemble de roues identiques \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{33.2px}\input{\taskGraphicsFolder/graphics/2026-AU-04_Roller_svg-tex.pdf_tex}\endgroup}. Chaque roue possède un creux dans lequel la boule peut s’insérer.
+
+Un moteur fait tourner toutes les roues dans le même sens et à la même vitesse constante. Un interrupteur permet de changer le sens de rotation des roues à tout moment.
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{94.5px}\input{\taskGraphicsFolder/graphics/2026-AU-04_Align_svg-tex.pdf_tex}\endgroup}} & {Il se peut que la rotation mette les creux de deux roues voisines face à face. La boule roule vers alors le creux du bas.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{94.5px}\input{\taskGraphicsFolder/graphics/2026-AU-04_No_Align_svg-tex.pdf_tex}\endgroup}} & {Dans cette configuration, les creux de deux roues ne se retrouvent jamais face à face. La boule reste donc dans la roue du haut.}
+\end{tblr}
+
+Les cales \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{7.2px}\input{\taskGraphicsFolder/graphics/2026-AU-04_Stopper_svg-tex.pdf_tex}\endgroup} placées entre les roues empêchent la boule de passer entre les roues ou de tomber complètement hors du dispositif.
+
+Voici un dispositif plus grand composé de plusieurs roues à creux. On place la boule dans le creux de la roue tout en haut. Plusieurs seaux sont disposés sous les roues.
+
+{\centering%
+\begingroup\def\svgwidth{461.8px}\input{\taskGraphicsFolder/graphics/2026-AU-04_RollerArray_svg-tex.pdf_tex}\endgroup\par}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Dans quels seaux la boule peut-elle tomber?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Voici la bonne réponse:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{461.8px}\input{\taskGraphicsFolder/graphics/2026-AU-04_solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Pour trouver la bonne réponse, on pourrait essayer d’imaginer mentalement les mouvements de toutes les roues, mais ce serait très difficile. À la place, nous pouvons utiliser une observation importante pour nous aider: pour que la boule puisse passer d’une roue à une autre, les creux des deux roues doivent être dans des directions opposées, face à face. Comme toutes les roues tournent dans le même sens et à la même vitesse, nous savons qui si les creux de deux roues sont dans des directions opposées à un moment donné, ils le seront aussi à tout autre moment.
+
+Cela signifie que nous pouvons examiner l’orientation de départ des creux des roues voisines pour savoir si la boule peut passer de l’un à l’autre. Si les creux sont dans des directions opposées, la boule peut passer de la roue du haut à celle du bas. Sinon, les creux ne se retrouveront jamais face à face et la boule ne pourra jamais descendre de l’une à l’autre.
+En commençant par la roue tout en haut, dans laquelle on place la boule, nous pouvons ensuite déterminer tous les chemins que la boule peut emprunter dans le dispositif.
+
+{\centering%
+\begingroup\def\svgwidth{461.8px}\input{\taskGraphicsFolder/graphics/2026-AU-04_explanation-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{itemize}
+  \item La boule est placée dans la roue A. Parmi les trois roues voisines (B, C et D), seul le creux de la roue D est orienté dans la direction opposée à celui de la roue A. La boule peut donc passer uniquement de A à D.
+  \item De la même manière, depuis la roue D, la boule peut uniquement passer à la roue E.
+  \item Depuis la roue E, la boule peut uniquement passer à la roue F.
+  \item Il y a plusieurs possibilités depuis la roue F. Les creux des roues G et H sont tous deux orientés dans la direction opposée à celui de la roue F. Selon le sens de rotation, la boule peut donc passer à la roue G ou à la roue H.
+  \item Depuis la roue G, la boule peut uniquement passer à la roue I. Elle tombe ensuite dans le seau de gauche parmi les trois seaux bleus.
+  \item Depuis la roue H, la boule peut passer à la roue K ou à la roue J.
+  \item Depuis la roue K, la boule tombe dans le seau bleu de droite.
+  \item Depuis la roue J, la boule tombe dans le seau bleu du milieu ou dans celui de droite.
+\end{itemize}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Dans cet exercice du Castor, tu devais analyser le fonctionnement d’un ensemble de roues pour découvrir dans quels seaux une boule \emph{peut} tomber. La personne qui a conçu ce dispositif (ou l’ensemble du système de roues) pourrait utiliser la même méthode pour vérifier que la boule peut bien tomber dans tous les seaux dans lesquels elle \emph{devrait pouvoir} tomber, et uniquement dans ceux-là. En informatique, vérifier qu’un système possède certaines propriétés ou respecte certaines exigences s’appelle la \emph{vérification et validation} de système. Plus les conséquences d’un dysfonctionnement peuvent être graves, plus cette vérification est importante. Par exemple, pour un logiciel qui affiche des radiographies, il faut vérifier que l’image n’est jamais inversée de gauche à droite. Une telle erreur pourrait avoir de graves conséquences pour les patients.
+
+Il est souvent difficile de prouver comment un système complexe va se comporter. On peut commencer par tester le système. Mais les tests ne permettent d’examiner qu’un nombre limité de situations différentes, alors qu’il existe souvent une infinité de situations possibles – par exemple les différentes questions que l’on peut poser à un chatbot, les conditions météorologiques rencontrées par une voiture autonome ou les différentes suites de rotations possibles dans cet exercice. Les tests ne suffisent donc pas à garantir qu’un système respectera toujours les exigences prévues.
+
+Une autre méthode consiste à utiliser la \emph{vérification formelle}. Elle permet de démontrer, à l’aide de raisonnements mathématiques, comment un système se comporte dans certaines conditions. Dans le cas des roues, nous avons démontré que la boule ne peut passer d’une roue à une autre que si les creux des deux roues sont orientés dans des directions opposées. Lorsqu’un système évolue, mais qu’une certaine propriété reste toujours vraie, on appelle cette propriété un \emph{invariant}. Les invariants sont très utiles pour comprendre les systèmes complexes, non seulement en informatique, mais aussi dans d’autres domaines.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Vérification: \href{https://fr.wikipedia.org/wiki/V\%C3\%A9rification_et_validation}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Vérification\_et\_validation}}
+  \item Vérification formelle: \href{https://fr.wikipedia.org/wiki/M\%C3\%A9thode_formelle_(informatique)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Méthode\_formelle\_(informatique)}}
+  \item Invariant: \href{https://fr.wikipedia.org/wiki/Invariant}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Invariant}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={WetherellChris}, name={Chris Wetherell}, email={chris.wetherell@amt.edu.au}, country=au}
+\BrochureAddTaskAuthor{key={BuckieGraeme}, name={Graeme Buckie}, email={graeme.buckie@amt.edu.au}, country=au}
+\BrochureAddTaskAuthor{key={AlmajhadEsraa}, name={Esraa Almajhad }, email={e.majhad@gmail.com}, country=sa}
+\BrochureAddTaskAuthor{key={CoolsaetKris}, name={Kris Coolsaet}, email={kris.coolsaet@ugent.be}, country=be}
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

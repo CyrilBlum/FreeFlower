@@ -1,0 +1,151 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{2}
+\setcounter{taskAgeDifficulty7to8}{1}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Spaziergang im Park}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Im Biberpark gibt es mehrere besondere Orte.  Jeder dieser Orte hat eine Markierung, und zwar aus den Zeichen \BrochureInlineCode{–} und \BrochureInlineCode{|}.
+
+{\centering%
+\begingroup\def\svgwidth{481.3px}\input{\taskGraphicsFolder/graphics/taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+Simon geht im Biberpark spazieren. Immer wenn er an einem besonderen Ort vorbeikommt, schreibt er seine Markierung auf ein Blatt, eine nach der anderen.  Am Ende hat er diese Zeichen aufgeschrieben:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{220.8px}\input{\taskGraphicsFolder/graphics/code_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+An welchen Orten ist Simon in welcher Reihenfolge vorbeigekommen?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+So ist es richtig:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{1\linewidth}\input{\taskGraphicsFolder/graphics/solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+\begin{BrochureNoBreak}
+Das hat Simon auf seinem Spaziergang notiert:
+
+\nopagebreak
+
+\BrochureInlineCode{––||––||––––|–|–|–––––}
+\end{BrochureNoBreak}
+
+Die Markierungen der Orte sind unterschiedlich viele Zeichen lang. Daher wissen wir zunächst nicht, wo genau in Simons Notiz eine Markierung endet und eine neue beginnt.
+
+Um die richtige Antwort zu finden, gehen wir die Notiz von links nach rechts durch, also in der Reihenfolge, wie Simon die Markierungen aufgeschrieben hat. Dabei prüfen wir, ob ein oder mehrere aufeinanderfolgende Zeichen dem Beginn einer Markierung entsprechen.
+
+Mit dem ersten Zeichen \BrochureInlineCode{–} beginnen mehrere Markierungen. Wir können daher noch nicht sagen, welche Markierung Simon zuerst notiert und an welchem Ort er daher zuerst vorbeigekommen ist.
+
+Mit den ersten beiden Zeichen \BrochureInlineCode{––} beginnen genau zwei Markierungen: die der Höhle \BrochureInlineCode{––|} und die der Brücke \BrochureInlineCode{–––}. Wir wissen also auch an dieser Stelle noch nicht, welche Markierung er als erste notiert und an welchem Ort er daher zuerst vorbeigekommen ist.
+
+Mit den ersten drei Zeichen \BrochureInlineCode{––|} beginnt nur die Markierung der Höhle. Wir wissen jetzt, dass Simon zuerst an der Höhle vorbeigekommen ist und deren Markierung notiert hat. Zudem wissen wir, dass nun eine neue Markierung beginnt.
+
+Das nächste Zeichen, das Simon notiert hat, ist \BrochureInlineCode{|}. Nur die jeweils vier Zeichen langen Markierungen der Statue \BrochureInlineCode{|––|} und des Felsens \BrochureInlineCode{|–––} beginnen damit.  Die nächsten vier Zeichen aus Simons Notiz \BrochureInlineCode{|––|} bilden genau die Markierung der Statue. Die Statue ist also der zweite Ort, an dem Simon vorbeigekommen ist.
+
+In der gleichen Weise gehen wir nun die weiteren Zeichen Schritt für Schritt durch. So können wir feststellen, dass Simon insgesamt an diesen besonderen Orten in dieser Reihenfolge vorbeigekommen ist:
+
+\begin{adjustwidth}{1.5em}{0em}
+\begin{tblr}{ @{} Q[l,m] Q[l,m] Q[l,m] @{} }
+  {$1$.} & {Höhle} & {\BrochureInlineCode{––|}} \\ 
+  {$2$.} & {Statue} & {\BrochureInlineCode{|––|}} \\ 
+  {$3$.} & {Felsen} & {\BrochureInlineCode{|–––}} \\ 
+  {$4$.} & {Springbrunnen} & {\BrochureInlineCode{–|–|}} \\ 
+  {$5$.} & {Baumgruppe} & {\BrochureInlineCode{–|––}} \\ 
+  {$6$.} & {Brücke} & {\BrochureInlineCode{–––}}
+\end{tblr}
+
+
+\end{adjustwidth}
+
+Simons Notiz enthält auch die Markierung des Wasserfalls \BrochureInlineCode{–||–––}. Es gibt aber weder eine einzelne Markierung noch mehrere Markierungen hintereinander, die mit dem davor stehenden Teil \BrochureInlineCode{––||–} der Notiz übereinstimmen. Simon ist also nicht am Wasserfall vorbeigekommen.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Du hast soeben eine Folge von Codewörtern – die Markierungen der besonderen Orten – aus einer zusammenhängenden Kodierung ohne Trennzeichen zwischen den Codewörtern dekodiert.
+
+In dieser Biberaufgabe hast du eine Kodierung – Simons Notiz – in eine Folge von Codewörtern zerlegt. Dadurch konntest du die Kodierung dekodieren, und zwar in die Reihenfolge der Orte.
+
+Die Zerlegung und damit die Dekodierung war vor allem deshalb möglich, weil der Code (die Menge der aller Codewörter) in dieser Bebras-Aufgabe \emph{präfixfrei} ist: Kein Codewort ist ein Präfix eines anderen; das heisst, kein Codewort beginnt mit einem anderen Codewort.
+
+\emph{Präfixfreie Codes} spielen in der Informatik eine wichtige Rolle, vor allem bei der \emph{Datenkompression}. Ihre definierende Eigenschaft garantiert eine eindeutige Dekodierbarkeit: Wenn eine Folge von Codesymbolen – in der Informatik sind Codesymbole sehr oft Bits – der Reihe nach gelesen wird, sind die Grenzen zwischen den Codewörtern eindeutig. An jeder Stelle in der Folge ist klar, wo ein Codewort endet und das nächste beginnt, ohne dass Trennzeichen oder ein Vorausschauen erforderlich sind.
+
+Ein bekanntes Beispiel für die Erzeugung präfixfreier Codes ist die \emph{Huffman-Kodierung}, die $1952$ von David A. Huffman entwickelt wurde. Diese weit verbreitete Komprimierungsmethode ordnet häufigeren Zeichen kürzere Codewörter und selteneren Zeichen längere Codewörter zu.
+
+Huffman-Kodierungen sind so konstruiert, dass sie präfixfrei sind. Dadurch wird sichergestellt, dass komprimierte Daten zuverlässig und effizient dekodiert werden können.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item \emph{präfixfreie Codes}: \href{https://de.wikipedia.org/wiki/Pr\%C3\%A4fixcode}{\BrochureUrlText{https://de.wikipedia.org/wiki/Präfixcode}}
+  \item \emph{Datenkompression}: \href{https://de.wikipedia.org/wiki/Datenkompression}{\BrochureUrlText{https://de.wikipedia.org/wiki/Datenkompression}}
+  \item \emph{Huffman-Kodierung}: \href{https://de.wikipedia.org/wiki/Huffman-Kodierung}{\BrochureUrlText{https://de.wikipedia.org/wiki/Huffman-Kodierung}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={SysloMMaciej}, name={Maciej M.~Syslo}, email={syslo@ii.uni.wroc.pl}, country=pl}
+\BrochureAddTaskAuthor{key={YuanYichan}, name={Yichan Yuan}, email={yichan@seedasdan.org}, country=cn}
+\BrochureAddTaskAuthor{key={GudmundsdottirArnheidur}, name={Arnheiður Guðmundsdóttir}, email={arnheidur@sky.is}, country=is}
+\BrochureAddTaskAuthor{key={GeertAagrenDaniel}, name={Daniel Aagrén Geert}, email={danielaageert@gmail.com}, country=dk}
+\BrochureAddTaskAuthor{key={EscherleANora}, name={Nora A.~Escherle}, email={nora.escherle@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+
+\newpage}{}

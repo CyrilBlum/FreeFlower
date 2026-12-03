@@ -1,0 +1,104 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{2}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Il ramyeon perfetto}
+\renewcommand{\taskCountry}{KR}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{tblr}{colspec={ @{} Q[co=1,j,h] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Lo chef Dong gestisce un ristorante di ramyeon, una zuppa coreana con i noodles. Alla ricerca del gusto perfetto, prova diverse impostazioni: per la temperatura dell’acqua e il tempo di cottura, ma anche per le quantità di uova, cipollotti e aglio.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-KR-09-ramyeon_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Ogni volta che Dong prepara una nuova ricetta, i clienti abituali gli danno una valutazione su una scala da $0$ a $100$. Dong sa che per ciascuna impostazione esiste un unico valore ottimale, indipendentemente dalle altre impostazioni. Sa inoltre che, quanto più un’impostazione si allontana dal suo valore ottimale, tanto peggiore diventa la valutazione. Ha già provato alcune ricette e ha annotato i risultati in una tabella.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+\begin{wrapfigure}{r}{1.5cm}\vspace{-1.5em}\qrcode[height=1.5cm,level=L]{https://wettbewerb.informatik-biber.ch/?action=question_standalone&que_id=4551&t=cc2f34a9bc4961a4}\end{wrapfigure}
+
+Utilizza il codice QR per accedere alla versione interattiva di questo esercizio.
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Una valutazione perfetta di $100$ si ottiene con una temperatura dell’acqua di $100$ °C, $1$ uovo, $20$ g di cipollotti, $1$ cucchiaino di aglio e un tempo di cottura di $270$ s.
+
+Sappiamo che il valore ottimale di ciascuna impostazione non dipende dalle altre impostazioni. Possiamo sfruttarlo determinando il valore ottimale di un’impostazione alla volta.  I test svolti finora mostrano già come funziona per alcune impostazioni.
+
+Con le ricette $2$ e $3$, confrontate con la ricetta $1$, si trova per esempio la temperatura ottimale dell’acqua. Dei tre valori provati, $100$~°C dà la valutazione migliore.  A partire da lì la valutazione scende: con $90$~°C è peggiore che con $100$~°C, e con $80$~°C è ancora peggiore. Poiché sappiamo che la valutazione peggiora quanto più il valore di un’impostazione si allontana da quello ottimale, è chiaro, senza bisogno di altri test, che temperature ancora più basse porterebbero a valutazioni ancora peggiori. La temperatura dell’acqua non può superare i $100$~°C, quindi non è possibile ottenere una valutazione migliore con temperature più alte. Perciò $100$~°C è il valore ottimale, e lo manteniamo per i test successivi.
+
+Con le ricette da $3$ a $7$ si trova la quantità ottimale di cipollotti. La valutazione migliora aumentando la quantità da $10$ g a $15$ g e poi a $20$ g, ma peggiora con un ulteriore aumento a $25$ g. La quantità ottimale è quindi di $20$ g.
+
+Allo stesso modo, con altri test, si possono determinare i valori ottimali delle altre impostazioni. Per le uova la valutazione peggiora sia con meno di un uovo sia con più di un uovo; il numero ottimale è quindi $1$. Per l’aglio la quantità ottimale è di $1$ cucchiaino, mentre il tempo di cottura ottimale è di $270$ secondi.
+
+Portando ciascuna impostazione al suo valore ottimale, si ottiene una valutazione di $100$.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+In questo compito bisogna scegliere le impostazioni di una ricetta in modo tale che il ramyeon sia il più buono possibile, cioè ottenga la valutazione più alta possibile. Si tratta di un esempio di \emph{problema di ottimizzazione}: si cercano valori per diversi parametri (qui le impostazioni) che minimizzino o massimizzino una funzione obiettivo (qui la valutazione). Per risolvere problemi di questo tipo, l’informatica dispone di diversi \emph{algoritmi di ottimizzazione}.
+
+Gli algoritmi di ottimizzazione sono molto importanti per l’\emph{apprendimento automatico} (machine learning). In questo ambito si \enquote{addestrano} modelli con moltissimi parametri (a volte migliaia di miliardi!), ottimizzandoli in modo da ottenere i risultati migliori possibili sui cosiddetti dati di addestramento. Uno degli algoritmi più usati a questo scopo è la \emph{discesa del gradiente}, che sfrutta la pendenza della funzione obiettivo per correggere molti parametri contemporaneamente nella direzione giusta.
+
+Quale algoritmo di ottimizzazione sia il più adatto dipende dalle caratteristiche del problema. In questo compito sappiamo che i parametri influiscono sulla valutazione in modo indipendente l’uno dall’altro. Questo semplifica molto l’ottimizzazione, ma nei problemi reali di solito non è così:  per esempio, è logico che con una temperatura dell’acqua più bassa serva un tempo di cottura più lungo. Un algoritmo adatto al caso di parametri indipendenti è la \emph{discesa per coordinate} (in inglese \emph{coordinate descent}). Con questo metodo si modifica un solo parametro alla volta e si osserva l’effetto sul risultato. In questo modo i singoli parametri vengono regolati uno dopo l’altro, per trovare passo dopo passo una soluzione sempre migliore.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Problema di ottimizzazione: \href{https://it.wikipedia.org/wiki/Problema_di_ottimizzazione}{\BrochureUrlText{https://it.wikipedia.org/wiki/Problema\_di\_ottimizzazione}}
+  \item Algoritmi di ottimizzazione: \href{https://it.wikipedia.org/wiki/Ottimizzazione_(matematica)}{\BrochureUrlText{https://it.wikipedia.org/wiki/Ottimizzazione\_(matematica)}}
+  \item Discesa del gradiente: \href{https://it.wikipedia.org/wiki/Discesa_del_gradiente}{\BrochureUrlText{https://it.wikipedia.org/wiki/Discesa\_del\_gradiente}}
+  \item Discesa per coordinate (coordinate descent): \href{https://en.wikipedia.org/wiki/Coordinate_descent}{\BrochureUrlText{https://en.wikipedia.org/wiki/Coordinate\_descent}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={KimDoyong}, name={Doyong Kim}, email={emelmuse@gmail.com}, country=kr}
+\BrochureAddTaskAuthor{key={LimGunwoong}, name={Gunwoong Lim}, email={flyinggw7@gmail.com}, country=kr}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

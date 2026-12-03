@@ -1,0 +1,119 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{2}
+\setcounter{taskAgeDifficulty5to6}{1}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Chläberli}
+\renewcommand{\taskCountry}{EC}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{BrochureNoBreak}
+Amelie legt gerne Sticker in eine Reihe, und zwar genau so:
+
+\nopagebreak
+
+Zuerst kommen entweder zwei oder drei Sticker mit Tieren.
+Dahinter kommen andere Sticker:
+\end{BrochureNoBreak}
+
+\begin{itemize}
+  \item Bei zwei Tierstickern kommt als Nächstes ein Stern \raisebox{\dimexpr -0.5ex -2ex \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-EC-01-star_svg-tex.pdf_tex}\endgroup}, \\
+bei drei Tierstickern eine Sonne \raisebox{\dimexpr -0.5ex -2.2ex \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-EC-01-sun_svg-tex.pdf_tex}\endgroup}.
+  \item Wenn die Tiersticker alle verschieden sind, kommt dahinter noch ein Herz \raisebox{\dimexpr -0.5ex -2ex \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-EC-01-heart_svg-tex.pdf_tex}\endgroup}.
+\end{itemize}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Welche Sticker-Reihe hat Amelie gelegt?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{tblr}{ @{} Q[l,m] Q[l,m] @{} }
+  {A)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerA_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {B)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerB_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {C)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerC_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {D)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerD_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Antwort B ist richtig.
+
+Die Reihe aus Antwort B hat drei Tiersticker. Dahinter kommt eine Sonne. Das ist so, wie Amelie die Sticker legt.  Die Tiersticker sind \emph{nicht} alle verschieden, und es kommt kein Herz mehr dahinter.  Auch das ist so, wie Amelie Sticker legt.
+
+Die anderen Reihen hat Amelie nicht gelegt:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{187.6px}\input{\taskGraphicsFolder/graphics/2026-EC-01-explanationA_svg-tex.pdf_tex}\endgroup}} & {Die Reihe aus Antwort A hat zwei Tiersticker, und es kommt ein Stern dahinter - wie bei Amelie.  Aber weil die beiden Tiersticker verschieden sind, käme bei Amelie dahinter ein Herz; das fehlt.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{186.9px}\input{\taskGraphicsFolder/graphics/2026-EC-01-explanationC_svg-tex.pdf_tex}\endgroup}} & \SetCell{f}{Die Reihe aus Antwort C hat zwei Tiersticker. Bei Amelie käme dahinter ein Stern; hier kommt aber eine Sonne.  Wenigstens ist das Herz so wie bei Amelie, weil die beiden Tiersticker verschieden sind.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{186.2px}\input{\taskGraphicsFolder/graphics/2026-EC-01-explanationD_svg-tex.pdf_tex}\endgroup}} & {Die Reihe aus Antwort D hat drei Tiersticker. Bei Amelie käme dahinter eine Sonne, aber die fehlt hier.  Auch bei dieser Reihe ist das Herz so wie bei Amelie, weil die drei Tiersticker alle verschieden sind.}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+\begin{BrochureNoBreak}
+Weil Amelie die Tiersticker nach einer festen Vorschrift um weitere Sticker ergänzt, können wir feststellen, welche Reihen sie gelegt hat und welche nicht.  So ähnlich wie Amelies Sticker-Reihen in dieser Biberaufgabe funktionieren zum Beispiel Strichcodes.  Du findest Strichcodes auf Produktverpackungen, so wie auf diesem Foto:
+
+\nopagebreak
+
+{\centering%
+\includegraphics[width=144.3px]{\taskGraphicsFolder/graphics/2026-EC-01-Beispiel-EAN_auf_einer_Teepackung.jpg}\par}
+\end{BrochureNoBreak}
+
+Der Strichcode, der im Geschäft an der Kasse gescannt wird, stellt die unter den Strichen stehende Nummer aus $13$ Ziffern dar.  Eigentlich besteht die Nummer eines Produkts zunächst nur aus $12$ Ziffern.  Die letzte, $13$. Ziffer wird nach einer festen Vorschrift aus den vorherigen $12$ Ziffern berechnet.  Beim Lesen des Strichcodes rechnet die Kasse noch einmal nach.  So kann die Kasse prüfen, ob ein Fehler passiert ist, zum Beispiel weil die Striche durch Verschmutzung nicht richtig gelesen werden konnten.  Deshalb nennt man die $13$. Ziffer \emph{Prüfziffer}.  Prüfziffern gibt es auch bei vielen anderen Nummern, etwa den ISBN auf Büchern oder den internationalen Kontonummern IBAN.  Insbesondere für die automatische Verarbeitung mit Computern ist es unerlässlich, Fehler in solchen Nummern bzw. in den sie darstellenden Strich- oder anderen Codes feststellen zu können, um Probleme zu vermeiden:  Wenn man im Supermarkt zum Beispiel eine kleine Flasche Wasser kauft, möchte man nicht den Preis für eine grosse Packung Pralinen bezahlen müssen.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Prüfziffer: \href{https://de.wikipedia.org/wiki/Pr\%C3\%BCfziffer}{\BrochureUrlText{https://de.wikipedia.org/wiki/Prüfziffer}}
+  \item EAN Code: \href{https://de.wikipedia.org/wiki/European_Article_Number}{\BrochureUrlText{https://de.wikipedia.org/wiki/European\_Article\_Number}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={PaladinesOmar}, name={Omar Paladines}, email={omarpaladines1995@gmail.com}, country=ec}
+\BrochureAddTaskAuthor{key={SuarezPedro}, name={Pedro Suarez}, email={pedroasuarez2001@gmail.com}, country=ec}
+\BrochureAddTaskAuthor{key={ParryAlex}, name={Alex Parry}, email={alex.parry@rasbperrypi.org}, country=uk}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+
+\newpage}{}

@@ -1,0 +1,198 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{2}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Construction de barrage}
+\renewcommand{\taskCountry}{CH}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{tblr}{colspec={ @{} Q[co=1,j,h] Q[r,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Les castors veulent construire un barrage en y ajoutant toujours d’abord une pierre \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-CH-08_rock_svg-tex.pdf_tex}\endgroup}, puis un tronc d’arbre \raisebox{\dimexpr -0.5ex -0.2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-CH-08_log_svg-tex.pdf_tex}\endgroup} – tant qu’il reste des pierres \emph{et} des troncs d’arbre. Un robot les aide à construire le barrage.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{282.9px}\input{\taskGraphicsFolder/graphics/2026-CH-08_taskbody_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Le robot est programmé avec une suite d’instructions numérotées. L’exécution d’un programme commence par l’instruction $1$. Voici les instructions possibles:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_rock_svg-tex.pdf_tex}\endgroup}} & {Ajoute une pierre au barrage et va à l’instruction suivante.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_log_svg-tex.pdf_tex}\endgroup}} & {Ajoute un tronc au barrage et va à l’instruction suivante.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_rock_svg-tex.pdf_tex}\endgroup}} & {S’il reste des pierres, va à l’instruction suivante; sinon à celle juste après la suivante.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_log_svg-tex.pdf_tex}\endgroup}} & {S’il reste des troncs, va à l’instruction suivante; sinon à celle juste après la suivante.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_x_svg-tex.pdf_tex}\endgroup}} & {Va à l’instruction numéro X.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_stop_svg-tex.pdf_tex}\endgroup}} & {Arrête l’exécution du programme.}
+\end{tblr}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,h] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Voici un exemple de programme qui fait en sorte que le robot ajoute une seule pierre au barrage s’il reste des pierres, et ne fait rien sinon.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{239.6px}\input{\taskGraphicsFolder/graphics/2026-CH-08_example_fra_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Les castors veulent écrire un programme pour que le robot construise le barrage exactement comme ils le veulent. Ils ont presque fini. Il ne manque que les numéros dans les instructions \enquote{Va à …}.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Aide les castors en ajoutant les bons numéros d’instruction à toutes les instructions \enquote{Va à …} du programme.
+
+\begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
+  {$1$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_rock_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$2$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$3$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$4$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_log_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$5$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$6$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$7$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_rock_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$8$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$9$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_log_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$10$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_blank_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$11$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_stop_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Voici la bonne réponse:
+
+\begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
+  {$1$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_rock_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$2$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_4_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$3$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_11_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$4$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_test_log_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$5$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_7_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$6$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_11_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$7$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_rock_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$8$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_9_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$9$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_log_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$10$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_1_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {$11$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_stop_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+L’instruction $1$ vérifie s’il reste des pierres.
+
+\emph{Si oui}, le robot exécute l’instruction suivante:
+
+\begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
+  {$2$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_4_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+… et va à l’instruction $4$.
+
+\emph{Sinon}, il exécute l’instruction $3$:
+
+\begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
+  {$3$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_11_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+… et va à l’instruction $11$ où il s’arrête. Le programme s’arrête donc s’il n’y a plus de pierres.
+
+S’il reste des pierres, l’instruction $4$ vérifie qu’il reste aussi des troncs.
+
+\emph{Si oui}, le robot exécute l’instruction suivante, la $5$:
+
+\begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
+  {$5$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_7_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+… et va à l’instruction $7$, ajoutant une pierre au barrage.
+
+\emph{Sinon}, il exécute l’instruction $6$:
+
+\begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
+  {$6$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_11_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+… et va à l’instruction $11$ et s’arrête. Le robot s’arrête donc quand il n’y a pas de troncs comme quand il n’y a pas de pierres à l’instruction $3$.
+
+L’instruction $8$ est intéressante. Lorsque le robot l’exécute, il vient d’ajouter une pierre à l’instruction $7$ et \enquote{sait} qu’il reste des pierres et des troncs. La prochaine chose qu’il doit faire, c’est d’ajouter un tronc, donc d’exécuter l’instruction $9$. Le programme doit donc simplement aller à l’instruction suivante. L’instruction $8$ est donc inutile au programme, puisque qu’il exécute de toute façon les instructions les unes après les autres.
+
+Le programme exécute donc l’instruction $9$ et ajoute un tronc au barrage:
+
+\begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
+  {$9$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CH-08_move_log_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+… et va ensuite à l’instruction $10$:
+
+\begin{tblr}{ @{} Q[c,m] Q[l,m] @{} }
+  {$10$:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{52.7px}\input{\taskGraphicsFolder/graphics/2026-CH-08_goto_1_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+… qui le renvoie à l’instruction $1$ et pour recommencer depuis le début.
+
+Le programme fait donc que le robot ajoute d’abord une pierre, puis un tronc au barrage tant qu’il reste des pierres et des troncs – comme le veulent les castors.
+
+On arrive au même résultat si les instructions $3$ et $6$ ne mènent pas les deux directement à l’instruction $11$ et à l’arrêt du programme, mais si l’une d’entre elles fait un détour: soit l’instruction $3$ par l’instruction $6$ (et depuis là à l’instruction $11$), ou l’instruction $6$ par l’instruction $3$ (et depuis là à l’instruction $11$). Il existe donc encore deux autres bonnes réponses.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Les programmes qui peuvent être exécutés directement par le processeur d’un ordinateur sont de simples suites d’instructions – comme le programme de cet exercice du Castor. Normalement, le processeur passe à l’instruction suivante après avoir exécuté une instruction. Dans le \emph{langage machine} du processeur, une instruction est codée en binaire, et les premiers bits (le \emph{code opération}) indiquent de quelle instruction il s’agit. Un programme en langage machine est donc une longue suite de $1$ et de $0$.
+
+Dans les années $1940$, au début de l’ère de l’informatique, il fallait encore écrire les programmes en langage machine. C’était très facile de faire des erreurs, et les programmes étaient difficiles à lire. Pour faciliter ce processus, le \emph{langage assembleur} a été développé au début des années $1950$. Il remplaçait les codes opérations binaires par des abbréviations plus lisibles appelées des mnémoniques, comme MOV pour le mouvement, ADD pour l’addition ou JMP pour le saut. Un programme spécial, l’assembleur, traduisait ensuite ce langage assembleur en langage machine. L’assembleur est considéré comme le premier langage de programmation de \enquote{haut niveau}. Il a formé un pont entre l’homme et la machine sans que l’homme ne perde le contrôle direct sur le hardware.
+
+Une différence fondamentale entre l’assembleur et les langages de programmation modernes est qu’il n’existe pas de boucles (\enquote{for}, \enquote{while}, …) ni d’instructions conditionnelles (\enquote{if-then-else}) en assembleur. Les boucles et les conditions y sont programmées à l’aide d’instructions de saut, appelées \emph{goto}. Elle disent au processeur de passer à l’instruction X au lieu de continuer avec l’instruction suivante.
+Les instructions goto sont considérées comme l’ennemi de la bonne programmation dans les langages de programmation modernes. À la fin des année $1960$, l’informaticien Edsger W. Dijkstra justifia le principe de la programmation structurée dans son essai \enquote{Go To Statement Considered Harmful}.
+
+La base de la programmation \enquote{propre} et compréhensible dans les langages de haut niveau est de renoncer aux sauts incontrôlés. À la place, des structures de contrôle claires qui ont un début et une fin définis, comme les boucles et les fonctions, sont utilisées. Cela rend le code plus lisible, les fautes moins fréquentes et l’entretien plus facile.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Langage assembleur: \href{https://fr.wikipedia.org/wiki/Assembleur}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Assembleur}}
+  \item Langage machine: \href{https://fr.wikipedia.org/wiki/Langage_machine}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Langage\_machine}}
+  \item Saut inconditionnel: \href{https://fr.wikipedia.org/wiki/Goto_(informatique)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Goto\_(informatique)}}
+  \item Code opération: \href{https://fr.wikipedia.org/wiki/Code_op\%C3\%A9ration}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Code\_opération}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={WissAlexander}, name={Alexander Wiss}, email={s4alwiss@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletJeanPhilippe}, name={Jean-Philippe Pellet}, email={jean-philippe.pellet@hepl.ch}, country=ch}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={KhachatryanDavid}, name={David Khachatryan}, email={david@example.org}, country=am}
+\BrochureAddTaskAuthor{key={PlanEmmanuel}, name={Emmanuel Plan}, email={easyplan@gmail.com}, country=ph}
+\BrochureAddTaskAuthor{key={TomcsanyiovaMonika}, name={Monika Tomcsanyiova}, email={monika.tomcsanyiova@fmph.uniba.sk}, country=sk}
+\BrochureAddTaskAuthor{key={DurangoOscar}, name={Oscar Durango}, email={oscar.durango@pascualbravo.edu.co}, country=co}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

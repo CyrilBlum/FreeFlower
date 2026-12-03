@@ -1,0 +1,120 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{2}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{La fabbrica di sciroppo}
+\renewcommand{\taskCountry}{KR}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Una fabbrica produce sciroppo. Alcuni dei lavori vengono svolti da robot.
+
+Uno schermo mostra due tabelle con le informazioni sui sei robot:
+
+\begin{itemize}
+  \item a sinistra sono indicati il produttore e la posizione attuale di ciascun robot,
+  \item mentre a destra compaiono la funzione e il livello della batteria.
+\end{itemize}
+
+Entrambe le tabelle includono i numeri identificativi dei robot.
+
+{\centering%
+\begingroup\def\svgwidth{482px}\input{\taskGraphicsFolder/graphics/2026-KR-04-taskbody-ita-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+Quando il livello della batteria di un robot è sotto il $30$ \%, il robot deve andare alla stazione di ricarica.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Un robot deve andare alla stazione di ricarica.  Dove si trova?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{enumerate}[A)]
+  \item Magazzino
+  \item Imbottigliamento
+  \item Spedizione
+  \item Cucina dello sciroppo
+\end{enumerate}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La risposta corretta è B.
+
+{\centering%
+\begingroup\def\svgwidth{461.8px}\input{\taskGraphicsFolder/graphics/2026-KR-04-explanation1-ita-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+A destra si vede che il robot R-$02$ ha la batteria solo al $25$ \%. Siccome è sotto il $30$ \%, il robot R-$02$ deve andare alla stazione di ricarica.  Come si vede a sinistra, il robot si trova nel reparto Imbottigliamento.
+
+{\centering%
+\begingroup\def\svgwidth{466.1px}\input{\taskGraphicsFolder/graphics/2026-KR-04-explanation2-ita-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+La risposta A non è corretta: nel Magazzino si trova soltanto il robot R-$01$, che non ha bisogno di ricarica poiché la sua batteria è all’85\% (quindi superiore al 30\%).
+
+La risposta C non è corretta: nel reparto Spedizione c’è solo il robot R-$03$, la cui batteria è al 48\% (quindi sopra la soglia del 30\%).
+
+La risposta D non è corretta: nella Cucina dello sciroppo operano i robot R-$04$ e R-$06$, entrambi con livelli di batteria ampiamente superiori al 30\% (rispettivamente al 90\% e al 55\%).
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Le tabelle di questo compito mostrano dei dati sui robot della fabbrica di sciroppo. I record (cioè le righe) della tabella a sinistra contengono il produttore e la posizione del robot, quelli della tabella a destra contengono la funzione e il livello della batteria.  Siccome entrambe le tabelle contengono anche il numero del robot, si possono collegare i dati delle due tabelle e trovare così la posizione del robot che deve andare alla stazione di ricarica.
+
+In informatica si parla di \emph{banca dati} (o \emph{database}) quando le informazioni relative a determinati oggetti (come i robot di una fabbrica, i clienti di un’azienda o gli articoli di un e-commerce) vengono archiviate in più tabelle e messe in relazione tra loro tramite delle \emph{chiavi}. All’interno di una tabella, una chiave deve essere univoca, ossia comparire in una sola riga; per questo motivo si ricorre solitamente a un codice identificativo (come un numero cliente o un codice articolo). Nel nostro problema, il numero del robot funge proprio da chiave. Sfruttando le chiavi, le banche dati permettono di combinare più tabelle in un’unica tabella virtuale tramite l’operazione di \emph{join}, aggregando così tutte le informazioni correlate.
+
+Questo processo di aggregazione di dati provenienti da fonti differenti prende il nome di integrazione delle informazioni. Tale operazione è comunemente utilizzata, ad esempio, nei negozi online per verificare le scorte di magazzino di un articolo, oppure nella ricerca scientifica per unire le misurazioni provenienti da strumenti diversi. In questo esercizio hai dovuto svolgere esattamente questo compito, unendo i dati di due tabelle distinte.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Banca dati: \href{https://it.wikipedia.org/wiki/Base_di_dati}{\BrochureUrlText{https://it.wikipedia.org/wiki/Base\_di\_dati}}
+  \item Integrazione delle informazioni: \href{https://it.wikipedia.org/wiki/Data_integration}{\BrochureUrlText{https://it.wikipedia.org/wiki/Data\_integration}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={JeonYongju}, name={Yong-ju Jeon}, email={yyongju@gknu.ac.kr}, country=kr}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,142 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{1}
+\setcounter{taskAgeDifficulty7to8}{1}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Piles d'ordinateurs}
+\renewcommand{\taskCountry}{CH}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Quatre enfants suivent le cours d’informatique. Chaque enfant utilise toujours le même ordinateur portable.
+
+Après le cours, ils mettent les ordinateurs dans deux boîtes. Ils les empilent dans l’ordre dans lequel ils sortent de la salle de manière à ce que chacun puisse sortir son ordinateur directement sans devoir en déplacer d’autres le lendemain.
+
+Aujourd’hui, ils quittent la salle dans l’ordre suivant:
+
+\begin{enumerate}
+  \item Ali
+  \item Bea
+  \item Cleo
+  \item Dan
+\end{enumerate}
+
+Grâce à leurs horaires, ils savent déjà dans quel ordre ils arriveront en cours le lendemain:
+
+\begin{enumerate}
+  \item Bea
+  \item Ali
+  \item Dan
+  \item Cleo
+\end{enumerate}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Comment les enfants vont-ils empiler leurs ordinateurs aujourd’hui en sortant de la salle?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+{\centering%
+\begin{tblr}{colspec={ @{} Q[r,f] Q[co=1,l,m] Q[r,f] Q[co=1,l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {A)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerA-compatible_svg-tex.pdf_tex}\endgroup}} & {B)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerB-compatible_svg-tex.pdf_tex}\endgroup}} \\ 
+  {C)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerC-compatible_svg-tex.pdf_tex}\endgroup}} & {D)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerD-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\par}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La bonne réponse est B.
+
+Nous vérifions si l’ordre des ordinateurs de chaque réponse correspond à l’ordre de départ et d’arrivée des enfants.
+
+\textbf{Réponse B}: aujourd’hui, les enfants peuvent empiler les ordinateurs comme dans la réponse B: Ali et Bea les mettent l’un après l’autre dans la boîte de gauche, Cleo et Dan l’un après l’autre dans la boîte de droite.
+
+Quand les enfants arrivent le jour suivant, Bea et Ali sortent leurs ordinateurs l’un après l’autre de la boîte de gauche, puis Dan et Cleo sortent les leurs l’un après l’autre de la boîte de droite. B est donc la bonne réponse.
+
+\textbf{Réponse A}: aujourd’hui, les enfants peuvent empiler les ordinateurs comme dans la réponse A: Ali met son ordinateur dans la boîte de gauche, Bea dans la boîte de droite, puis Cleo dans la boîte de gauche et Dan dans celle de droite.
+
+Mais quand Bea veut prendre son ordinateur en premier le jour suivant, elle doit d’abord sortir celui de Dan de la boîte de droite. La réponse A est donc fausse.
+
+\textbf{Réponse C}: aujourd’hui, les enfants ne peuvent \textbf{pas} empiler les ordinateurs comme dans la réponse C: quand Ali range son ordinateur en premier dans l’une des boîtes, il ne peut le mettre qu’en bas de la boîte. Ici, il se trouve sur le dessus de la boîte de droite. La réponse C est donc fausse.
+
+\textbf{Réponse D}: aujourd’hui, les enfants peuvent empiler les ordinateurs comme dans la réponse D: Ali met son ordinateur dans la boîte de droite, Bea dans la boîte de gauche, puis Cleo dans la boîte de droite et Dan dans celle de gauche. Ce sont les mêmes piles que celles de la réponse A, mais en inversant les boîtes.
+
+Ici aussi, quand Bea veut prendre son ordinateur en premier le jour suivant – dans la boîte de gauche cette fois, elle doit d’abord sortir celui de Dan. La réponse D est donc également fausse.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Seul l’ordinateur du haut peut être sorti des boîtes de rangement. C’est donc l’ordinateur rangé en dernier qui doit être sorti en premier. Les deux ordinateurs d’une boîte forment une \emph{pile}.
+
+En informatique aussi, on utilise des \emph{piles}. Ce sont des structures de données très utiles pour stocker des données de manière temporaire pendant un calcul.
+
+Les programmes peuvent faire deux choses avec les piles: ajouter, ou empiler, un élément sur le haut de la pile (\emph{push} en anglais), et enlever, ou dépiler, l’élément du dessus de la pile (\emph{pop} en anglais). Un pile fonctionne donc d’après le principe \emph{dernier arrivé, premier sorti} (\emph{LIFO}, \emph{last in, first out} en anglais)
+
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[c,m] @{} }
+  \SetCell{f}{\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\dp\strutbox \relax}{\begingroup\def\svgwidth{50.5px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_TiCT-push2_svg-tex.pdf_tex}\endgroup}}} & \SetCell{f}{\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\dp\strutbox \relax}{\begingroup\def\svgwidth{26.7px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_TiCT-pop2_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {\emph{PUSH}} & {\emph{POP}}
+\end{tblr}
+
+\par}
+
+Si les enfants n’avaient qu’une boîte à disposition pour leurs ordinateurs, ils ne formeraient qu’une seule pile, et les enfants devraient ressortir leurs ordinateurs dans l’ordre inverse de celui dans lequel ils les ont rangés le jour d’avant. Avec deux boîtes, les enfants ont plus de possibilités pour ranger et ressortir les ordinateurs. La deuxième pile augmente donc la flexibilité, et permet aux enfants de cet exercice du Castor d’arriver dans un autre ordre que celui dans lequel ils partent.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Pile: \href{https://fr.wikipedia.org/wiki/Pile_(informatique)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Pile\_(informatique)}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={FrohlichNadine}, name={Nadine Fröhlich}, email={nadine.froehlich@unibas.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={TabeshYahya}, name={Yahya Tabesh}, email={yahya.tabesh@gmail.com}, country=ir}
+\BrochureAddTaskAuthor{key={TemplonuevoEzra}, name={Ezra Templonuevo}, email={ejtemplonuevo@gmail.com}, country=ph}
+\BrochureAddTaskAuthor{key={EscherleANora}, name={Nora A.~Escherle}, email={nora.escherle@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}
