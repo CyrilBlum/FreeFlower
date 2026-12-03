@@ -1,0 +1,143 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Mosaïque}
+\renewcommand{\taskCountry}{SA}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Un jeu de mosaïque comporte un plateau avec des parois et plusieurs pierres de différentes couleurs. Un coin du plateau est ouvert, et on peut insérer les pierres une à une par cette ouverture.
+
+Après l’insertion d’une pierre, voici ce qui se passe:
+
+\begin{enumerate}
+  \item La pierre glisse aussi bas que possible, jusqu’à ce qu’elle rencontre une paroi ou une autre pierre.
+  \item Le plateau tourne de $90$°:
+
+\begin{itemize}
+  \item vers la droite si l’ouverture se trouve en haut à gauche;
+  \item vers la gauche si l’ouverture se trouve en haut à droite.
+\end{itemize}
+
+
+  \item La pierre glisse à nouveau aussi bas que possible.
+\end{enumerate}
+
+\textbf{Exemple avec un plateau pouvant accueillir 4 pierres:}
+
+{\centering%
+\begingroup\def\svgwidth{448.8px}\input{\taskGraphicsFolder/graphics/2026-SA-03_example_svg-tex.pdf_tex}\endgroup\par}
+
+À la fin, le plateau est plein et les pierres forment un motif.
+
+\begin{tblr}{ @{} Q[l,m] Q[l,m] @{} }
+  {Nous jouons maintenant avec un plateau pouvant accueillir $9$ pierres:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{57px}\input{\taskGraphicsFolder/graphics/2026-SA-03_empty_board_svg-tex.pdf_tex}\endgroup}}} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {Les pierres doivent former le motif suivant:} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{57.7px}\input{\taskGraphicsFolder/graphics/2026-SA-03_colored_board_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Dans quel ordre faut-il insérer les pierres pour obtenir ce motif?
+
+{\centering%
+\begingroup\def\svgwidth{230.2px}\input{\taskGraphicsFolder/graphics/2026-SA-03_question_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Voici la bonne réponse:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{230.2px}\input{\taskGraphicsFolder/graphics/2026-SA-03_answer_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Dans l’exemple avec le petit plateau, la première pierre se retrouve dans le coin opposé à l’ouverture à la fin du jeu. La deuxième pierre se trouve à sa droite, la troisième à sa gauche, et la dernière pierre occupe le coin situé près de l’ouverture.
+
+Le déroulement est similaire avec le plateau de $9$ pierres: lorsqu’on introduit les pierres, elles glissent d’abord jusqu’à la paroi ou jusqu’à la prochaine position déjà occupée. Les cases du bord situées à l’opposé de l’ouverture sont donc remplies en premier. La toute première est celle du coin opposé à l’ouverture.
+
+Dans le motif, la pierre noire \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{17.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_stone_black_svg-tex.pdf_tex}\endgroup} se trouve dans le coin opposé à l’ouverture. Elle doit donc être insérée en premier et glisse dans ce coin après la rotation du plateau. Viennent ensuite la pierre bleue \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{17.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_stone_blue_svg-tex.pdf_tex}\endgroup} et la pierre rose \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{17.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_stone_purple_svg-tex.pdf_tex}\endgroup}, qui glissent respectivement depuis la droite et depuis la gauche jusqu’à la pierre située dans le coin. Les cases des bords opposés à l’ouverture sont ensuite complétées par deux pierres noires \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{17.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_stone_black_svg-tex.pdf_tex}\endgroup}, d’abord par la droite, puis par la  gauche.
+
+Le plateau à $9$ cases est maintenant devenu un plateau à $4$ cases. On peut donc le remplir de manière similaire à celui de l’exemple de l’énoncé en faisant attention à la position de l’ouverture: après l’introduction des cinq premières pierres, l’ouverture se trouve en haut à droite, et pas en haut à gauche comme dans l’énoncé. Il faut donc commencer par introduire la pierre orange \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{17.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_stone_orange_svg-tex.pdf_tex}\endgroup}, qui occupe le coin opposé à l’ouverture parmi les quatre cases encore libres. Les deux pierres suivantes glissent alors jusqu’à elle, d’abord depuis la gauche, puis depuis la droite. C’est l’inverse de l’exemple, où la deuxième et la troisième pierre occupaient les cases à droite, puis à gauche du coin.
+
+\begin{BrochureNoBreak}
+Voici comment les pierres insérées dans l’ordre indiqué forment le motif voulu:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{1\linewidth}\input{\taskGraphicsFolder/graphics/2026-SA-03_explanation_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Il n’est pas nécessaire de simuler le jeu de glissement étape par étape pour déterminer le bon ordre des pierres. On peut trouver directement cet ordre pour des plateaux de n’importe quelle taille en utilisant la règle que nous avons identifiée: vu depuis l’ouverture, le plateau se remplit des bords vers l’intérieur, pour ainsi dire par \enquote{couches}. Dans chaque couche, les cases sont occupées en partant du coin opposé à l’ouverture, et le sens change d’une couche à l’autre – cela s’explique par le fait que chaque couche comporte un nombre impair de cases. Cette règle permet de déduire directement l’ordre dans lequel les cases du plateau doivent être occupées. Voici des exemples pour des plateaux de $9$ et de $16$ cases.
+
+\begin{tblr}{ @{} Q[c,m] Q[c,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{81.5px}\input{\taskGraphicsFolder/graphics/2026-SA-03_expl3x3-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{105.3px}\input{\taskGraphicsFolder/graphics/2026-SA-03_expl4x4-compatible_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Les règles du jeu de glissement de cet exercice du Castor permettent de définir directement un algorithme qui détermine le motif formé sur le plateau par une séquence de pierres donnée en entrée. On simule l’application des règles, c’est-à-dire l’insertion des pierres, les rotations du plateau et les changements de position qui en résultent pour la dernière pierre insérée. Dans l’explication de la bonne réponse, nous avons identifié un deuxième algorithme ayant le même objectif: il calcule, pour chaque position dans la séquence d’entrée, la case sur laquelle la pierre correspondante doit être placée. Les pierres d’une séquence donnée peuvent alors être directement déposées sur les cases appropriées.
+
+Nous avons expliqué que ces deux algorithmes produisent le même résultat. En informatique, on dit qu’ils sont \emph{sémantiquement équivalents}. Deux algorithmes sémantiquement équivalents peuvent être décrits différemment et, pour une même entrée, suivre des déroulements très différents. Ils produisent néanmoins tous deux la même sortie pour chaque entrée possible. La sémantique, ou le comportement des algorithmes, joue un rôle important, par exemple dans l’optimisation des programmes (notamment lors de leur compilation en code machine) ou dans la vérification formelle des programmes. Dans ces domaines, ainsi que dans d’autres, il est important de démontrer formellement le comportement d’un programme ou d’un algorithme, ou encore de prouver que deux versions différentes d’un programme ont le même comportement.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Sémantique des langages de programmation: \href{https://fr.wikipedia.org/wiki/S\%C3\%A9mantique_des_langages_de_programmation}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Sémantique\_des\_langages\_de\_programmation}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={KhabtiAtheer}, name={Atheer Khabti}, email={khabti-atheer@hotmail.com}, country=sa}
+\BrochureAddTaskAuthor{key={KaragiannisAsterios}, name={Asterios Karagiannis}, email={asteriosathena@gmail.com}, country=gr}
+\BrochureAddTaskAuthor{key={RajiLiane}, name={Liane Raji}, email={lianeraji@gmail.com}, country=ps}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

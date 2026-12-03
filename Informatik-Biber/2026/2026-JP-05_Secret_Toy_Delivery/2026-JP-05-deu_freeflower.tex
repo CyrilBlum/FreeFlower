@@ -1,0 +1,132 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{3}
+\setcounter{taskAgeDifficulty9to10}{2}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Aika und Benji}
+\renewcommand{\taskCountry}{JP}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Aika \raisebox{-0.5ex}{\begingroup\def\svgwidth{25.3px}\input{\taskGraphicsFolder/graphics/2026-JP-05-aika_svg-tex.pdf_tex}\endgroup} möchte Benji \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-05-benji_svg-tex.pdf_tex}\endgroup} etwas geben, ohne dass jemand anders weiss, was es ist.  Dafür tut sie es in eine Kiste.  Aika und Benji bleiben am liebsten zu Hause. Aber Mana besucht beide regelmässig und kann die Kiste für sie transportieren.
+
+{\centering%
+\begingroup\def\svgwidth{422.1px}\input{\taskGraphicsFolder/graphics/2026-JP-05-taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+Damit auch Mana nicht weiss, was Aika Benji geben möchte, verschliesst Aika die Kiste mithilfe eines besonderen Vorhängeschlosses von Benji:
+
+\begin{itemize}
+  \item Aika kann das Schloss ohne Schlüssel verschliessen; es schnappt ein.
+  \item Nur Benji kann das Schloss öffnen, denn er hat den einzigen Schlüssel.
+  \item Aika weiss sicher, dass das Schloss von Benji ist, denn er kann ein Schloss auf eine Weise markieren, die niemand anderes nachmachen kann.
+\end{itemize}
+
+Aika und Benji haben sich eine Reihenfolge von Schritten überlegt, mit der Mana die Kiste zwischen Benji und Aika hin und her transportieren kann, ohne dass Mana irgendwie herausfinden kann, was Aika Benji geben möchte.  Leider sind die Schritte durcheinander geraten.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Das sind die Schritte. Wie ist die richtige Reihenfolge?
+
+\begin{itemize}
+  \item Mana bringt die Kiste zu Aika.
+  \item Aika legt etwas in die Kiste und verschliesst sie mit dem Vorhängeschloss aus der Kiste.
+  \item Benji legt das von ihm markierte Vorhängeschloss in die Kiste und behält den Schlüssel.
+  \item Benji öffnet das Vorhängeschloss mit dem Schlüssel.
+  \item Benji nimmt das offene Vorhängeschloss und markiert es.
+  \item Aika gibt Mana die Kiste.
+  \item Benji gibt Mana die Kiste.
+  \item Mana bringt die Kiste zu Benji.
+\end{itemize}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Aika möchte Benji in der Kiste etwas schicken, ohne dass Mana irgendwie herausfinden kann, was es ist.  Dazu muss Benji zunächst sein besonderes und von ihm markiertes (oder: \emph{signiertes}) Vorhängeschloss ohne Schlüssel an Aika geben:
+
+\begin{enumerate}
+  \item Benji nimmt das offene Vorhängeschloss und markiert es.
+  \item Benji legt das von ihm markierte Vorhängeschloss in die Kiste und behält den Schlüssel.
+  \item Benji gibt Mana die Kiste.
+  \item Mana bringt die Kiste zu Aika.
+\end{enumerate}
+
+Nun hat Aika eine Kiste und ein Vorhängeschloss.  An der Markierung erkennt sie, dass es Benjis Schloss ist, also nur er das Schloss öffnen kann.  Deshalb kann Aika nun beruhigt etwas in die Kiste tun, sie mit Benjis Vorhängeschloss verschliessen und an Benji zurückgeben. Er kann sie mit seinem Schlüssel wieder öffnen:
+
+\begin{enumerate}
+  \setcounter{enumi}{4}
+  \item Aika legt etwas in die Kiste und verschliesst sie mit dem Vorhängeschloss aus der Kiste.
+  \item Aika gibt Mana die Kiste.
+  \item Mana bringt die Kiste zu Benji.
+  \item Benji öffnet das Vorhängeschloss mit dem Schlüssel.
+\end{enumerate}
+
+Nur Benji kann das Schloss und damit die Kiste öffnen, weil nur er den Schlüssel hat.
+
+Entscheidend ist die Markierung des Schlosses und dass niemand anderes als Benji sie nachmachen kann.  Ohne das kann Mana ein anderes Schloss nehmen, für das sie einen Schlüssel hat, und mit Benjis Markierung versehen.  Auf dem Weg von Benji zu Aika tauscht Mana dann Benjis Schloss gegen ihres.  Aika erkennt Benjis Markierung und kann nicht entdecken, was Mana gemacht hat.  Also verschliesst sie die Kiste mit diesem Schloss.  Später, auf dem Weg von Aika zu Benji kann Mana das Schloss mit ihrem Schlüssel öffnen und so herausfinden, was Aika Benji geben möchte.  Hätte Mana sogar ein Schloss, dass auch Benji mit seinem Schlüssel öffnen könnte, könnte sie die Kiste wieder verschliessen, und auch Benji könnte nicht entdecken, was Mana gemacht hat.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Das Vorhängeschloss aus dieser Biberaufgabe, das jede Person ohne Schlüssel schliessen, aber nur eine Person mit Schlüssel öffnen kann, funktioniert so ähnlich wie \emph{asymmetrische Kryptographie}. Bei asymmetrischer Kryptographie gibt es zwei Schlüssel, einen \emph{öffentlichen Schlüssel} zum \emph{Verschlüsseln} einer Nachricht und einen \emph{privaten Schlüssel}, ohne den eine Nachricht nicht oder nur mit unvertretbar hohem Aufwand \emph{entschlüsselt} werden kann. Der öffentliche Schlüssel darf jedem in die Hände gelangen und ist oftmals sogar frei im Internet lesbar. Den privaten Schlüssel darf niemand anders als der Empfänger haben, denn nur er soll die Nachricht wieder entschlüsseln können.
+
+Asymmetrische Kryptographie ist sicher – wenn der \emph{Austausch der Schlüssel} abgesichert werden kann. Vor allem, wenn sich zwei Menschen nicht persönlich treffen (können), muss klar sein, dass ein öffentlicher Schlüssel von einer bestimmten Person ist. Dies kann beispielsweise passieren, indem man vertrauenswürdigen Dritten (sogenannten \emph{Zertifizierungsstellen}, die in der Regel im Betriebssystem oder im Webbrowser voreingestellt sind) gegenüber seine Identität nachweist und diese dann bestätigen, dass ein öffentlicher Schlüssel von einer bestimmten Person ist. Wenn das nicht funktionieren würde, könnte ein bösartiger Akteur den öffentlichen Schlüssel des Empfängers durch seinen eigenen ersetzen, die Nachricht abfangen und lesen oder verändern.
+
+Zertifizierungen bzw. Zertifikate werden in Informatiksystemen sehr häufig verwendet, ohne dass man sich dessen bewusst ist. Wenn man beispielsweise auf \href{https://wettbewerb.informatik-biber.ch/}{\BrochureUrlText{https://wettbewerb.informatik-biber.ch/}} geht, ist die Übertragung der Webseite verschlüsselt (durch das Protokoll \enquote{https} erkennbar). Wenn man genauer hinschaut, stellt man fest, dass die Domäne ein Zertifikat hat, das von einer Zertifizierungsstelle (in diesem Fall \enquote{Let’s Encrypt}) als für diese Domäne gültig bestätigt wurde.
+
+Was ebenfalls nicht zu unterschätzen ist, ist der sichere Umgang mit privaten Schlüsseln. Regelmässig gibt es Berichte, dass beispielsweise durch Social Engineering, Einbruch in Computersysteme oder schlichtweg Verarbeitungsfehler private Schlüssel öffentlich bekannt werden. Da kann es schon genügen, einen Browser zu verwenden, der Passwörter in eine Cloud synchronisiert, oder dass ein Akteur seine bösartige Zertifizierungsstelle im Betriebssystem oder Browser hinterlegt. In einigen Ländern nehmen sich staatliche Stellen das Recht heraus, ansonsten sichere Kommunikation auf diese Weise zu knacken. Wenn dann die vermeintlich sichere Kommunikation nicht mehr sicher ist, kann das höchst unangenehme Folgen für die Betroffenen haben.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Asymmetrische Kryptographie: \href{https://de.wikipedia.org/wiki/Asymmetrisches_Kryptosystem}{\BrochureUrlText{https://de.wikipedia.org/wiki/Asymmetrisches\_Kryptosystem}}
+  \item Ende-zu-Ende-Verschlüsselung: \href{https://de.wikipedia.org/wiki/Ende-zu-Ende-Verschl\%C3\%BCsselung}{\BrochureUrlText{https://de.wikipedia.org/wiki/Ende-zu-Ende-Verschlüsselung}}
+  \item \href{https://de.wikipedia.org/wiki/Transport_Layer_Security}{\BrochureUrlText{https://de.wikipedia.org/wiki/Transport\_Layer\_Security}}
+  \item \href{https://de.wikipedia.org/wiki/Chatkontrolle}{\BrochureUrlText{https://de.wikipedia.org/wiki/Chatkontrolle}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={ArakiSakuya}, name={Sakuya Araki}, email={a8124008@gsuite.si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={MatsuzawaYoshiaki}, name={Yoshiaki Matsuzawa}, email={matsuzawa@si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={CerarSpela}, name={Špela Cerar}, email={spela.cerar@pef.uni-lj.si}, country=si}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+
+\newpage}{}

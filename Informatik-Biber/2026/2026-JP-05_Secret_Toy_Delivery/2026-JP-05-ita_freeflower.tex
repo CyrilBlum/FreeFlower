@@ -1,0 +1,134 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{3}
+\setcounter{taskAgeDifficulty9to10}{2}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Il lucchetto di Benji}
+\renewcommand{\taskCountry}{JP}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Aika \raisebox{-0.5ex}{\begingroup\def\svgwidth{25.3px}\input{\taskGraphicsFolder/graphics/2026-JP-05-aika_svg-tex.pdf_tex}\endgroup} vuole dare qualcosa a Benji \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-05-benji_svg-tex.pdf_tex}\endgroup} senza che nessun altro sappia che cosa sia.  Per questo lo mette in una cassetta.  Aika e Benji preferiscono restare a casa, ma Mana va regolarmente a trovarli entrambi e può trasportare la cassetta per loro.
+
+{\centering%
+\begingroup\def\svgwidth{422.1px}\input{\taskGraphicsFolder/graphics/2026-JP-05-taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+Affinché nemmeno Mana sappia che cosa Aika vuole dare a Benji, Aika chiude la cassetta con uno speciale lucchetto di Benji:
+
+\begin{itemize}
+  \item Aika può chiudere il lucchetto senza chiave: basta farlo scattare.
+  \item Solo Benji può aprire il lucchetto, poiché ha l’unica chiave.
+  \item Aika sa con certezza che il lucchetto è di Benji, poiché lui può contrassegnare un lucchetto in un modo che nessun altro è in grado di imitare.
+\end{itemize}
+
+Aika e Benji hanno pensato a una sequenza di passi con cui Mana può trasportare la cassetta avanti e indietro tra Benji e Aika, senza che Mana possa in alcun modo scoprire che cosa Aika vuole dare a Benji.  Purtroppo i passi si sono mescolati.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Questi sono i passi. Qual è l’ordine corretto?
+
+\begin{itemize}
+  \item Mana porta la cassetta ad Aika.
+  \item Aika mette qualcosa nella cassetta e la chiude con il lucchetto che si trovava nella cassetta.
+  \item Benji mette nella cassetta il lucchetto contrassegnato da lui e tiene la chiave.
+  \item Benji apre il lucchetto con la chiave.
+  \item Benji prende il lucchetto aperto e lo contrassegna.
+  \item Aika dà la cassetta a Mana.
+  \item Benji dà la cassetta a Mana.
+  \item Mana porta la cassetta a Benji.
+\end{itemize}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Aika vuole mandare qualcosa a Benji nella cassetta, senza che Mana possa in alcun modo scoprire che cosa sia.  Per farlo, Benji deve prima dare ad Aika, senza la chiave, il suo lucchetto speciale contrassegnato da lui (o \emph{firmato}):
+
+\begin{enumerate}
+  \item Benji prende il lucchetto aperto e lo contrassegna.
+  \item Benji mette nella cassetta il lucchetto contrassegnato da lui e tiene la chiave.
+  \item Benji dà la cassetta a Mana.
+  \item Mana porta la cassetta ad Aika.
+\end{enumerate}
+
+Ora Aika ha una cassetta e un lucchetto.  Dal contrassegno riconosce che si tratta del lucchetto di Benji e che quindi solo lui può aprirlo.  Perciò Aika può mettere tranquillamente qualcosa nella cassetta, chiuderla con il lucchetto di Benji e rimandarla a Benji, che potrà riaprirla con la sua chiave:
+
+\begin{enumerate}
+  \setcounter{enumi}{4}
+  \item Aika mette qualcosa nella cassetta e la chiude con il lucchetto che si trovava nella cassetta.
+  \item Aika dà la cassetta a Mana.
+  \item Mana porta la cassetta a Benji.
+  \item Benji apre il lucchetto con la chiave.
+\end{enumerate}
+
+Solo Benji può aprire il lucchetto, e quindi la cassetta, poiché solo lui ha la chiave.
+
+È fondamentale che il lucchetto sia contrassegnato e che nessuno tranne Benji sia in grado di imitare il contrassegno.  Senza questo, Mana potrebbe prendere un altro lucchetto di cui ha la chiave e applicarvi il contrassegno di Benji.  Durante il tragitto da Benji ad Aika, Mana scambierebbe poi il lucchetto di Benji con il suo.  Aika riconoscerebbe il contrassegno di Benji senza accorgersi di quello che ha fatto Mana, e chiuderebbe quindi la cassetta con quel lucchetto.  Più tardi, durante il tragitto da Aika a Benji, Mana potrebbe aprire il lucchetto con la sua chiave e scoprire così che cosa Aika vuole dare a Benji.  Se Mana avesse addirittura un lucchetto che anche Benji potesse aprire con la sua chiave, potrebbe richiudere la cassetta, e nemmeno Benji si accorgerebbe di quello che ha fatto Mana.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Il lucchetto di questo compito, che chiunque può chiudere senza chiave ma che solo una persona con la chiave può aprire, funziona in modo simile alla \emph{crittografia asimmetrica}. Nella crittografia asimmetrica ci sono due chiavi: una \emph{chiave pubblica} per \emph{cifrare} un messaggio e una \emph{chiave privata}, senza la quale un messaggio non può essere \emph{decifrato}, se non con uno sforzo enorme e insostenibile. La chiave pubblica può finire nelle mani di chiunque e spesso è addirittura consultabile liberamente su Internet. La chiave privata invece non deve averla nessuno tranne il destinatario, poiché solo lui deve poter decifrare il messaggio.
+
+La crittografia asimmetrica è sicura – a patto che lo \emph{scambio delle chiavi} possa essere protetto. Soprattutto quando due persone non si incontrano (o non possono incontrarsi) di persona, deve essere chiaro che una chiave pubblica appartiene davvero a una determinata persona. Questo può avvenire, per esempio, dimostrando la propria identità a terze parti affidabili (le cosiddette \emph{autorità di certificazione}, che di solito sono preimpostate nel sistema operativo o nel browser), le quali confermano poi che una chiave pubblica appartiene a una determinata persona. Se questo non funzionasse, un malintenzionato potrebbe sostituire la chiave pubblica del destinatario con la propria, intercettare il messaggio e leggerlo o modificarlo.
+
+Le certificazioni, o meglio i certificati, vengono usati molto spesso nei sistemi informatici, senza che ce ne rendiamo conto. Se per esempio si visita \href{https://concorso.castoro-informatico.ch}{\BrochureUrlText{https://concorso.castoro-informatico.ch/}}, la trasmissione della pagina web è cifrata (lo si riconosce dal protocollo \enquote{https}). Guardando meglio, si scopre che il dominio ha un certificato, confermato come valido per questo dominio da un’autorità di certificazione (in questo caso \enquote{Let’s Encrypt}).
+
+Un altro aspetto da non sottovalutare è la gestione sicura delle chiavi private. Capita regolarmente di leggere notizie di chiavi private diventate di dominio pubblico, per esempio a causa di \emph{social engineering}, di intrusioni nei sistemi informatici o semplicemente di errori di elaborazione. Può bastare usare un browser che sincronizza le password in un cloud, oppure che un malintenzionato installi una propria autorità di certificazione fraudolenta nel sistema operativo o nel browser. In alcuni Paesi gli enti statali si arrogano il diritto di violare in questo modo comunicazioni altrimenti sicure. Se una comunicazione ritenuta sicura non lo è più, le conseguenze per le persone coinvolte possono essere molto spiacevoli.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Crittografia asimmetrica: \href{https://it.wikipedia.org/wiki/Crittografia_asimmetrica}{\BrochureUrlText{https://it.wikipedia.org/wiki/Crittografia\_asimmetrica}}
+  \item Crittografia end-to-end: \href{https://it.wikipedia.org/wiki/Crittografia_end-to-end}{\BrochureUrlText{https://it.wikipedia.org/wiki/Crittografia\_end-to-end}}
+  \item \href{https://it.wikipedia.org/wiki/Transport_Layer_Security}{\BrochureUrlText{https://it.wikipedia.org/wiki/Transport\_Layer\_Security}}
+  \item \href{https://it.wikipedia.org/wiki/Chat_Control}{\BrochureUrlText{https://it.wikipedia.org/wiki/Chat\_Control}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={ArakiSakuya}, name={Sakuya Araki}, email={a8124008@gsuite.si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={MatsuzawaYoshiaki}, name={Yoshiaki Matsuzawa}, email={matsuzawa@si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={CerarSpela}, name={Špela Cerar}, email={spela.cerar@pef.uni-lj.si}, country=si}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

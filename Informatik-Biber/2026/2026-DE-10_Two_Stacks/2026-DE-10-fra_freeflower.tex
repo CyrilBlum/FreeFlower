@@ -1,0 +1,133 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{3}
+\setcounter{taskAgeDifficulty9to10}{2}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{La technique de Muddy}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Sur un tapis roulant, des fruits arrivent dans l’ordre suivant: d’abord des pommes \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-DE-10-apple_svg-tex.pdf_tex}\endgroup}, puis des bananes \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{25.3px}\input{\taskGraphicsFolder/graphics/2026-DE-10-banana_svg-tex.pdf_tex}\endgroup}, et finalement des poires \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{11.5px}\input{\taskGraphicsFolder/graphics/2026-DE-10-pear_svg-tex.pdf_tex}\endgroup}.
+
+Muddy la taupe aimerait savoir si le même nombre de chaque sorte de fruit arrive sur le tapis roulant. Muddy sait faire la différence entre les pommes, les bananes et les poires. Malheureusement, Muddy ne sait pas compter. Il a deux paniers à disposition, qu’il peut aussi différencier l’un de l’autre.
+
+{\centering%
+\begingroup\def\svgwidth{212.9px}\input{\taskGraphicsFolder/graphics/2026-DE-10-taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+Il peut faire les choses suivantes avec les fruits et les paniers:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-putinto1_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-putinto2_svg-tex.pdf_tex}\endgroup}} & {mettre un fruit du tapis roulant dans un des paniers,} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-takefrom1_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-takefrom2_svg-tex.pdf_tex}\endgroup}} & {sortir un fruit d’un panier (sans voir de quel fruit il s’agit) et le mettre de côté,} \\ 
+  \SetCell[c=2]{}{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-putaside_svg-tex.pdf_tex}\endgroup}} & & {enlever un fruit du tapis roulant et le mettre de côté.}
+\end{tblr}
+
+Muddy a réfléchi à une technique pour comparer le nombre de fruits sur tapis roulant. Il l’applique à chaque nouveau fruit qui arrive vers lui jusqu’à ce que le tapis roulant soit vide ou qu’il essaie de sortir un fruit d’un panier vide. Lorsque les paniers et le tapis roulant sont vides, il sait que le même nombre de pommes, bananes et poires sont arrivées par le tapis roulant.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quelle est la technique de Muddy?
+
+{\centering%
+\begingroup\def\svgwidth{360.8px}\input{\taskGraphicsFolder/graphics/2026-DE-10-question-fra-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Muddy a décidé d’utiliser la technique suivante: il met toutes les pommes dans le panier $1$ et toutes les bananes dans le panier $2$ (ou l’inverse). Ensuite, chaque fois qu’une poire arrive sur le tapis roulant, Muddy sort une pomme et une banane de leur panier, et met aussi la poire de côté.
+
+{\centering%
+\begingroup\def\svgwidth{252.5px}\input{\taskGraphicsFolder/graphics/2026-DE-10-solution-fra-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+C’est seulement s’il y a le même nombre de pommes, de bananes et de poires que les deux paniers et le tapis roulant seront vides en même temps. Si l’on regarde plus en détail, il y a plusieurs cas dans lesquels Muddy s’arrête:
+
+\nopagebreak
+
+\textbf{Cas 1}: au moins un panier est vide, mais il reste au moins une poire sur le tapis roulant. Il y a alors…
+\end{BrochureNoBreak}
+
+\begin{itemize}
+  \item plus de poires que de pommes si le panier de pommes est vide, ou
+  \item plus de poires que de bananes si le panier de bananes est vide.
+\end{itemize}
+
+\textbf{Cas 2}: le tapis roulant est vide, mais il reste des fruits dans au moins un panier. Il y a alors…
+
+\begin{itemize}
+  \item moins de poires que de pommes s’il reste des pommes dans le panier, ou
+  \item moins de poires que de bananes s’il reste des bananes dans le panier.
+\end{itemize}
+
+\textbf{Cas 3}: le tapis roulant et les deux paniers sont vides. Le même nombre de pommes, bananes et poires sont arrivées sur le tapis roulant.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Muddy utilise deux paniers pour comparer le nombre de fruits. Plus exactement, il utilise les paniers pour \enquote{stocker} les pommes et les bananes en attendant que les poires arrivent. Comme il stocke les pommes et les bananes séparément, il peut sortir un fruit de chaque panier sans regarder à chaque poire qui arrive et être sûr qu’il a pris une pomme et une banane en tout.
+
+En informatique, il existe une structure qui ressemble à celle de cet exercice du Castor. Elle comporte un ruban de lecture (comme le tapis roulant de Muddy) et deux \emph{piles} pour stocker les données (comme les paniers de Muddy). Elle est appelée \emph{automate à pile}. La différence est que, contrairement aux paniers de Muddy, les piles sont ordonnées: ce qui a été mis en dernier dans la pile est ressorti en premier.
+
+Les \emph{automates} en général jouent un rôle important en informatique théorique. En informatique, un automate lit les symboles d’entrée constituant un mot, exécute une action qui dépend du symbole lu et de l’état dans lequel se trouve l’automate et transitionne vers un autre état. L’entrée est acceptée lorsque le mot entier a été lu et que l’automate a atteint l’état désiré. L’ensemble de tous les mots acceptés constitue le langage reconnu par l’automate. L’automate définit donc un \emph{langage formel} qui peut aussi être décrit par une \emph{grammaire formelle}.
+
+De manière générale, en informatique théorique, il existe un lien fondamental entre les langages formels (des ensembles de mots), les grammaires formelles (les ensembles de règles générant ces langages) et les \emph{automates} (les modèles de machine qui reconnaissent ou acceptent ces langages). Certains types d’automates correspondent à certains types de grammaires et donc de langages. Par exemple, un langage qui est accepté par un automate à une seule pile est appelé \emph{langage algébrique} d’après la \emph{hiérarchie de Chomsky}. Les langages de programmation typiques sont algébriques et peuvent être traités rapidement par des algorithmes efficaces.
+
+Muddy peut comparer deux sortes de fruits avec une pile (un panier) et trois sortes de fruits avec deux piles (deux paniers). Lui faudrait-il trois piles pour quatre sortes de fruit? Non, deux piles sont suffisantes et une pile supplémentaire n’apporte aucun avantage. En informatique, on sait qu’un automate à deux piles suffit pour simuler une machine de Turing – qui est tout en haut de la hiérarchie de Chomsky et peut reconnaître n’importe quel langage formel calculable. Elle est aussi puissante que tout ordinateur moderne – et l’automate à deux piles aussi!
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Langage formel: \href{https://fr.wikipedia.org/wiki/Langage_formel}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Langage\_formel}}
+  \item Hiérarchie de Chomsky: \href{https://fr.wikipedia.org/wiki/Hi\%C3\%A9rarchie_de_Chomsky}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Hiérarchie\_de\_Chomsky}}
+  \item Langage algébrique: \href{https://fr.wikipedia.org/wiki/Langage_alg\%C3\%A9brique}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Langage\_algébrique}}
+  \item Théorie des automates: \href{https://fr.wikipedia.org/wiki/Th\%C3\%A9orie_des_automates\#Automates}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Théorie\_des\_automates\#Automates}}
+  \item Automate à pile: \href{https://fr.wikipedia.org/wiki/Automate_\%C3\%A0_pile\#Automates_\%C3\%A0_deux_piles}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Automate\_à\_pile\#Automates\_à\_deux\_piles}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

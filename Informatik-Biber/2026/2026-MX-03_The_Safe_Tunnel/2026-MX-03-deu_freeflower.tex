@@ -1,0 +1,125 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{1}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Die scheue Ameise}
+\renewcommand{\taskCountry}{MX}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Ein Ameisenbau hat mehrere Räume. Die Räume sind mit Gängen verbunden. \\
+So hat jeder Raum $2$ oder mehr Zugänge.
+
+{\centering%
+\begingroup\def\svgwidth{356.4px}\input{\taskGraphicsFolder/graphics/2026-MX-03-question_svg-tex.pdf_tex}\endgroup\par}
+
+Die scheue Ameise Ani \raisebox{\dimexpr -0.5ex -0.8ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{44px}\input{\taskGraphicsFolder/graphics/2026-MX-03-ani_svg-tex.pdf_tex}\endgroup} geht zur Königin \raisebox{-0.5ex}{\begingroup\def\svgwidth{39px}\input{\taskGraphicsFolder/graphics/2026-MX-03-queen_svg-tex.pdf_tex}\endgroup}.
+
+Ani geht aber nur durch Räume mit genau $2$ Zugängen.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Durch welche Räume geht Ani zur Königin?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+So ist es richtig:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{356.4px}\input{\taskGraphicsFolder/graphics/2026-MX-03-solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Zähle zunächst für jeden Raum die Anzahl der Zugänge.  Ani geht nicht durch diese Räume mit mehr als $2$ Zugängen:
+
+\begin{itemize}
+  \item Raum \textbf{B} hat $3$ Zugänge
+  \item Raum \textbf{E} hat $4$ Zugänge
+  \item Raum \textbf{F} hat $3$ Zugänge
+\end{itemize}
+
+{\centering%
+\begingroup\def\svgwidth{356.4px}\input{\taskGraphicsFolder/graphics/2026-MX-03-explanation-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+Raum \textbf{A} hat $2$ Zugänge.  Ani könnte also durch Raum A gehen.  Aber von dort aus kommt sie nicht weiter, weil der einzige nächste Raum \textbf{E} $4$ Zugänge hat.
+
+Die Räume \textbf{C}, \textbf{D} und \textbf{G} haben jeweils $2$ Zugänge. Der Weg durch die Räume \textbf{C}, \textbf{D} und \textbf{G} ist der einzige Weg, den Ani zur Königin gehen kann. Alle anderen Wege zur Königin führen durch mindestens einen Raum mit mehr als $2$ Zugängen.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Die Räume im Ameisenbau sind durch die Gänge miteinander verbunden.  So bilden Räume und Gänge zusammen ein Netzwerk.  Es gibt viele Beispiele für Netzwerke:  Computer, die miteinander über das Internet verbunden sind (mit oder ohne Kabel); Orte und Strassen, die die Orte verbinden; Menschen, die durch Freundschaften miteinander verbunden sind; usw.
+
+Viele Computerprogramme arbeiten mit Netzwerken. Ein gutes Beispiel sind Routenplaner, die mit grossen Netzen aus Strassen und anderen Verkehrswegen arbeiten.  Für die Darstellung von Netzwerken verwendet die Informatik meist \emph{Graphen}, die aus \emph{Kanten} (für die Verbindungen) und \emph{Knoten} (für die Dinge, die miteinander verbunden werden sollen) bestehen.
+
+\begin{BrochureNoBreak}
+Die Räume und Gänge im Ameisenbau kann man auch als Graph darstellen. Die Knoten (als Kreise gezeichnet) sind die Räume, plus Eingang S, und die Kanten (Linien) sind die Gänge:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{204.9px}\input{\taskGraphicsFolder/graphics/2026-MX-03-informatics-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Die Informatik kennt viele unterschiedliche Algorithmen, um Graphen und ihre Eigenschaften zu untersuchen. Im Ameisenbau-Graph haben wir den \emph{Knotengrad} untersucht, das ist die Anzahl der mit einem Knoten verbundenen Kanten.
+
+In dieser Biberaufgabe sucht die scheue Ameise Ani einen Weg von S nach Z, der nur über Knoten mit Grad $2$ geht.  Auch in Computernetzwerken suchen \enquote{scheue}, also sensible Daten, Wege über Knoten mit geringem Vernetzungsgrad.   Denn Daten-Angreifer bevorzugen stark vernetzte und deshalb viel besuchte Knoten (sogenannte \emph{Hubs}), um dort möglichst viele Daten abfangen zu können.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Graphentheorie: \href{https://de.wikipedia.org/wiki/Graphentheorie}{\BrochureUrlText{https://de.wikipedia.org/wiki/Graphentheorie}}
+  \item Grad von Knoten: \href{https://de.wikipedia.org/wiki/Grad_(Graphentheorie)}{\BrochureUrlText{https://de.wikipedia.org/wiki/Grad\_(Graphentheorie)}}
+  \item Routing: \href{https://ausbildung-in-der-it.de/lexikon/routing}{\BrochureUrlText{https://ausbildung-in-der-it.de/lexikon/routing}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={UrenaMario}, name={Mario Urena}, email={mario.urena@secureit.com.mx}, country=mx}
+\BrochureAddTaskAuthor{key={CepedaMaria}, name={Maria Cepeda}, email={marimar@aurovirtual.com}, country=mx}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+
+\newpage}{}

@@ -1,0 +1,138 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{4}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Versteckspiel}
+\renewcommand{\taskCountry}{US}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Ben versteckt sich in einer von vier nummerierten Kisten, z.B. in Kiste $2$.
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-US-03b_example_svg-tex.pdf_tex}\endgroup\par}
+
+Seine Freundin Anja will ihn finden und schaut jeweils in genau einer Kiste nach. Findet sie Ben dort nicht, bewegt sich Ben unbemerkt in eine benachbarte Kiste (eine Kiste nach links oder rechts), bevor Anja erneut in einer Kiste nachschaut.
+
+Anja überlegt: Wenn sie in der richtigen Reihenfolge in die Kisten schaut, muss sie höchstens 4-mal nachschauen, um Ben auf jeden Fall zu finden, egal wie er sich bewegt.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Gib eine solche Reihenfolge an!
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-US-03b-interactive_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+Die Kisten können in die einzelnen Felder gezogen werden. Die Kisten können mehrfach verwendet werden. Man kann eine Kiste in ein anderes Feld schieben, dadurch werden die Kisten getauscht.
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Um Ben auf jeden Fall mit 4-mal Nachschauen zu finden, muss Anja in einer dieser beiden Reihenfolgen in die Kisten schauen:
+
+{\centering%
+\raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup}  oder  \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup}\par}
+
+Wir zeigen, dass diese Antworten richtig sind. Dabei bezeichnen wir Bens Bewegungen als \emph{Zug} in diesem Versteckspiel.
+
+Am Anfang kann Ben seine \enquote{Start-Kiste} frei wählen.  Danach hat Ben, wenn er
+
+\begin{itemize}
+  \item in Kiste $2$ oder $3$ sitzt, jeweils zwei Möglichkeiten für den nächsten Zug: entweder geht er nach links oder nach rechts;
+  \item in Kiste $1$ oder $4$ sitzt, jeweils eine Möglichkeit für den nächsten Zug: er geht nach rechts (von Kiste $1$ aus) bzw. nach links (von Kiste $4$ aus).
+\end{itemize}
+
+\begin{BrochureNoBreak}
+Ben macht seinen Zug, nachdem Anja in einer Kiste nachgeschaut und ihn nicht gefunden hat.  Wenn Anja ihn mit (höchstens) 4-mal Nachschauen finden soll, kann er bis dahin höchstens drei Züge machen.  Deshalb schauen wir uns alle möglichen Folgen von drei Zügen an, und zwar von jeder möglichen Start-Kiste (1$-4$) aus:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation01_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Was passiert, wenn Anja in der Reihenfolge \textbf{2-3-3-2} in die Kisten schaut?  Zuerst schaut Anja in Kiste $2$.  Wenn sie Ben dort findet, ist Kiste $2$ seine Start-Kiste, und er kann die von dort ausgehenden Züge nicht mehr machen.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation02_svg-tex.pdf_tex}\endgroup\par}
+
+Dann schaut Anja in Kiste $3$.  Wenn sie Ben dort findet, ist das seine zweite Kiste. Auf der zweiten Ebene der Zugfolgen kommt Kiste $3$ noch ganz rechts vor. Die von dort ausgehenden Züge kann Ben nun nicht mehr machen, und wir brauchen sie nicht weiter zu betrachten.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation03_svg-tex.pdf_tex}\endgroup\par}
+
+Als Drittes schaut Anja wieder in Kiste $3$.  Diese kommt in den Zugfolgen noch an zwei Stellen auf der dritten Ebene vor.  Die von dort ausgehenden Züge kann Ben nun nicht mehr machen.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation04_svg-tex.pdf_tex}\endgroup\par}
+
+Auf der vierten Ebene der Zugfolgen kommt jetzt nur noch Kiste $2$ vor.  Also kann nur Kiste $2$ Bens vierte Kiste sein, falls Anja ihn bis dahin noch nicht gefunden hat.  Wenn Anja jetzt in Kiste $2$ schaut, muss Ben in dieser Kiste sein.
+
+Für die Antwort \textbf{3–2–2–3} gilt die gleiche Begründung spiegelbildlich, denn sowohl die Zugfolgen von den Start-Kisten $1$ und $4$ aus als auch die von $2$ und $3$ aus sind spiegelbildlich zueinander.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+In der Informatik werden mögliche Abläufe, von einem oder mehreren Startpunkten aus, oft als Zustandsgraphen oder Bäume dargestellt.  Das sind Datenstrukturen, die zum einen aus Knoten und zum anderen aus Kanten zwischen jeweils zwei Knoten bestehen.  Jeder Knoten steht für einen möglichen Zustand.  Jede Kante steht für einen möglichen nächsten Schritt von einem zu einem nächsten Zustand und hat deshalb eine Richtung.
+
+Solche Darstellungen möglicher Abläufe kann man u.a. dann verwenden, wenn es zwei Akteure gibt, die gegensätzliche Ziele verfolgen, wie in dieser Biberaufgabe:  Ben will sich vor Anja verstecken, Anja will Ben finden.  Mit Hilfe der Graphen für die Zugfolgen konnten wir aus Sicht von Akteur Anja systematisch alle Möglichkeiten des Verhaltens ihres \enquote{Gegners} Ben untersuchen und so eine Strategie finden, die für Anja garantiert zum Erfolg führt. Solche Vorgehensweisen finden unter anderem in der \emph{Spieltheorie}, bei der Planung von Algorithmen und in der Robotik Verwendung.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Binärbaum: \href{https://de.wikipedia.org/wiki/Bin\%C3\%A4rbaum}{\BrochureUrlText{https://de.wikipedia.org/wiki/Binärbaum}}
+  \item Spieltheorie: \href{https://de.wikipedia.org/wiki/Spieltheorie}{\BrochureUrlText{https://de.wikipedia.org/wiki/Spieltheorie}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={SchrijversEljakim}, name={Eljakim Schrijvers}, email={eljakim@gmail.com}, country=us}
+\BrochureAddTaskAuthor{key={OostendorpJustina}, name={Justina Oostendorp}, email={justina@cuttle.org}, country=us}
+\BrochureAddTaskAuthor{key={StijfAlieke}, name={Alieke Stijf}, email={alieke_stijf@hotmail.com}, country=nl}
+\BrochureAddTaskAuthor{key={WillekesKyra}, name={Kyra Willekes}, email={kwillekes@eljakim.nl}, country=us}
+\BrochureAddTaskAuthor{key={RepettoLorenzo}, name={Lorenzo Repetto}, email={lorenzo.repetto@calvino.edu.it}, country=it}
+\BrochureAddTaskAuthor{key={PalopBelen}, name={Belén Palop}, email={b.palop@ucm.es}, country=es}
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+
+\newpage}{}

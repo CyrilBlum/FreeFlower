@@ -1,0 +1,122 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{2}
+\setcounter{taskAgeDifficulty5to6}{1}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Gli adesivi di Amelia}
+\renewcommand{\taskCountry}{EC}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{BrochureNoBreak}
+Ad Amelia piace mettere gli adesivi in fila seguendo sempre queste regole:
+
+\nopagebreak
+
+All’inizio posiziona due o tre adesivi con animali.
+Dopodiché aggiunge altri adesivi in base a queste condizioni:
+\end{BrochureNoBreak}
+
+\begin{itemize}
+  \item Se gli adesivi con animali sono due, subito dopo viene inserita una stella \raisebox{\dimexpr -0.5ex -2ex \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-EC-01-star_svg-tex.pdf_tex}\endgroup}, \\
+se sono tre, viene inserito un sole \raisebox{\dimexpr -0.5ex -2.2ex \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-EC-01-sun_svg-tex.pdf_tex}\endgroup}.
+  \item Se gli adesivi con animali sono tutti diversi, alla fine viene inserito anche un cuore \raisebox{\dimexpr -0.5ex -2ex \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-EC-01-heart_svg-tex.pdf_tex}\endgroup}.
+\end{itemize}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Solo una di queste sequenze di adesivi è stata creata da Amelia, quale?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{tblr}{ @{} Q[l,m] Q[l,m] @{} }
+  {A)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerA_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {B)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerB_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {C)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerC_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {D)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerD_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La risposta corretta è B.
+
+La sequenza della risposta B contiene tre adesivi con animali, seguiti da un sole: corrisponde esattamente al modo in cui agisce Amelia. Inoltre, poiché i tre adesivi con animali non sono tutti diversi, non è presente alcun cuore alla fine, rispettando perfettamente la regola.
+
+Le altre sequenze non possono essere state create da Amelia per i seguenti motivi:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{187.6px}\input{\taskGraphicsFolder/graphics/2026-EC-01-explanationA_svg-tex.pdf_tex}\endgroup}} & {La sequenza della risposta A presenta due adesivi con animali seguiti da una stella, come previsto. Tuttavia, poiché i due adesivi con animali sono diversi tra loro, Amelia avrebbe dovuto aggiungere un cuore alla fine, che qui invece manca.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{186.9px}\input{\taskGraphicsFolder/graphics/2026-EC-01-explanationC_svg-tex.pdf_tex}\endgroup}} & \SetCell{f}{La fila della risposta C ha due adesivi con animali. Amelia metterebbe in seguito una stella, ma qui c’è un sole. Il cuore però è giusto: Amelia lo metterebbe, perché i due adesivi con animali sono diversi.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{186.2px}\input{\taskGraphicsFolder/graphics/2026-EC-01-explanationD_svg-tex.pdf_tex}\endgroup}} & {La fila della risposta D ha tre adesivi con animali. Amelia metterebbe un sole, ma qui manca. Anche in questa fila il cuore è giusto: Amelia lo metterebbe, perché i tre adesivi con animali sono tutti diversi.}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+\begin{BrochureNoBreak}
+Amelia aggiunge gli adesivi supplementari seguendo una regola fissa, il che ci permette di stabilire quali sequenze siano opera sua. I codici a barre funzionano in modo analogo alla fila di adesivi di questo problema. Li troviamo comunemente sulle confezioni dei prodotti, come nell’immagine qui sotto:
+
+\nopagebreak
+
+{\centering%
+\includegraphics[width=144.3px]{\taskGraphicsFolder/graphics/2026-EC-01-Beispiel-EAN_auf_einer_Teepackung.jpg}\par}
+\end{BrochureNoBreak}
+
+Il codice a barre scansionato alla cassa del negozio corrisponde al numero a $13$ cifre stampato sotto di esso. In origine, tuttavia, il codice identificativo del prodotto è composto da sole $12$ cifre: la $13$ª cifra (quella finale) viene calcolata a partire dalle precedenti applicando una regola matematica fissa. Durante la lettura, il lettore di cassa ripete il calcolo per verificare l’assenza di errori (dovuti, ad esempio, a etichette danneggiate o sporche). Per questo motivo, l’ultima cifra prende il nome di \emph{cifra di controllo}.
+Le cifre di controllo sono impiegate in moltissimi altri codici e codifiche numeriche, come nei codici ISBN dei libri o nei codici IBAN per i conti bancari. Quando i dati vengono elaborati automaticamente dai sistemi informatici, risulta fondamentale rilevare tempestivamente eventuali errori di lettura o trasmissione per evitare inconvenienti spiacevoli: ad esempio, per evitare di pagare una grande confezione di cioccolatini al prezzo di una bottiglietta d’acqua a causa di una scansione errata!
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Cifra di controllo: \href{https://it.wikipedia.org/wiki/Numero_di_controllo}{\BrochureUrlText{https://it.wikipedia.org/wiki/Numero\_di\_controllo}}
+  \item Codice EAN: \href{https://it.wikipedia.org/wiki/European_Article_Number}{\BrochureUrlText{https://it.wikipedia.org/wiki/European\_Article\_Number}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={PaladinesOmar}, name={Omar Paladines}, email={omarpaladines1995@gmail.com}, country=ec}
+\BrochureAddTaskAuthor{key={SuarezPedro}, name={Pedro Suarez}, email={pedroasuarez2001@gmail.com}, country=ec}
+\BrochureAddTaskAuthor{key={ParryAlex}, name={Alex Parry}, email={alex.parry@rasbperrypi.org}, country=uk}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

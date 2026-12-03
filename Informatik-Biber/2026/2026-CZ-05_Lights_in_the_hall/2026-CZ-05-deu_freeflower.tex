@@ -1,0 +1,147 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{2}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Kran}
+\renewcommand{\taskCountry}{CZ}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Ein Lastenkran hat zwei Tasten, eine für \enquote{auf} \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} und eine für \enquote{ab} \raisebox{\dimexpr -0.5ex -2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup}.
+
+Wenn man \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} drückt, fährt die Last ganz nach oben.
+
+Wenn man \raisebox{\dimexpr -0.5ex -2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup} drückt, fährt sie ganz nach unten.
+
+{\centering%
+\begingroup\def\svgwidth{262.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_crane_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+Am Anfang ist die Last ganz unten. Dann werden die Tasten in dieser Reihenfolge gedrückt:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{363.7px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_sequence_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Wie oft fährt die Last ganz nach oben?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{enumerate}[A)]
+  \item 4-mal
+  \item 5-mal
+  \item 8-mal
+  \item 10-mal
+\end{enumerate}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Antwort B ist richtig.
+
+Die Last fährt nur dann ganz nach oben, wenn sie ganz unten ist und dann \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} gedrückt wird.
+
+Das ist 1-mal ganz am Anfang so.
+
+\begin{BrochureNoBreak}
+Ausserdem ist das noch 4-mal so, nämlich wenn die Last mit \raisebox{\dimexpr -0.5ex -2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup} nach ganz unten fährt und direkt danach mit \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} wieder ganz nach oben:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{363.7px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_explanation_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Wenn die Last durch \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} schon oben ist und dann wieder \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} gedrückt wird, passiert hingegen nichts.
+Insgesamt fährt die Last also 5-mal ganz nach oben, wie in Antwort B.
+
+Antwort A: Wenn du \enquote{4-mal} ausgewählt hast, dann hast du vielleicht die Aufwärtsfahrt am Anfang nicht mitgezählt.
+
+Antwort C: Wenn du \enquote{8-mal} ausgewählt hast, dann hast du vielleicht angenommen, dass die Last bei \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} immer ganz noch oben fährt.
+
+Antwort D: Wenn du \enquote{10-mal} ausgewählt hast, dann hast du vielleicht die Fahrten ganz nach unten mitgezählt.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Mit den zwei Tasten kannst du dem Kran zwei verschiedene Befehle geben, nämlich \enquote{Fahre die Last nach ganz oben!} und \enquote{Fahre die Last ganz nach unten!}.  Wir haben aber oben schon gesehen, dass nicht jeder Befehl eine Wirkung hat.  Die Wirkung der Befehle hängt nämlich davon ab, in welchem \emph{Zustand} die Last ist: unten oder oben.  Diese Tabelle zeigt die Wirkung der Befehle abhängig vom Zustand.
+
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[l,m] Q[l,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0},f}{Befehl} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Zustand: Last unten \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_statedown_svg-tex.pdf_tex}\endgroup}} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Zustand: Last oben \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_stateup_svg-tex.pdf_tex}\endgroup}} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup}}} & {Last fährt nach oben.} & {Es passiert nichts.} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup}}} & {Es passiert nichts.} & {Last fährt nach unten.}
+\end{tblr}
+
+\par}
+
+In der Informatik wird die Funktion von Maschinen wie dem Kran in dieser Biberaufgabe häufig mit Hilfe von Zuständen beschrieben.  Dabei werden nicht nur Tabellen, sondern gerne auch Diagramme, also Zeichnungen benutzt.  Ein Zustand wird dann als Kreis dargestellt, und Pfeile zeigen die Wirkung der Befehle in den verschiedenen Zuständen.
+
+\begin{BrochureNoBreak}
+Das Zustandsdiagramm des Krans sieht so aus:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{247.5px}\input{\taskGraphicsFolder/graphics/2026-CZ-05-diI_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item \emph{Befehlssequenz:} \href{https://de.wikipedia.org/wiki/Kontrollstruktur}{\BrochureUrlText{https://de.wikipedia.org/wiki/Kontrollstruktur}}
+  \item \emph{Endlicher Automat, Zustandsautomat:} \href{https://de.wikipedia.org/wiki/Endlicher_Automat}{\BrochureUrlText{https://de.wikipedia.org/wiki/Endlicher\_Automat}}
+  \item \emph{Endlicher Automat:} \href{https://informatik.mygymer.ch/ef2023/02-automaten/01-automaten.html}{\BrochureUrlText{https://informatik.mygymer.ch/ef2023/02-automaten/01-automaten.html}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={VanicekJiri}, name={Jiří Vaníček}, email={vanicek@jcu.cz}, country=cz}
+\BrochureAddTaskAuthor{key={PalopBelen}, name={Belén Palop}, email={b.palop@ucm.es}, country=es}
+\BrochureAddTaskAuthor{key={DagieneValentina}, name={Valentina Dagienė}, email={valentina.dagiene@mif.vu.lt}, country=lt}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwenjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+
+\newpage}{}

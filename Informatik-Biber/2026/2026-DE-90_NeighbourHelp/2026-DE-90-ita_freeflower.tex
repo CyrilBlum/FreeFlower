@@ -1,0 +1,156 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{4}
+\setcounter{taskAgeDifficulty11to13}{4}
+\renewcommand{\taskTitle}{Un aiuto dai vicini}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+La castora Belinda ha urgente bisogno di tronchi. Ogni giorno un vicino diverso lascia un tronco davanti alla propria tana. Belinda vuole raccogliere il tronco ogni giorno con le stesse istruzioni di percorso. Dopo aver raccolto il tronco, non vuole più passare dai vicini successivi. Riesci ad aiutare Belinda a trovare queste istruzioni di percorso?
+
+Puoi usare le seguenti istruzioni:
+
+\begin{tblr}{colspec={ @{} Q[l,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Istruzione} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Spiegazione} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_move-compatible_svg-tex.pdf_tex}\endgroup}} & {Belinda si sposta in avanti di una sola casella, nella direzione in cui guarda. Se Belinda arriva su una casella con un tronco, lo raccoglie automaticamente.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_turn-compatible_svg-tex.pdf_tex}\endgroup}} & {Belinda ruota sul posto verso destra / sinistra.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_repeat-compatible_svg-tex.pdf_tex}\endgroup}} & {Se trascini delle istruzioni dentro il blocco, queste vengono ripetute (\BrochureInlineCode{repeat} = ripeti).} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_repeat_condition-compatible_svg-tex.pdf_tex}\endgroup}} & {Clicca sul campo chiaro e scegli quante volte ripetere le istruzioni. \vspace{\BrochureParSkip}\\ Con \BrochureInlineCode{until} puoi scegliere tra:\begin{itemize}
+  \item \BrochureInlineCode{lodgeFront} (finché Belinda non si trova direttamente davanti a una tana di castori),
+  \item \BrochureInlineCode{foundLog} (finché Belinda non ha raccolto il tronco).
+\end{itemize}
+
+In tal caso, il cicolo termina dopo l’ultima istruzione contenute nel blocco \BrochureInlineCode{repeat}.
+Se non scegli niente, le istruzioni vengono ripetute \emph{all’infinito}.}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+\begin{wrapfigure}{r}{1.5cm}\vspace{-1.5em}\qrcode[height=1.5cm,level=L]{https://wettbewerb.informatik-biber.ch/?action=question_standalone&que_id=4561&t=e704ac90b39c812a}\end{wrapfigure}
+
+Scrivi delle istruzioni di percorso con cui Belinda raccoglie il tronco in tutti e tre i giorni. Appena ha raccolto il tronco, Belinda non deve più proseguire verso i vicini successivi.
+
+
+
+\wrapfill
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-90_1_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-90_2_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-90_3_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {\emph{Giorno 1}} & {\emph{Giorno 2}} & {\emph{Giorno 3}}
+\end{tblr}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Una soluzione corretta è la seguente:
+
+\input{\taskFolder/\taskBrochureFile_verbatim0.tex}
+
+Per arrivare al tronco in tutti i giorni, bisogna prima di tutto capire che il percorso può essere descritto con uno schema che si ripete:
+
+\input{\taskFolder/\taskBrochureFile_verbatim1.tex}
+
+Per arrivare il terzo giorno fino al vicino con il tronco, si scrivono le istruzioni dello schema tre volte di seguito. In questo modo Belinda raccoglie il tronco anche il primo e il secondo giorno. Le istruzioni di percorso sarebbero quindi $27$ in tutto. Per accorciarle, si possono anche far ripetere le istruzioni dello schema. Per farlo, si mettono in un blocco \BrochureInlineCode{repeat} e si scelgono \BrochureInlineCode{3} ripetizioni:
+
+\input{\taskFolder/\taskBrochureFile_verbatim2.tex}
+
+Così le istruzioni di percorso non sono più $27$, ma solo dieci.
+
+In realtà abbiamo già trovato delle istruzioni di percorso per Belinda. Però la soluzione con \BrochureInlineCode{repeat} e un numero fisso di ripetizioni non è del tutto soddisfacente. Infatti, se il villaggio dei castori non avesse tre tane, ma per esempio cinque, dovremmo cambiare ogni volta il numero di ripetizioni nelle istruzioni di percorso.
+
+Risolviamo il problema tenendo conto della seconda richiesta di Belinda: dopo aver raccolto un tronco, non vuole più passare dai vicini successivi. Ma è proprio quello che succederebbe se usassimo sempre \BrochureInlineCode{repeat} con un numero fisso di ripetizioni. Il primo giorno Belinda andrebbe comunque dal secondo e dal terzo vicino, anche se ha già raccolto il tronco dal primo vicino. Il secondo giorno succederebbe qualcosa di simile.
+
+Per questo motivo usiamo la condizione until \BrochureInlineCode{foundLog} nel blocco \BrochureInlineCode{repeat} anziché un numero specifico:
+
+\input{\taskFolder/\taskBrochureFile_verbatim3.tex}
+
+Infatti ora le istruzioni dello schema vengono ripetute solo fino a quando Belinda non ha raccolto il tronco. Prima che le istruzioni nel blocco \BrochureInlineCode{repeat} vengano eseguite di nuovo, la condizione \BrochureInlineCode{until foundLog} verifica se è già stato trovato un tronco. Se è così, le istruzioni non vengono ripetute e Belinda non prosegue verso i vicini successivi.
+
+Attenzione: sebbene Belinda raccolga il tronco già dopo il quarto comando \BrochureInlineCode{move} (e quindi la condizione \BrochureInlineCode{foundLog} sia tecnicamente soddisfatta), i tre comandi successivi vengono comunque eseguiti tutti. Infatti, il controllo (ripetuto) tramite la condizione \BrochureInlineCode{foundLog} avviene sempre e solo dopo che tutti i comandi all’interno del blocco \BrochureInlineCode{repeat} sono stati eseguiti completamente. Perciò Belinda non si ferma subito nel punto in cui raccoglie il tronco, ma prosegue fino a raggiungere la sua successiva posizione di partenza (senza però continuare verso il vicino seguente).
+
+\input{\taskFolder/\taskBrochureFile_verbatim4.tex}
+
+\begin{BrochureNoBreak}
+\textbf{Approfondimento:} Abbiamo descritto il percorso con uno schema. Nel blocco \BrochureInlineCode{repeat} lo schema è diviso in due parti:
+
+\nopagebreak
+
+Parte $1$: percorso fino al tronco
+\end{BrochureNoBreak}
+
+\input{\taskFolder/\taskBrochureFile_verbatim5.tex}
+
+Parte $2$: percorso fino alla nuova posizione di partenza
+
+\input{\taskFolder/\taskBrochureFile_verbatim6.tex}
+
+Se dividi il tuo schema in queste due parti, Belinda può seguire un percorso qualsiasi fino al tronco \textbf{e} un percorso qualsiasi fino alla posizione finale (posizione $1$ per il primo tronco, posizione $2$ per il secondo tronco). Belinda raccoglie comunque sempre tutti i tronchi e non prosegue mai fino al vicino successivo.
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_pattern_svg-tex.pdf_tex}\endgroup\par}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Un’\emph{invariante} (in questo caso: \emph{invariante di ciclo}) è una proprietà che vale prima e dopo ogni ripetizione di un ciclo. Aiuta a descrivere lo stato di un sistema e a verificare che un procedimento sia corretto. Le invarianti si usano molto spesso nei cicli, per mostrare che certe condizioni restano vere a ogni ripetizione del ciclo. Nel nostro esempio dobbiamo orientare la nostra castora in modo che la posizione di partenza (prima della ripetizione del ciclo) e la posizione finale (dopo la ripetizione del ciclo) siano identiche. La posizione di partenza/finale è definita dalla direzione in cui guarda la castora e dal punto in cui si trova rispetto alla tana di castori successiva.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Invariante di ciclo: \href{https://en.wikipedia.org/wiki/Loop_invariant}{\BrochureUrlText{https://en.wikipedia.org/wiki/Loop\_invariant}}
+  \item Ripetizione (ciclo): \href{https://it.wikipedia.org/wiki/Ciclo_(informatica)}{\BrochureUrlText{https://it.wikipedia.org/wiki/Ciclo\_(informatica)}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={SchmerenbeckDirk}, name={Dirk Schmerenbeck}, email={schmerenbeck@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={HartmannJens}, name={Jens Hartmann}, email={hartmannj@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={PelletJeanPhilippe}, name={Jean-Philippe Pellet}, email={jean-philippe.pellet@hepl.ch}, country=ch}
+\BrochureAddTaskAuthor{key={KinciusVaidotas}, name={Vaidotas Kinčius}, email={vaidotas.kincius@gmail.com}, country=lt}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

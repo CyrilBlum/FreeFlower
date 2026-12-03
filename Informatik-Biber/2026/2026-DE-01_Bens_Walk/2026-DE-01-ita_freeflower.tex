@@ -1,0 +1,148 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{2}
+\setcounter{taskAgeDifficulty7to8}{1}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Passeggiata nel parco}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Nel parco dei castori ci sono diversi luoghi speciali.  Ognuno di questi luoghi ha un contrassegno, fatto con i simboli \BrochureInlineCode{–} e \BrochureInlineCode{|}.
+
+{\centering%
+\begingroup\def\svgwidth{481.3px}\input{\taskGraphicsFolder/graphics/taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+Simon fa una passeggiata nel parco dei castori. Ogni volta che passa davanti a un luogo speciale, annota il relativo contrassegno su un foglio, uno dopo l’altro.  Alla fine ha scritto questi simboli:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{220.8px}\input{\taskGraphicsFolder/graphics/code_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Davanti a quali luoghi è passato Simon, e in quale ordine?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+La risposta corretta è la seguente:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{1\linewidth}\input{\taskGraphicsFolder/graphics/solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+\begin{BrochureNoBreak}
+Questo è ciò che Simon ha annotato durante la sua passeggiata:
+
+\nopagebreak
+
+\BrochureInlineCode{––||––||––––|–|–|–––––}
+\end{BrochureNoBreak}
+
+I contrassegni dei luoghi non hanno tutti lo stesso numero di simboli. Per questo motivo, all’inizio non sappiamo esattamente dove termini un contrassegno e ne inizi uno nuovo nella nota di Simon.
+
+Per trovare la risposta corretta, leggiamo la nota da sinistra a destra, cioè nell’ordine in cui Simon ha scritto i contrassegni. Verifichiamo intanto se uno o più simboli consecutivi corrispondono all’inizio di un contrassegno.
+
+Diversi contrassegni iniziano con il primo simbolo \BrochureInlineCode{–}. Quindi non possiamo ancora dire quale contrassegno Simon ha annotato per primo e, di conseguenza, davanti a quale luogo è passato per primo.
+
+Con i primi due simboli \BrochureInlineCode{––} iniziano esattamente due contrassegni: quello della grotta \BrochureInlineCode{––|} e quello del ponte \BrochureInlineCode{–––}. Anche a questo punto, quindi, non sappiamo ancora quale contrassegno ha annotato per primo e, di conseguenza, davanti a quale luogo è passato per primo.
+
+Con i primi tre simboli \BrochureInlineCode{––|} inizia solo il contrassegno della grotta. Ora sappiamo che Simon è passato per primo davanti alla grotta e ne ha annotato il contrassegno. Sappiamo anche che a questo punto inizia un nuovo contrassegno.
+
+Il simbolo successivo nella nota di Simon è \BrochureInlineCode{|}. Iniziano così solo i contrassegni della statua \BrochureInlineCode{|––|} e della roccia \BrochureInlineCode{|–––}, lunghi entrambi quattro simboli.  I quattro simboli successivi della nota di Simon \BrochureInlineCode{|––|} formano esattamente il contrassegno della statua. La statua è quindi il secondo luogo davanti a cui è passato Simon.
+
+Esaminiamo quindi gli altri simboli passo dopo passo. In questo modo scopriamo che Simon è passato davanti a questi luoghi speciali nel seguente ordine:
+
+\begin{tblr}{ @{} Q[l,m] Q[l,m] Q[l,m] @{} }
+  {$1$.} & {Grotta} & {\BrochureInlineCode{––|}} \\ 
+  {$2$.} & {Statua} & {\BrochureInlineCode{|––|}} \\ 
+  {$3$.} & {Roccia} & {\BrochureInlineCode{|–––}} \\ 
+  {$4$.} & {Fontana} & {\BrochureInlineCode{–|–|}} \\ 
+  {$5$.} & {Gruppo di alberi} & {\BrochureInlineCode{–|––}} \\ 
+  {$6$.} & {Ponte} & {\BrochureInlineCode{–––}}
+\end{tblr}
+
+La nota di Simon contiene anche il contrassegno della cascata \BrochureInlineCode{–||–––}. Tuttavia, non esiste né un singolo contrassegno né una sequenza di contrassegni consecutivi che corrisponda alla prima parte della nota, ovvero \BrochureInlineCode{––||–}. Simon quindi non è passato davanti alla cascata.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Hai appena decodificato una sequenza di parole di codice (i contrassegni dei luoghi speciali) a partire da una codifica continua, senza separatori tra le parole di codice.
+
+In questo esercizio hai scomposto un codice (la nota di Simon) in una sequenza di parole in codice, riuscendo così a decodificarlo e a ricavare l’ordine dei luoghi.
+
+Questa scomposizione (e quindi la decodifica) è stata possibile soprattutto perché il codice utilizzato in questo compito è \emph{privo di prefissi}: nessuna parola di codice è il prefisso di un’altra, ovvero nessuna parola di codice inizia con un’altra.
+
+I \emph{codici privi di prefissi} (noti anche come codici prefisso) rivestono un ruolo fondamentale in informatica, in particolare nella compressione dei dati. La loro proprietà fondamentale garantisce che la decodifica sia univoca: se una sequenza di simboli di codice (che spesso nei sistemi informatici sono bit) viene letta in ordine, i confini tra le parole sono netti. In qualsiasi punto della sequenza risulta chiaro dove termini una parola e dove inizi la successiva, senza necessità di separatori o di anticipare la lettura.
+
+Un esempio noto di come si creano codici privi di prefissi è la \emph{codifica di Huffman}, sviluppata nel $1952$ da David A. Huffman. Questo metodo di compressione estremamente diffuso assegna parole di codice più brevi ai caratteri più frequenti e parole più lunghe a quelli più rari.
+
+Le codifiche di Huffman sono costruite in modo da essere prive di prefissi. In questo modo si garantisce che i dati compressi possano essere decodificati in modo affidabile ed efficiente.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item \emph{Codici privi di prefissi (codici prefissi)}: \href{https://it.wikipedia.org/wiki/Codice_prefisso}{\BrochureUrlText{https://it.wikipedia.org/wiki/Codice\_prefisso}}
+  \item \emph{Compressione dei dati}: \href{https://it.wikipedia.org/wiki/Compressione_dei_dati}{\BrochureUrlText{https://it.wikipedia.org/wiki/Compressione\_dei\_dati}}
+  \item \emph{Codifica di Huffman}: \href{https://it.wikipedia.org/wiki/Codifica_di_Huffman}{\BrochureUrlText{https://it.wikipedia.org/wiki/Codifica\_di\_Huffman}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={SysloMMaciej}, name={Maciej M.~Syslo}, email={syslo@ii.uni.wroc.pl}, country=pl}
+\BrochureAddTaskAuthor{key={YuanYichan}, name={Yichan Yuan}, email={yichan@seedasdan.org}, country=cn}
+\BrochureAddTaskAuthor{key={GudmundsdottirArnheidur}, name={Arnheiður Guðmundsdóttir}, email={arnheidur@sky.is}, country=is}
+\BrochureAddTaskAuthor{key={GeertAagrenDaniel}, name={Daniel Aagrén Geert}, email={danielaageert@gmail.com}, country=dk}
+\BrochureAddTaskAuthor{key={EscherleANora}, name={Nora A.~Escherle}, email={nora.escherle@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

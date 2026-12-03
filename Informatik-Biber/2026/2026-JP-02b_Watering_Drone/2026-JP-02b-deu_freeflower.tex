@@ -1,0 +1,161 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Fehler beim Giessen}
+\renewcommand{\taskCountry}{JP}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Archie hat eine Drohne \raisebox{\dimexpr -0.5ex -0.1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{41.1px}\input{\taskGraphicsFolder/graphics/2026-JP-02-drone_svg-tex.pdf_tex}\endgroup}.
+
+Er will, dass die Drohne über eine Reihe von Blumentöpfen fliegt und alle durstigen Blumen \raisebox{-0.5ex}{\begingroup\def\svgwidth{26px}\input{\taskGraphicsFolder/graphics/2026-JP-02-wilted_svg-tex.pdf_tex}\endgroup} darin giesst.
+
+{\centering%
+\begingroup\def\svgwidth{1\linewidth}\input{\taskGraphicsFolder/graphics/2026-JP-02-example_svg-tex.pdf_tex}\endgroup\par}
+
+Archie hat das folgende Programm für die Drohne geschrieben.
+
+\textbf{Schritt 1}:
+
+\begin{adjustwidth}{1.5em}{0em}
+Starte und fliege zum Topf ganz links.
+\end{adjustwidth}
+
+\textbf{Schritt 2}:
+
+\begin{adjustwidth}{1.5em}{0em}
+Falls im Topf eine durstige Blume ist, giesse sie. \\
+Sonst fliege einen Topf weiter nach rechts.
+\end{adjustwidth}
+
+\textbf{Schritt 3}:
+
+\begin{adjustwidth}{1.5em}{0em}
+Falls im Topf keine Blume ist, lande. \\
+Sonst fliege einen Topf weiter nach rechts und gehe zurück zu Schritt $2$.
+\end{adjustwidth}
+
+Die Drohne führt die Schritte des Programms nacheinander aus, bis sie landet.
+
+Dabei macht die Drohne nicht immer das, was Archie will.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Gib eine Topfreihe an, in der eine durstige Blume \emph{nicht} gegossen wird.
+
+\raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{26.7px}\input{\taskGraphicsFolder/graphics/2026-JP-02-pot_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{26.7px}\input{\taskGraphicsFolder/graphics/2026-JP-02-pot_svg-tex.pdf_tex}\endgroup}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Das ist eine richtige Lösung:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{264.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+\begin{BrochureNoBreak}
+Archies Programm hat ein Problem. Sowohl Schritt $2$ als auch Schritt $3$ führen eine von zwei möglichen Anweisungen aus, abhängig davon, was der Blumentopf unter der Drohne enthält:
+
+\nopagebreak
+
+\textbf{Optionen in Schritt 2:}
+\end{BrochureNoBreak}
+
+\begin{itemize}
+  \item Wenn der Topf eine durstige Blume enthält \ensuremath{\rightarrow} \emph{Blume giessen}
+  \item Wenn der Topf keine durstige Blume enthält \ensuremath{\rightarrow} \emph{einen Topf weiter nach rechts fliegen}
+\end{itemize}
+
+\textbf{Optionen in Schritt 3:}
+
+\begin{itemize}
+  \item Wenn der Topf keine Blume enthält \ensuremath{\rightarrow} \emph{landen}
+  \item Wenn der Topf eine Blume enthält \ensuremath{\rightarrow} \emph{einen Topf weiter nach rechts fliegen}
+\end{itemize}
+
+Das bedeutet: Wenn ein Topf eine durstige Blume enthält, macht die Drohne den \enquote{Giesstest} von Schritt $2$ (und giesst), fliegt in Schritt $3$ zum nächsten Topf nach rechts, wo sie dann wieder Schritt $2$ ausführen kann.  Insgesamt \enquote{springt} die Drohne bezüglich der Ausführung von Schritt $2$ um \emph{einen} Topf nach rechts.  Wenn ein Topf aber eine nicht-durstige Blume enthält (oder leer ist) und der Topf rechts daneben irgendeine Blume enthält, fliegt die Drohne sowohl in Schritt $2$ als auch in Schritt $3$ nach rechts.  Für den so überflogenen Topf wird Schritt $2$ also nicht ausgeführt (und eine durstige Blume darin nicht gegossen), sondern erst wieder für den Topf danach.  In diesem Fall springt die Drohne also um \emph{zwei} Töpfe nach rechts.
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Weil in den Topfreihen leere Töpfe nur am Ende vorkommen, lassen wir leere Töpfe im Weiteren aussen vor und stellen fest:  Eine durstige Blume wird übersprungen und \emph{nicht} gegossen, wenn links neben ihr eine Blume steht, die nicht durstig ist und selbst nicht übersprungen wird.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{117.6px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-jump_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Deshalb kann man auf folgende Weise eine Topfreihe erstellen, in der eine durstige Blume nicht gegossen wird:  Man stellt zunächst links neben die durstige Blume eine nicht-durstige Blume.  Weiter links davon stellt man durstige bzw. nicht-durstige Blumen so, dass die Drohne mit ihren Sprüngen um $1$ oder $2$ die nicht-durstige Blume erreicht.
+
+Am einfachsten geht das, indem man die Blumen \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}\raisebox{-0.5ex}{\begingroup\def\svgwidth{26px}\input{\taskGraphicsFolder/graphics/2026-JP-02-wilted_svg-tex.pdf_tex}\endgroup} direkt an den Anfang der Topfreihe stellt, so wie in der oben angegebenen Topfreihe: Dann wird direkt die zweite Blume in der Reihe nicht gegossen. Aber auch jede andere Topfreihe, die auf diese Weise erstellt wird, ist eine richtige Antwort.  Hier sind zum Beispiel alle drei Möglichkeiten dafür zu sorgen, dass die vierte Blume in der Reihe nicht gegossen wird:
+
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-ex1_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-ex3_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-ex2_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Die Drohne in dieser Biberaufgabe arbeitet einen \emph{Algorithmus} ab. Ein Algorithmus ist eine Folge von Anweisungen, die eine konkrete Aufgabe löst. Informatiksysteme wie Computer, Smartphones oder Drohnen werden durch Algorithmen gesteuert. Diese werden typischerweise von Menschen erfunden und in für Informatiksysteme verständlichen Programmiersprachen beschrieben.  Ein so enstandenes Programm nennt man in der Informatik auch die \emph{Implementierung} des zugrundeliegenden Algorithmus.
+
+Algorithmen oder auch ihre Implementierungen können Fehler enthalten, wenn etwas im Ablauf nicht den Absichten der Entwicklerin oder des Entwicklers entspricht.  Solche Fehler nennt man in der Informatik oft \emph{Bugs}; sie zu finden und zu beheben heisst deshalb \emph{Debugging}.  In dieser Biberaufgabe enthält der Algorithmus selbst einen Fehler, der darin besteht, dass in bestimmten Fällen ein Blumentopf mit einer durstigen Blume nicht gegossen wird.
+
+Entwicklerinnen und Entwickler von Programmen testen diese mit verschiedenen Eingaben, um zu prüfen, ob ein Programm bzw. sein Algorithmus einen Fehler enthält.  Eine solche Eingabe wird dann \emph{Testfall} genannt.  Jede richtige Antwort zu dieser Biberaufgabe ist ein Testfall, der Archies Fehler aufdeckt.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+Algorithm, Debugging, Test Case
+
+\begin{itemize}
+  \item Algorithm: \href{https://de.wikipedia.org/wiki/Algorithmus}{\BrochureUrlText{https://de.wikipedia.org/wiki/Algorithmus}}
+  \item Debugging: \href{https://de.wikipedia.org/wiki/Debuggen}{\BrochureUrlText{https://de.wikipedia.org/wiki/Debuggen}}
+  \item Softwaretest: \href{https://de.wikipedia.org/wiki/Softwaretest}{\BrochureUrlText{https://de.wikipedia.org/wiki/Softwaretest}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={ShimadaItsuki}, name={Itsuki Shimada}, email={a8124104@gsuite.si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={MatsuzawaYoshiaki}, name={Yoshiaki Matsuzawa}, email={matsuzawa@si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+
+\newpage}{}

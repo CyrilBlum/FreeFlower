@@ -1,0 +1,161 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Pièces de monnaie}
+\renewcommand{\taskCountry}{AT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Un jeu comporte:
+
+\begin{itemize}
+  \item $6$ pièces avec les numéros $1$ à $6$ et
+  \item une planche de jeu avec les places $1$ à $6$.
+\end{itemize}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Au début du jeu, les pièces sont placées sur la planche au hasard, par exemple comme ça:} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1A_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Le but du jeu est de mettre chaque pièce à la bonne place – la pièce $1$ à la place $1$, la pièce $2$ à la place $2$, et ainsi de suite – en le moins de tours possible.
+
+Un tour comprend les étapes suivantes:
+
+\begin{tblr}{colspec={ @{} Q[r,h] Q[co=1,j,h] Q[l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Étape} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Exemple} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+  {1} & {En commençant à gauche, prends la première pièce qui n’est pas à la bonne place. Pose-la en dessus de sa place correcte. Une place est libérée.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1B_svg-tex.pdf_tex}\endgroup}} \\ 
+  {2} & {Mets la bonne pièce sur la place libérée (en libérant ainsi une autre place) et répète ceci jusqu’à ce que la place sous la pièce posée en dessus se libère.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1C_svg-tex.pdf_tex}\endgroup}} \\ 
+  {} & {} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1D_svg-tex.pdf_tex}\endgroup}} \\ 
+  {3} & {Mets la pièce du haut sur sa place correcte. Le tour est fini, et toutes les places sont occupées.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02-coins_1E_svg-tex.pdf_tex}\endgroup}} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+\end{tblr}
+
+Le tour suivant commence et les étapes sont répétées jusqu’à ce que toutes les pièces soient à la bonne place.
+
+Le jeu recommence depuis le début. Les pièces sont placées au hasard sur la planche, mais de manière à ce qu’aucune pièce ne soit à la bonne place.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quel est le nombre \textbf{minimal} de tours nécessaires pour que chaque pièce soit à la bonne place? \\
+Et quel est le nombre \textbf{maximal} de tours pour y arriver?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{enumerate}[A)]
+  \item Au minimum $1$ tour, au maximum $3$ tours
+  \item Au minimum $1$ tour, au maximum $6$ tours
+  \item Au minimum $2$ tour, au maximum $3$ tours
+  \item Au minimum $2$ tour, au maximum $6$ tours
+\end{enumerate}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La bonne réponse est A.
+
+On commence par réfléchir au nombre de tours \emph{minimal}  nécessaires à mettre chaque pièce à la bonne place.
+
+\begin{wrapfigure}{L}{147.2px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02_explanation_min_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+Comme aucune pièce n’est à la bonne place au début, on sait qu’un tour au moins est nécessaire. Mais est-ce qu’on peut y arriver en un seul tour?
+
+On peut voir à gauche que c’est en effet possible si chaque pièce est exactement une place à droite de sa place correcte, à part la pièce $6$ qui est tout à gauche sur la place $1$.
+
+\begin{itemize}
+  \item À l’étape $1$ du premier tour, la pièce $6$ est posée au dessus de la place $6$.
+  \item À l’étape $2$, toutes les autres pièces peuvent être déplacées d’une place vers la gauche, à leur place correcte. Cela libère la place $6$.
+  \item À l’étape $3$, la pièce $6$ peut être mise à la place $6$, sa place correcte, libérée à l’étape $2$.
+\end{itemize}
+
+\wrapfill
+Maintenant, réfléchissons au nombre de tours \emph{maximal}.
+
+Dans l’exemple ci-dessus, les six pièces forment un groupe spécial: chaque pièce est posée à une place qui est celle d’une \emph{différente} pièce du groupe.
+
+Les pièces d’un tel groupe forment un \emph{cycle}. Dans l’exemple du haut, le cycle est $6$ \ensuremath{\rightarrow} $1$ (la pièce $6$ est à la place de la pièce $1$) \ensuremath{\rightarrow} $2$ \ensuremath{\rightarrow} $3$ \ensuremath{\rightarrow} $4$ \ensuremath{\rightarrow} $5$ \ensuremath{\rightarrow} $6$.
+
+Dans l’exemple de la donnée de l’exercice, il y a deux cycles: $2$ \ensuremath{\rightarrow} $1$ \ensuremath{\rightarrow} $3$ \ensuremath{\rightarrow} $2$ et $6$ \ensuremath{\rightarrow} $4$ \ensuremath{\rightarrow} $5$ \ensuremath{\rightarrow} $6$.
+
+\clearpage
+\begin{wrapfigure}{L}{147.2px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{147.2px}\input{\taskGraphicsFolder/graphics/2026-AT-02_explanation_max_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+Chaque tour de jeu permet de résoudre un cycle, c’est-à-dire de mettre toutes ses pièces à la bonne place.
+
+Comme un cycle contient au minimum deux pièces, six pièces peuvent former au maximum trois cycles. Dans le pire des cas, il faut donc un maximum de trois tours pour remettre chaque pièce à sa place.
+
+Au peut voir à gauche comment le jeu avec les cycles $2$ \ensuremath{\rightarrow} $1$ \ensuremath{\rightarrow} $2$, $4$ \ensuremath{\rightarrow} $3$ \ensuremath{\rightarrow} $4$ et $6$ \ensuremath{\rightarrow} $5$ \ensuremath{\rightarrow} $6$ est résolu en trois tours.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Dans le jeu de cet exercice du Castor, les pièces de monnaie doivent être \emph{triées}. Trier signifie arranger des données selon des règles fixes. Les programmes informatiques trient très souvent, par exemple des nombres d’après leur valeur, des données d’après leur nom ou d’après leur date de modification. Ces tris sont importants, car l’accès à des données triées est souvent beaucoup plus facile que celui à des données non triées. Dans tous les exemples plus haut, la base du tri est un certain \emph{ordre} qui permet de comparer les objets. Les programmes peuvent ainsi comparer les valeurs de deux objets pour déterminer leur position dans l’ordre donné. Cette forme de tri est appelée \emph{tri par comparaison}.
+
+Dans le jeu de cet exercice, chaque pièce indique elle-même où elle va: sur la place qui porte le même numéro qu’elle. Les pièces, ou les nombres, peuvent ainsi être triés sans qu’aucune comparaison ne soit nécessaire.
+
+Comme le tri est un procédé très fréquent en informatique, c’est important d’avoir des algorithmes de tri utilisant aussi peu de ressources que possible. Par exemple, notre algorithme de tri pour le jeu des pièces de monnaie n’a presque pas besoin de place supplémentaire que celle de toute façon disponible sur la planche de jeu. Il faut juste une place supplémentaire pour la pièce de l’étape $1$; tous les autres déplacements se font directement sur les places disponibles. Les algorithmes utilisant principalement l’espace mémoire des données à trier sont appelés \emph{algorithmes en place}, car ils trient les données à leur place.
+
+En plus du besoin d’espace mémoire, le temps d’exécution d’un algorithme est important en informatique. Ce temps est mesuré par le nombre d’étapes que l’algorithme doit faire en fonction de la taille de l’entrée. Le temps d’exécution de l’algorithme de cet exercice peut être mesuré par le nombre de déplacements des pièces de monnaie: chaque pièce appartient à exactement un cycle, et n’est donc déplacée qu’une seule fois pour atteindre la bonne place. En plus de cela, la première pièce mal placée est déplacée au début de chaque tour.  Le nombre de déplacements pour ${n}$ pièces et ${m}$ tours est donc ${n+m}$, et comme le nombre de tours est au maximum ${m = n/2}$ (le pire cas étant celui avec uniquement des cycles de deux pièces), le nombre maximal de déplacements est ${n + n/2 = (3/2)·n}$. En informatique, un algorithme avec un temps d’execution du même ordre de grandeur que le nombre d’entrées est dit de \emph{complexité linéaire}. Les algorithmes basés sur la comparaison ne peuvent pas être de complexité linéaire, mais peuvent être appliqués dans plus de situations que ceux non basés sur la comparaison.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Algorithme de tri: \href{https://fr.wikipedia.org/wiki/Algorithme_de_tri}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Algorithme\_de\_tri}}
+  \item Algorithme en place: \href{https://fr.wikipedia.org/wiki/Algorithme_en_place}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Algorithme\_en\_place}}
+  \item Complexité des algorithmes: \href{https://fr.wikipedia.org/wiki/Analyse_de_la_complexit\%C3\%A9_des_algorithmes}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Analyse\_de\_la\_complexité\_des\_algorithmes}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={GudmundsdottirArnheidur}, name={Arnheiður Guðmundsdóttir}, email={arnheidur@sky.is}, country=is}
+\BrochureAddTaskAuthor{key={CavalcanteLeonardo}, name={Leonardo Cavalcante}, email={leonardo.cavalcante@upmat.com.br}, country=br}
+\BrochureAddTaskAuthor{key={PlanEmmanuel}, name={Emmanuel Plan}, email={easyplan@gmail.com}, country=ph}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,119 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{2}
+\setcounter{taskAgeDifficulty5to6}{1}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Les autocollants d'Amélie}
+\renewcommand{\taskCountry}{EC}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{BrochureNoBreak}
+Amélie aime coller des autocollants en ligne de la manière suivante:
+
+\nopagebreak
+
+Elle commence par coller $2$ ou $3$ autocollants avec des animaux, et continue la ligne avec d’autres autocollants:
+\end{BrochureNoBreak}
+
+\begin{itemize}
+  \item Si elle a collé $2$ autocollants d’animaux, elle continue avec une étoile \raisebox{\dimexpr -0.5ex -2ex \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-EC-01-star_svg-tex.pdf_tex}\endgroup}, \\
+et si elle a collé $3$ autocollants d’animaux, elle continue avec un soleil \raisebox{\dimexpr -0.5ex -2.2ex \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-EC-01-sun_svg-tex.pdf_tex}\endgroup}.
+  \item Si tous les autocollants d’animaux sont différents, elle ajoute encore un cœur \raisebox{\dimexpr -0.5ex -2ex \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-EC-01-heart_svg-tex.pdf_tex}\endgroup}.
+\end{itemize}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quelle ligne d’autocollants Amélie a-t-elle collée?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{tblr}{ @{} Q[l,m] Q[l,m] @{} }
+  {A)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerA_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {B)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerB_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {C)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerC_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {D)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{189.8px}\input{\taskGraphicsFolder/graphics/2026-EC-01-AnswerD_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La bonne réponse est B.
+
+La ligne de la réponse B commence par $3$ autocollants d’animaux suivis d’un soleil. C’est la manière qu’a Amélie de coller les autocollants. Les autocollants d’animaux ne sont pas \emph{tous} différents, et il n’y a pas de cœur à la fin, ce qui est aussi la manière de faire d’Amélie.
+
+Amélie n’a pas collé les autres lignes d’autocollants:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{187.6px}\input{\taskGraphicsFolder/graphics/2026-EC-01-explanationA_svg-tex.pdf_tex}\endgroup}} & {La ligne de la réponse A commence par $2$ autocollants d’animaux suivis par une étoile – comme Amélie le fait. Mais comme les $2$ autocollants d’animaux sont différents, Amélie aurait encore ajouté un cœur qui manque ici.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{186.9px}\input{\taskGraphicsFolder/graphics/2026-EC-01-explanationC_svg-tex.pdf_tex}\endgroup}} & \SetCell{f}{La ligne de la réponse C a $2$ autocollants d’animaux. Amélie aurait ensuite collé une étoile, mais ici se trouve un soleil. Amélie aurait par contre aussi collé un cœur à la fin comme les $2$ autocollants d’animaux sont différents.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{186.2px}\input{\taskGraphicsFolder/graphics/2026-EC-01-explanationD_svg-tex.pdf_tex}\endgroup}} & {La ligne de la réponse D a $3$ autocollants d’animaux. Amélie aurait ensuite collé un soleil qui manque ici. Dans cette ligne, Amélie aurait aussi collé un cœur comme les $3$ autocollants d’animaux sont différents.}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+\begin{BrochureNoBreak}
+Comme Amélie utilise une règle fixe pour compléter les lignes d’autocollants, nous pouvons savoir quelles lignes elle a collées. Les codes-barres fonctionnent de manière semblable aux lignes d’autocollants d’Amélie. Tu peux trouver des codes-barres sur les emballages de produits, comme sur cette photo:
+
+\nopagebreak
+
+{\centering%
+\includegraphics[width=144.3px]{\taskGraphicsFolder/graphics/2026-EC-01-Beispiel-EAN_auf_einer_Teepackung.jpg}\par}
+\end{BrochureNoBreak}
+
+Le code-barres qui est scanné à la caisse représente le numéro à $13$ chiffres écrit en dessous. Le numéro d’un produit n’est en fait composé que de $12$ chiffres. Le dernier et 13e chiffre est calculé d’après les $12$ autres chiffres en suivant une règle fixe. En lisant le code-barres, la caisse recalcule ce chiffre. Les caisses peuvent anisi vérifier si une erreur a eu lieu, par exemple parce que de la saleté a empêché les lignes du code-barres d’être lues correctement. C’est pour cela que le 13e chiffre est appelé \emph{clé de contrôle}. Beaucoup d’autres numéros contiennent des clés de contrôle, par exemple le numéro ISBN des livres ou les numéros de comptes internationaux (IBAN). Pour le traitement automatique par ordinateur, c’est essentiel que d’éventuelles erreurs dans de tels numéros, codes-barres ou autres codes, puissent être détectées pour éviter les problèmes: par exemple, si l’on achète une petite bouteille d’eau au supermarché, on ne veut pas devoir payer le prix d’une grosse boîte de chocolats.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Clé de contrôle: \href{https://fr.wikipedia.org/wiki/Cl\%C3\%A9_de_contr\%C3\%B4le}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Clé\_de\_contrôle}}
+  \item Code-barres EAN: \href{https://fr.wikipedia.org/wiki/Code-barres_EAN}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Code-barres\_EAN}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={PaladinesOmar}, name={Omar Paladines}, email={omarpaladines1995@gmail.com}, country=ec}
+\BrochureAddTaskAuthor{key={SuarezPedro}, name={Pedro Suarez}, email={pedroasuarez2001@gmail.com}, country=ec}
+\BrochureAddTaskAuthor{key={ParryAlex}, name={Alex Parry}, email={alex.parry@rasbperrypi.org}, country=uk}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,124 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{1}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{La formica timida}
+\renewcommand{\taskCountry}{MX}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Un formicaio è composto da diverse stanze collegate tra loro da gallerie, in modo tale che ciascuna stanza abbia almeno due entrate.
+
+{\centering%
+\begingroup\def\svgwidth{356.4px}\input{\taskGraphicsFolder/graphics/2026-MX-03-question_svg-tex.pdf_tex}\endgroup\par}
+
+Ani, la formica timida \raisebox{\dimexpr -0.5ex -0.8ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{44px}\input{\taskGraphicsFolder/graphics/2026-MX-03-ani_svg-tex.pdf_tex}\endgroup}, vuole raggiungere la regina \raisebox{-0.5ex}{\begingroup\def\svgwidth{39px}\input{\taskGraphicsFolder/graphics/2026-MX-03-queen_svg-tex.pdf_tex}\endgroup}, ma può passare esclusivamente attraverso stanze dotate esattamente di due entrate.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Per quali stanze passa Ani per andare dalla regina?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+La risposta corretta è la seguente:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{356.4px}\input{\taskGraphicsFolder/graphics/2026-MX-03-solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Per prima cosa, contiamo le entrate di ciascuna stanza. Ani eviterà le seguenti stanze, poiché presentano più di due entrate:
+
+\begin{itemize}
+  \item La stanza \textbf{B} ha $3$ entrate
+  \item La stanza \textbf{E} ha $4$ entrate
+  \item La stanza \textbf{F} ha $3$ entrate
+\end{itemize}
+
+{\centering%
+\begingroup\def\svgwidth{356.4px}\input{\taskGraphicsFolder/graphics/2026-MX-03-explanation-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+La stanza \textbf{A} ha due entrate, quindi Ani potrebbe in teoria transitarvi; tuttavia, da lì non avrebbe modo di proseguire, poiché l’unica stanza successiva, la \textbf{E}, ha quattro entrate.
+
+Le stanze \textbf{C}, \textbf{D} e \textbf{G} dispongono tutte di due entrate. Il tragitto che attraversa le stanze \textbf{C}, \textbf{D} e \textbf{G} è l’unico percorso percorribile da Ani per raggiungere la regina, poiché ogni altra via obbliga a transitare attraverso almeno una stanza con più di due entrate.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Le stanze e le gallerie del formicaio costituiscono nel loro insieme una rete. Esistono innumerevoli esempi di reti nella vita di tutti i giorni: computer connessi a Internet, località collegate da una rete stradale, persone legate da rapporti di amicizia, e così via.
+
+Molti software gestiscono e analizzano le reti (si pensi ai sistemi di navigazione satellitare che elaborano vaste reti stradali). Per rappresentare le reti in modo formale, l’informatica si affida ai \emph{grafi}, strutture costituite da \emph{archi} (che rappresentano i collegamenti) e da \emph{nodi} (che rappresentano gli elementi connessi).
+
+\begin{BrochureNoBreak}
+Anche le stanze e le gallerie del formicaio si possono rappresentare come un grafo. I nodi (disegnati come cerchi) sono le stanze, più l’ingresso S, e gli archi (linee) sono le gallerie:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{204.9px}\input{\taskGraphicsFolder/graphics/2026-MX-03-informatics-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+In informatica esistono svariati algoritmi per studiare i grafi e le loro proprietà. In questo problema abbiamo analizzato il \emph{grado di un nodo}, ovvero il numero di archi ad esso incidenti.
+
+La formica Ani ricerca un percorso dall’ingresso S all’uscita Z transitando esclusivamente per nodi di grado $2$. Lo stesso principio si applica in ambito informatico alla protezione dei dati sensibili (\enquote{timidi}), che privilegiano rotte sicure attraverso nodi scarsamente interconnessi: i malintenzionati preferiscono infatti monitorare i nodi altamente connessi e trafficati (i cosiddetti \emph{hub}) per intercettare la maggiore quantità possibile di informazioni.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Teoria dei grafi: \href{https://it.wikipedia.org/wiki/Teoria_dei_grafi}{\BrochureUrlText{https://it.wikipedia.org/wiki/Teoria\_dei\_grafi}}
+  \item Grado di un nodo: \href{https://en.wikipedia.org/wiki/Degree_(graph_theory)}{\BrochureUrlText{https://en.wikipedia.org/wiki/Degree\_(graph\_theory)}}
+  \item Instradamento (routing): \href{https://it.wikipedia.org/wiki/Instradamento}{\BrochureUrlText{https://it.wikipedia.org/wiki/Instradamento}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={UrenaMario}, name={Mario Urena}, email={mario.urena@secureit.com.mx}, country=mx}
+\BrochureAddTaskAuthor{key={CepedaMaria}, name={Maria Cepeda}, email={marimar@aurovirtual.com}, country=mx}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

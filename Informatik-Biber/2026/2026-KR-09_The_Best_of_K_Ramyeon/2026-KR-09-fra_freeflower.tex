@@ -1,0 +1,103 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{2}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Le meilleur ramyeon}
+\renewcommand{\taskCountry}{KR}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{tblr}{colspec={ @{} Q[co=1,j,h] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Le chef Dong tient un restaurant spécialisé dans le ramyeon, une soupe de nouilles coréenne. Pour obtenir le meilleur ramyeon possible, il essaie de changer différents paramètres dans sa recette: la température de l’eau, le temps de cuisson, ainsi que les quantités d’œufs, d’oignons et d’ail.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-KR-09-ramyeon_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Chaque fois que Dong teste une nouvelle version de sa recette, ses clients habituels l’évaluent sur une échelle de $0$ à $100$, $100$ étant la meilleure note. Dong sait que chaque paramètre possède une seule valeur optimale, qui ne change pas en fonction de la valeur des autres paramètres. Il sait aussi que plus un réglage s’éloigne de sa valeur optimale, moins bonne sera la note. Il a déjà testé plusieurs recettes et noté les résultats dans un tableau.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+\begin{wrapfigure}{r}{1.5cm}\vspace{-1.5em}\qrcode[height=1.5cm,level=L]{https://wettbewerb.informatik-biber.ch/?action=question_standalone&que_id=4515&t=3c6a5f5633c37cc0}\end{wrapfigure}
+
+Scanne le code QR pour accéder à une version interactive de cet exercice.
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La note maximale de $100$ est obtenue avec de l’eau à $100$~°C, $1$ œuf, $20$ g d’oignons verts, $1$ cuillère à café d’ail et $270$ secondes de cuisson.
+
+On sait que chaque paramètre possède une valeur optimale, qui est indépendante des autres paramètres. Nous pouvons utiliser cela pour trouver la valeur optimale de chaque paramètre un par un. Les tests déjà effectués nous montrent comment faire pour certains paramètres.
+
+Par exemple, les recettes $1$ à $3$ permettent de trouver la température optimale de l’eau. Parmi les trois températures testées, $100$~°C donne la meilleure note. Lorsque la température baisse, la note diminue: elle est plus faible à $90$~°C et encore plus faible à $80$~°C. Puisque nous savons que la note diminue à mesure que la température s’éloigne de sa valeur optimale, nous pouvons en déduire que des températures encore plus basses donneraient des notes encore moins bonnes. En plus, la température de l’eau ne peut pas dépasser $100$~°C – il est donc impossible d’augmenter la température pour obtenir une meilleure note. Nous avons donc trouvé la valeur optimale pour la température de l’eau: $100$~°C. Nous la gardons fixe pour les tests suivants.
+
+Les recettes $3$ à $7$ permettent de trouver la quantité optimale d’oignons verts. La note augmente lorsque la quantité passe de $10$ g à $15$ g, puis à $20$ g, mais elle diminue lorsqu’on augmente encore la quantité à $25$ g. La quantité optimale est donc de $20$ g.
+
+On peut procéder de la même manière pour trouver les meilleures valeurs des autres réglages, en effectuant des tests supplémentaires. Pour les œufs, la note diminue aussi bien lorsqu’on utilise moins d’un œuf que lorsqu’on en utilise davantage. La quantité optimale est donc $1$ œuf. La quantité optimale d’ail est de $1$ cuillère à café, et le temps de cuisson optimal est de $270$ secondes.
+
+En réglant chaque paramètre sur sa valeur optimale, on obtient une note parfaite de $100$.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Dans cet exercice du Castor, il faut choisir les paramètres d’une recette pour que le ramyeon ait le meilleur goût possible et obtienne donc la meilleure note possible. C’est un exemple de \emph{problème d’optimisation}: il s’agit de trouver les valeurs de différents paramètres (ici, les réglages de cuisson et les quantités de différents ingrédients) qui permettent de minimiser ou de maximiser une \emph{fonction-objectif} (ici, de maximiser la note). En informatique, il existe différents \emph{algorithmes d’optimisation} pour résoudre ce type de problèmes.
+
+Les algorithmes d’optimisation jouent un rôle très important dans l’\emph{apprentissage automatique}. Pour cela, on \enquote{entraîne} des modèles comportant de nombreux paramètres (parfois des billions!) en optimisant ces paramètres afin d’obtenir les meilleurs résultats possibles sur des données dites d’entraînement. L’un des algorithmes les plus utilisés pour cela est l’\emph{algorithme du gradient}. Il utilise la pente de la fonction-objectif pour ajuster simultanément de nombreux paramètres dans la bonne direction.
+
+L’algorithme d’optimisation le plus adapté dépend des caractéristiques du problème. Dans cet exercice, les paramètres influencent la note indépendamment les uns des autres. Cela simplifie beaucoup l’optimisation, mais ce n’est généralement pas le cas dans les problèmes réels. Par exemple, il semble logique qu’une température de l’eau plus basse nécessite un temps de cuisson plus long. Un algorithme adapté aux situations où les paramètres sont indépendants, comme ici, est la \emph{descente par coordonnées}. Il consiste à ne modifier qu’un seul paramètre à la fois et à observer l’effet sur le résultat. Les paramètres sont ainsi modifiés les uns après les autres jusqu’à trouver une solution optimale.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Optimisation: \href{https://fr.wikipedia.org/wiki/Optimisation_(math\%C3\%A9matiques)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Optimisation\_(mathématiques)}}
+  \item Algorithme d’optimisation: \href{https://fr.wikipedia.org/wiki/Algorithme_d\%27optimisation}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Algorithme\_d’optimisation}}
+  \item Apprentissage automatique: \href{https://fr.wikipedia.org/wiki/Apprentissage_automatique}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Apprentissage\_automatique}}
+  \item Descente de gradient: \href{https://fr.wikipedia.org/wiki/Algorithme_du_gradient}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Algorithme\_du\_gradient}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={KimDoyong}, name={Doyong Kim}, email={emelmuse@gmail.com}, country=kr}
+\BrochureAddTaskAuthor{key={LimGunwoong}, name={Gunwoong Lim}, email={flyinggw7@gmail.com}, country=kr}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,143 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Sprung-Spiel}
+\renewcommand{\taskCountry}{NL}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-NL-01-illustration_svg-tex.pdf_tex}\endgroup}} & {Ein Pferd springt über ein Spielbrett mit $25$ Feldern.  \\ Ein Sprung geht entweder über:\begin{itemize}
+  \item $2$ Felder horizontal und $1$ vertikal oder
+  \item $2$ vertikal und $1$ horizontal.
+\end{itemize}
+
+}
+\end{tblr}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,h] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Das Bild zeigt alle möglichen Sprünge vom mittleren Feld aus.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-NL-01-possible_jumps_svg-tex.pdf_tex}\endgroup}} \\ 
+  {Nun startet das Pferd auf Feld $21$ und besucht mit mehreren Sprüngen ausschliesslich die nummerierten Felder.  Dabei besucht es jedes nummerierte Feld genau einmal.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-NL-01_challenge_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+In welcher Reihenfolge hat das Pferd die Felder besucht?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+So ist es richtig:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{462.5px}\input{\taskGraphicsFolder/graphics/2026-NL-01_correctanswer_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Aus den Regeln und dem Aufbau des Spielbretts lässt sich diese Sprungfolge ableiten:
+
+\begin{itemize}
+  \item Das Pferd muss Feld $1$ als letztes besuchen: Nur von Feld $12$ aus kann es auf Feld $1$ springen, und von dort aus kann es nur zurück zu Feld $12$ - aber das ist nicht erlaubt. Somit sind die letzten zwei Felder $12$, dann $1$. (12\ensuremath{\rightarrow}$1$)
+  \item Auf $12$ kann das Pferd von $3$ oder $21$ aus springen. Das Start-Feld $21$ kann aber nicht das drittletzte Feld der Sprungfolge sein; das ist also Feld $3$. (3\ensuremath{\rightarrow}12\ensuremath{\rightarrow}$1$)
+  \item Vom Start-Feld $21$ aus kann das Pferd auf die Felder $12$ und $18$ springen. Feld $12$ ist aber schon das zweitletzte Feld in der Sprungfolge; das zweite Feld kann also nur Feld $18$ sein (21\ensuremath{\rightarrow}$18$).
+\end{itemize}
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_1_svg-tex.pdf_tex}\endgroup}} & {Wir kennen nun also den Beginn (21\ensuremath{\rightarrow}$18$) und das Ende (3\ensuremath{\rightarrow}12\ensuremath{\rightarrow}$1$) der Sprungfolge (grün).}
+\end{tblr}
+
+Einige weitere Überlegungen helfen die Route zu vervollständigen:
+
+\begin{itemize}
+  \item Von den Feldern $25$, $16$ und $10$ aus kann das Pferd jeweils zu genau zwei anderen Feldern springen.
+\end{itemize}
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_2_svg-tex.pdf_tex}\endgroup}} & {Die Feldfolgen 7-16$-13$, 18-25$-14$, 13-10$-3$ müssen also Teile der Sprungfolge (blau) sein, nur die Richtung ist noch nicht klar.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_3_svg-tex.pdf_tex}\endgroup}} & {Nur für die Felder $7$ und $14$ fehlt noch jeweils ein Sprung. Weil das Pferd von einem zum anderen Feld springen kann, ist auch 7$-14$ ein Teil der Sprungfolge (orange).} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_4_full_svg-tex.pdf_tex}\endgroup}} & {Nun sind wir fertig: Jedes nummerierte Feld wird genau ein Mal besucht. Die Sprungrichtungen innerhalb der Teilstücke ergeben sich, indem man von $21$ startet und den Linien folgt.}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Viele Fragestellungen in der Informatik lassen sich mit Hilfe von \emph{Graphen} modellieren. Ein Graph besteht aus Knoten, die Objekte repräsentieren, und Kanten, die Verbindungen zwischen den Objekten beschreiben. Die Objekte können alle möglichen Dinge sein, und so können beispielsweise Strassennetze, Flugverbindungen oder Kommunikationsnetze als Graphen dargestellt werden.
+
+\begin{BrochureNoBreak}
+Auch in dieser Biberaufgabe ist ein Graph nützlich: Wenn wir die Felder als Knoten verstehen, stellen die Kanten die Möglichkeit dar, von einem Feld zu einem anderen zu springen.  Hier ist der Pferd-Sprung-Graph; Kanten, die Teil der Sprungfolge sind, sind grün gezeichnet:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{290.1px}\input{\taskGraphicsFolder/graphics/2026-NL-01-graph_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Eine wichtige Klasse von Graphenproblemen besteht darin, einen Weg zu finden, der bestimmte Bedingungen erfüllt.
+Ein bekanntes Beispiel ist die Suche nach einem \emph{Hamilton-Pfad:} Das ist ein Weg entlang von Kanten des Graphen, der jeden Knoten genau einmal besucht. Die in dieser Biberaufgabe gesuchte Sprungfolge ist also ein Hamilton-Pfad.
+
+Hamilton-Pfade haben besonders dann interessante Anwendungen, wenn die Kanten des Graphen Gewichte haben, etwa wenn sie für Enfernungen zwischen Orten stehen.  Wer dann die kürzeste Tour durch alle Orte sucht, sucht im Orte-Entfernungen-Graph den Hamilton-Pfad (oder genauer: den Hamilton-Kreis, da eine Tour zum Ausgangsort zurückführt) mit geringstem Gesamtgewicht der im Pfad vorkommenden Kanten.
+
+Obwohl die Frage \enquote{Gibt es in einem Graph einen Hamilton-Pfad?} einfach formuliert werden kann, gehört sie zu den klassischen schwierigen Problemen der Informatik. Für beliebige Graphen ist bis heute kein effizienter Algorithmus bekannt, der einen Hamilton-Pfad immer findet – oder nachweist, dass keiner existiert.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Hamilton-Pfad: \href{https://de.wikipedia.org/wiki/Hamiltonkreisproblem\#Eigenschaften}{\BrochureUrlText{https://de.wikipedia.org/wiki/Hamiltonkreisproblem\#Eigenschaften}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={WillekesKyra}, name={Kyra Willekes}, email={kwillekes@eljakim.nl}, country=nl}
+\BrochureAddTaskAuthor{key={VlastuinMarcel}, name={Marcel Vlastuin}, email={kwillekes@eljakim.nl}, country=nl}
+\BrochureAddTaskAuthor{key={StijfAlieke}, name={Alieke Stijf}, email={alieke_stijf@hotmail.com}, country=nl}
+\BrochureAddTaskAuthor{key={KaleliogluFiliz}, name={Filiz Kalelioğlu}, email={filizk@baskent.edu.tr}, country=tr}
+\BrochureAddTaskAuthor{key={SebaljDasovicDarija}, name={Darija Dasovic Sebalj}, email={darija@ucitelji.hr}, country=hr}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+
+\newpage}{}

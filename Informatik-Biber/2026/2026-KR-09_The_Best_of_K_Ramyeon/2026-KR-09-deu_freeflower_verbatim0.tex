@@ -1,0 +1,11 @@
+\begin{BrochureCode}
+score(temp, egg, onion, garlic, time) = {
+    let penalty = 0;
+    penalty += Math.abs(TARGET.temp - temp) * 1;
+    penalty += Math.abs(TARGET.egg - egg) * 8;
+    penalty += Math.abs(TARGET.onion - onion) * 0.5;
+    penalty += Math.abs(TARGET.garlic - garlic) * 2;
+    penalty += Math.abs(TARGET.time - time) * 0.4;
+    return Math.max(0, Math.round(100 - penalty));
+}
+\end{BrochureCode}

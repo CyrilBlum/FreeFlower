@@ -1,0 +1,119 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{3}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Quadrat einfärben}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+In einem quadratischen Raster sollen die Felder rot \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-DE-09-red_svg-tex.pdf_tex}\endgroup} oder weiss \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-DE-09-white_svg-tex.pdf_tex}\endgroup} eingefärbt werden. Am Anfang sind alle Felder grau.
+
+Die Zahlen an den Rändern geben vor, wie viele Felder in jeder Zeile, jeder Spalte und in jeder der beiden Diagonalen \textbf{rot} sein müssen. Alle übrigen Felder sollen weiss werden.
+
+\begin{BrochureNoBreak}
+Nun ein kleines Beispiel mit einem 2\ensuremath{\times}2-Quadrat:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-09-example-lines-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+In jeder Zeile und jeder Spalte muss genau ein Feld rot sein. Auf der Diagonale von links oben nach rechts unten sind keine roten Felder erlaubt, auf der anderen Diagonalen müssen es genau $2$ rote Felder sein.
+
+Die Färbung ist die einzige Lösung zu diesem Quadrat.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Wie sieht die Lösung zu diesem 5\ensuremath{\times}5-Quadrat aus?
+
+{\centering%
+\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-09-challenge-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+So ist es richtig:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-solution-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Es gibt keine andere Möglichkeit, die Felder gemäss der Vorgaben einzufärben.  Das zeigt der nun beschriebene Weg, diese Lösung zu bestimmen:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation1-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Schritt 1:} Die Zeilen mit den Vorgaben \textbf{5} und \textbf{0} müssen vollständig rot bzw. weiss eingefärbt werden.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation2-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Schritt 2:} Die noch grauen Felder in der ersten und der fünften Spalte müssen weiss sein; ein Feld ist ja bereits rot.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation3-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Schritt 3:} Die übrigen grauen Felder der mittleren Zeile müssen rot gefärbt werden; nur so können noch $3$ Felder in dieser Zeile rot werden.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation4-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Schritt 4:} In der vierten Zeile müssen Feld $2$ und $4$ wegen der Vorgaben für die Diagonalen weiss sein; und dann muss Feld $3$ rot sein.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-solution-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Schritt 5:} Schliesslich ergibt sich in der ersten Zeile zwingend die Färbung \textbf{rot–weiss–rot} für die Felder $2$–$3$–$4$.}
+\end{tblr}
+
+Ohne die Vorgaben für die Diagonalen gäbe es mehrere Lösungen.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Alle möglichen Rot-Weiss-Färbungen des 5\ensuremath{\times}5-Quadrats sind Lösungskandidaten für das Rätsel in dieser Biberaufgabe.  Zusammen bilden sie den sogenannten \emph{Lösungsraum} des Rätsels. Es gibt einen sehr einfachen Algorithmus, eine Lösung in diesem Raum zu finden:  Er probiert alle Kandidaten aus und prüft jeweils, ob alle Vorgaben erfüllt sind. Bei einem 5\ensuremath{\times}5-Quadrat gibt es aber ${2^{25}}$ = $33.554$.$432$ Kandidaten, und es würde ziemlich lange dauern, sie alle zu berechnen und zu prüfen. Von einem 6\ensuremath{\times}6-Quadrat mit über $68$ Milliarden oder einem 7\ensuremath{\times}7-Quadrat mit über $562$ Billionen Kandidaten wollen wir erst gar nicht reden.
+
+In der Informatik verwendet man deshalb effizientere Suchverfahren. Wenn wie in dieser Biberaufgabe Bedingungen an eine Lösung gestellt werden, nutzt man die vorhandenen Bedingungen, um Schritt für Schritt eine Lösung zu konstruieren. Häufig kommt dabei \emph{Backtracking} zum Einsatz: Führt eine Entscheidung bei der Konstruktion der Lösung (etwa die Wahl einer Farbe) später in eine Sackgasse (keine Lösung mehr möglich), geht man zurück und entscheidet sich für eine andere Möglichkeit (eine andere Farbe).
+
+Ein Vorteil dieser Methode ist, dass sie für alle möglichen Probleme funktioniert, bei denen ein Lösungsraum durchsucht werden soll – egal wie gross die Probleme sind und egal wieviele Lösungen sie besitzen. Am besten funktioniert die Methode, wenn die an eine Lösung gestellten Bedingungen bei möglichst vielen Entscheidungen keine Wahl lassen und z.B. nur eine einzige Farbe in Frage kommt. Bei dem oben beschriebenen Weg zur Lösung war das in allen Schritten der Fall, und so konnte die Lösung ohne Rückschritt gefunden werden.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Algorithmen: \href{https://de.wikipedia.org/wiki/Algorithmus}{\BrochureUrlText{https://de.wikipedia.org/wiki/Algorithmus}}
+  \item Suche im Lösungsraum: \href{https://de.wikipedia.org/wiki/L\%C3\%B6sungsraum}{\BrochureUrlText{https://de.wikipedia.org/wiki/Lösungsraum}}
+  \item Backtracking: \href{https://de.wikipedia.org/wiki/Backtracking}{\BrochureUrlText{https://de.wikipedia.org/wiki/Backtracking}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+
+\newpage}{}

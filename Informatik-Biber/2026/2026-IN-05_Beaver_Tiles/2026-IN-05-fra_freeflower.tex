@@ -1,0 +1,120 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{3}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Pile ou face}
+\renewcommand{\taskCountry}{IN}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Chaque pièce de monnaie castor a deux côtés: \enquote{pile} \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} et \enquote{face} \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-kopf_svg-tex.pdf_tex}\endgroup}.
+
+\begin{BrochureNoBreak}
+Alex a $7$ pièces de monnaie posées devant lui:
+
+\nopagebreak
+
+\raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-kopf_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-kopf_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup}.
+\end{BrochureNoBreak}
+
+Alex retourne maintenant $2$ pièces en même temps plusieurs fois de suite.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Comment est-ce que les pièces d’Alex ne pourront \textbf{jamais} être disposées?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{tblr}{ @{} Q[l,m] Q[l,m] @{} }
+  {A)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerA_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {B)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerB_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {C)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerC_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {D)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerD_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La bonne réponse est B.
+
+Chaque fois qu’Alex retourne exactement $2$ pièces, ces $2$ pièces sont sur un côté différent d’avant. Il y a $3$ possibilités:
+
+\begin{enumerate}
+  \item les $2$ pièces sont du côté pile au lieu du côté face avant,
+  \item les $2$ pièces sont du côté face au lieu du côté pile avant,
+  \item une pièce est du côté pile au lieu de face avant, et l’autre du côté face au lieu de pile avant.
+\end{enumerate}
+
+Le \enquote{nombre face}, c’est-à-dire le nombre de pièces posées du côté face, peut changer de $2$ (possibilités $1$ et $2$) ou de $0$ (possibilité $3$). Si le \enquote{nombre face} est pair au départ, il reste donc toujours pair, et s’il est impair au départ, il reste toujours impair.
+
+Le \enquote{nombre face} d’Alex est $2$ au départ, donc pair. Il doit donc rester pair quand Alex les a retournées – comme dans les réponses A (\enquote{nombre face} = $4$), C (\enquote{nombre face} = $4$) et D (\enquote{nombre face} = $2$). Le \enquote{nombre face} ne peut jamais devenir impair comme il l’est pour la réponse B (\enquote{nombre face} = $3$). Les pièces d’Alex ne peuvent donc pas être posées comme dans la réponse B.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Les nombres (entiers) peuvent être pairs ou impairs; on appelle cela leur \emph{parité}. Dans l’explication de la réponse, nous avons constaté que la parité du nombre de pièces du côté face ne peut pas changer quand Alex retourne toujours exactement deux pièces en même temps.
+
+En informatique, une propriété qui ne change pas lorsque certaines opérations sont appliquées est appelée un \emph{invariant}. En trouvant l’invariant de cet exercice du Castor, c’est-à-dire la parité du \enquote{nombre face}, il est très facile de déterminer la bonne réponse sans devoir essayer toutes les possibilités.
+
+Les invariants sont souvent utilisés en informatique, par exemple pour:
+
+\begin{itemize}
+  \item vérifier le bon fonctionnement d’un algorithme;
+  \item prouver que certains états ne peuvent pas être atteints ou
+  \item analyser un système avec beaucoup d’états possibles.
+\end{itemize}
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Invariant: \href{https://developer.mozilla.org/fr/docs/Glossary/Invariant}{\BrochureUrlText{https://developer.mozilla.org/fr/docs/Glossary/Invariant}}
+  \item Parité: \href{https://fr.wikipedia.org/wiki/Somme_de_contr\%C3\%B4le\#Exemple_:_bit_de_parit\%C3\%A9}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Somme\_de\_contrôle\#Exemple\_:\_bit\_de\_parité}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={KhatriGeetanjali}, name={Geetanjali Khatri}, email={geetanjali.khatri@raspberrypi.org}, country=in}
+\BrochureAddTaskAuthor{key={KaragiannisAsterios}, name={Asterios Karagiannis}, email={asteriosathena@gmail.com}, country=gr}
+\BrochureAddTaskAuthor{key={RajiLiane}, name={Liane Raji}, email={lianeraji@gmail.com}, country=ps}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

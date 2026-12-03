@@ -1,0 +1,121 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{3}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Testa o croce}
+\renewcommand{\taskCountry}{IN}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Ogni moneta dei castori ha due facce: \enquote{testa} \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-kopf_svg-tex.pdf_tex}\endgroup} e \enquote{croce} \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup}.
+
+\begin{BrochureNoBreak}
+Alex ha davanti a sé $7$ monete:
+
+\nopagebreak
+
+\raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-kopf_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-kopf_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{39.7px}\input{\taskGraphicsFolder/graphics/2026-IN-05-zahl-compatible_svg-tex.pdf_tex}\endgroup}
+\end{BrochureNoBreak}
+
+Ora decide di girare esattamente due monete per un certo numero di volte.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+In quale disposizione NON si troveranno MAI le monete di Alex?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{tblr}{ @{} Q[l,m] Q[l,m] @{} }
+  {A)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerA_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {B)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerB_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {C)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerC_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {D)} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{344.9px}\input{\taskGraphicsFolder/graphics/2026-IN-05-answerD_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La risposta corretta è B.
+
+Ogni volta che Alex capovolge esattamente due monete, su di esse compaiono facce diverse rispetto a prima. Si possono verificare tre casi:
+
+\begin{enumerate}
+  \item Entrambe le monete ora mostrano croce, mentre prima mostravano testa,
+  \item entrambe ora mostrano testa, mentre prima mostravano croce, oppure
+  \item una ora mostra testa invece di croce e l’altra ora mostra croce invece di testa.
+\end{enumerate}
+
+Il \emph{numero di teste} (ovvero la quantità di monete che mostrano testa) varia di $2$ (nei casi $1$ e $2$) oppure resta invariato, cambiando di $0$ (nel caso $3$). Di conseguenza, se il numero iniziale di teste è pari, rimarrà sempre pari; se invece è dispari, rimarrà sempre dispari.
+
+All’inizio le monete di Alex mostrano $2$ teste, un numero dunque pari. Di conseguenza, capovolgendole a due a due, Alex potrà ottenere esclusivamente configurazioni in cui il numero di teste è pari, come nelle risposte A ($4$ teste), C ($4$ teste) e D ($2$ teste). Le monete non potranno mai trovarsi in una disposizione con un numero dispari di teste. Soltanto nella risposta B il numero di teste è dispari, ovvero pari a $3$.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+I numeri interi possono essere pari o dispari; questa proprietà è nota come parità. Come visto nella spiegazione precedente, la parità del numero di teste nella fila di Alex non può subire variazioni finché si girano sempre e solo due monete alla volta.
+
+In informatica, una proprietà che rimane immutata in seguito all’applicazione di determinate operazioni prende il nome di invariante. Individuare l’invariante di questo problema (la parità del numero di teste) permette di individuare la soluzione corretta con estrema rapidità, senza dover procedere per tentativi.
+
+Le invarianti trovano frequente impiego nell’ambito informatico, ad esempio per:
+
+\begin{itemize}
+  \item per verificare se gli algoritmi funzionano correttamente;
+  \item per dimostrare che certi stati non possono essere raggiunti; oppure
+  \item per analizzare sistemi con molti stati possibili.
+\end{itemize}
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Invariante: \href{https://it.wikipedia.org/wiki/Invariante_(informatica)}{\BrochureUrlText{https://it.wikipedia.org/wiki/Invariante\_(informatica)}}
+  \item Parità: \href{https://it.wikipedia.org/wiki/Bit_di_parit\%C3\%A0}{\BrochureUrlText{https://it.wikipedia.org/wiki/Bit\_di\_parità}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={KhatriGeetanjali}, name={Geetanjali Khatri}, email={geetanjali.khatri@raspberrypi.org}, country=in}
+\BrochureAddTaskAuthor{key={KaragiannisAsterios}, name={Asterios Karagiannis}, email={asteriosathena@gmail.com}, country=gr}
+\BrochureAddTaskAuthor{key={RajiLiane}, name={Liane Raji}, email={lianeraji@gmail.com}, country=ps}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

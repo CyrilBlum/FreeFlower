@@ -1,0 +1,141 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{2}
+\setcounter{taskAgeDifficulty7to8}{1}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Robot de surveillance}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Un robot de surveillance roule dans un hall d’entrée vide. S’il ne se passe rien de spécial, il roule tout droit. Il a trois règles pour réagir aux évènements:
+
+\begin{enumerate}
+  \item Si le robot touche un obstacle, il change de direction au hasard.
+  \item S’il détecte un mouvement, il se dirige vers l’endroit où quelque chose bouge.
+  \item S’il entend un bruit, il se dirige vers le lieu d’origine du bruit.
+\end{enumerate}
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{288.6px}\input{\taskGraphicsFolder/graphics/2026-DE-07-taskbody_withoutRobot_svg-tex.pdf_tex}\endgroup}} & {Voici le plan du hall d’entrée. Les murs, la porte à gauche, les fenêtres en haut et en bas ainsi que l’ascenseur à droite sont des obstacles pour le robot.  \\ La ligne rouge montre le trajet du robot aujourd’hui, et les flèches noires son sens de déplacement.}
+\end{tblr}
+
+Il se passe trois choses pendant son trajet:
+
+\begin{tblr}{ @{} Q[l,m] Q[l,m] Q[l,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-07-window_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-07-door_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-07-mouse_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {Une balle tape une fenêtre.} & {Quelqu’un frappe à la porte.} & {Une souris court dans le hall.}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Dans quel ordre les trois évènements se sont-ils passés?
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-07-question_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Voici la bonne réponse:
+
+\nopagebreak
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-07-solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+\begin{BrochureNoBreak}
+Observons le trajet du robot:
+
+\nopagebreak
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-07-explanation-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Le robot touche des obstacles aux positions A, C, E et G. Il change de direction au hasard à ces endroits (règle $1$).
+
+Le robot change aussi de direction aux positions B, D et F, mais il n’y a pas d’obstacle à ces endroits. Un évènement doit donc avoir eu lieu quand le robot était à ces positions.
+
+\textbf{Position D}: on voit que le robot fait un virage, donc qu’il change de direction plusieurs fois. Ceci ne peut s’expliquer que par l’évènement \enquote{Une souris court dans le hall}: la souris court de gauche à droite, le robot détecte le mouvement plusieurs fois et adapte sa direction pour le suivre (règle $2$). Il essaie ainsi de suivre la souris jusqu’à ce qu’il ne détecte plus de mouvement.
+
+\textbf{Position B}: le robot change de direction pour se diriger vers la porte. Comme il roule ensuite tout droit, il ne suit pas quelque chose qui bouge. Le robot a donc entendu un bruit à la porte (règle $3$): \enquote{Quelqu’un frappe à la porte}.
+
+\textbf{Position F}: le robot change de direction pour se diriger vers la fenêtre. Comme il roule ensuite tout droit, il ne suit pas quelque chose qui bouge. Le robot a donc de nouveau entendu un bruit, mais à la fenêtre (règle $3$): \enquote{Une balle tape une fenêtre}.
+
+Les trois évènements se sont donc passés dans l’ordre indiqué plus haut.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Les \emph{robots} de surveillance sont utilisés dans les bâtiments publics, les hangars et les complexes de bureaux, par exemple. En général, ces robots roulent dans des espaces fermés, reconnaissent des évènements précis et agissent d’après des règles préprogrammées. Même si les robots modernes utilisent l’apprentissage automatique et ont des \emph{capteurs} avancés, leur comportment de base est encore déterminé par des algorithmes qui utilisent les données venant des capteurs pour commander les actions des robots.
+
+En informatique, on fait la différence entre différents \emph{niveaux d’autonomie} pour les \emph{systèmes autonomes} commes les robots de surveillance ou les véhicules. Les systèmes autonomes simples comme le robot de cet exercice du Castor suivent des règles comme \enquote{si tu rencontres un obstacle, tourne} ou \enquote{si tu entends un bruit, va dans sa direction}. Le comportement des systèmes avec un niveau d’autonomie comme cela est prévisible et dépend directement des règles programmées.
+
+Les systèmes autonomes avancés doivent pouvoir se déplacer seuls dans le monde réel, qui est complexe et dans lequel des évènements imprévus peuvent arriver. Par exemple, un véhicule autonome doit pouvoir décider comment rouler dans n’importe quelle situation. C’est impossible d’écrire une règle pour chaque situation qu’un véhicule peut rencontrer sur la route: c’est pour cela que les systèmes avec un niveau d’autonomie plus grand n’utilisent pas de règles fixes. Au lieu de cela, il ont des buts et décident de manière dynamique comment il doivent agir pour les atteindre. On appelle aussi de tels systèmes des \emph{agents}: ils sont capables de déterminer leurs actions seuls pour atteindre leurs buts.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Robotique: \href{https://fr.wikipedia.org/wiki/Robotique}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Robotique}}
+  \item Capteur: \href{https://fr.wikipedia.org/wiki/Capteur}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Capteur}}
+  \item Actionneur: \href{https://fr.wikipedia.org/wiki/Actionneur}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Actionneur}}
+  \item Véhicule autonome: \href{https://fr.wikipedia.org/wiki/V\%C3\%A9hicule_autonome}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Véhicule\_autonome}}
+  \item Agent intelligent: \href{https://fr.wikipedia.org/wiki/Agent_intelligent}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Agent\_intelligent}}
+  \item Niveau d’autonomie: \href{https://fr.wikipedia.org/wiki/Niveau_d'autonomie_d'un_v\%C3\%A9hicule_automobile}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Niveau\_d’autonomie\_d’un\_véhicule\_automobile}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={BaumannLiam}, name={Liam Baumann}, email={liam.baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={MorpurgoAnna}, name={Anna Morpurgo}, email={morpurgo@di.unimi.it}, country=it}
+\BrochureAddTaskAuthor{key={KaartoHeidi}, name={Heidi Kaarto}, email={heidi.kaarto@utu.fi}, country=fi}
+\BrochureAddTaskAuthor{key={KlofacPatrik}, name={Patrik Klofáč}, email={pklofac@pf.jcu.cz}, country=cz}
+\BrochureAddTaskAuthor{key={YuanYichan}, name={Yichan Yuan}, email={yichan@seedasdan.org}, country=cn}
+\BrochureAddTaskAuthor{key={GudmundsdottirArnheidur}, name={Arnheiður Guðmundsdóttir}, email={arnheidur@sky.is}, country=is}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

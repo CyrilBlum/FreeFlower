@@ -1,0 +1,165 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Fiori dimenticati}
+\renewcommand{\taskCountry}{JP}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Archie ha un drone \raisebox{\dimexpr -0.5ex -0.1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{41.1px}\input{\taskGraphicsFolder/graphics/2026-JP-02-drone_svg-tex.pdf_tex}\endgroup}.
+
+Archie vuole che il drone voli sopra una fila di vasi e annaffi tutti i fiori assetati \raisebox{-0.5ex}{\begingroup\def\svgwidth{26px}\input{\taskGraphicsFolder/graphics/2026-JP-02-wilted_svg-tex.pdf_tex}\endgroup} che ci sono dentro.
+
+{\centering%
+\begingroup\def\svgwidth{1\linewidth}\input{\taskGraphicsFolder/graphics/2026-JP-02-example_svg-tex.pdf_tex}\endgroup\par}
+
+Archie ha scritto il seguente programma per il drone.
+
+\textbf{Passo 1}:
+
+\begin{adjustwidth}{1.5em}{0em}
+Parti e vola fino al vaso più a sinistra.
+\end{adjustwidth}
+
+\textbf{Passo 2}:
+
+\begin{adjustwidth}{1.5em}{0em}
+Se nel vaso c’è un fiore assetato, annaffialo. \\
+Altrimenti vola al vaso successivo a destra
+\end{adjustwidth}
+
+\textbf{Passo 3}:
+
+\begin{adjustwidth}{1.5em}{0em}
+Se nel vaso non c’è nessun fiore, atterra. \\
+Altrimenti vola al vaso successivo a destra e continua con il passo $2$.
+\end{adjustwidth}
+
+Il drone esegue i passi del programma uno dopo l’altro, finché non atterra.
+
+Però il drone non fa sempre quello che vuole Archie.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Indica una fila di vasi in cui un fiore assetato \emph{non} viene annaffiato.
+
+\raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{26.7px}\input{\taskGraphicsFolder/graphics/2026-JP-02-pot_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{26.7px}\input{\taskGraphicsFolder/graphics/2026-JP-02-pot_svg-tex.pdf_tex}\endgroup}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Questa è una risposta corretta:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{264.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+\begin{BrochureNoBreak}
+Il programma di Archie ha un problema. Sia il passo $2$ sia il passo $3$ eseguono una di due istruzioni possibili, a seconda di cosa contiene il vaso sotto il drone:
+
+\nopagebreak
+
+\textbf{Opzioni nel passo 2:}
+\end{BrochureNoBreak}
+
+\begin{itemize}
+  \item Se il vaso contiene un fiore assetato \ensuremath{\rightarrow} \emph{annaffiare il fiore}
+  \item Se il vaso non contiene un fiore assetato \ensuremath{\rightarrow} \emph{volare al vaso successivo a destra}
+\end{itemize}
+
+\textbf{Optioni nel passo 3:}
+
+\begin{itemize}
+  \item Se il vaso non contiene nessun fiore \ensuremath{\rightarrow} \emph{atterrare}
+  \item Se il vaso contiene un fiore \ensuremath{\rightarrow} \emph{volare al vaso successivo a destra}
+\end{itemize}
+
+Questo significa: quando un vaso contiene un fiore assetato, il drone esegue il controllo del passo $2$ (innaffiando), e poi nel passo $3$ vola al vaso successivo a destra, dove può eseguire di nuovo il passo $2$. Complessivamente, il drone \enquote{salta} in avanti di \textbf{un} solo vaso alla volta.
+
+Se invece un vaso contiene un fiore non assetato (o è vuoto) e il vaso alla sua destra contiene un fiore qualsiasi, il drone vola verso destra sia nel passo $2$ che nel passo $3$. Di conseguenza, il passo $2$ viene saltato per il vaso sorvolato (il cui fiore assetato non viene annaffiato) e viene eseguito solo per il vaso successivo. In questo caso il drone salta di \textbf{due} vasi in un colpo solo.
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Poiché i vasi vuoti compaiono solo alla fine, possiamo trascurarli e osservare che: un fiore assetato viene saltato e \emph{non} viene annaffiato se alla sua sinistra si trova un fiore non assetato che a sua volta non viene saltato.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{117.6px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-jump_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Pertanto, è possibile costruire una fila in cui un fiore assetato non viene annaffiato disponendo innanzitutto un fiore non assetato subito a sinistra di quello assetato. Più a sinistra, gli altri fiori (assetati o meno) vanno posizionati in modo tale che, grazie ai salti di $1$ o $2$ vasi, il drone raggiunga proprio quel fiore non assetato.
+
+Il modo più semplice è posizionare la combinazione \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}\raisebox{-0.5ex}{\begingroup\def\svgwidth{26px}\input{\taskGraphicsFolder/graphics/2026-JP-02-wilted_svg-tex.pdf_tex}\endgroup} direttamente all’inizio della fila, come nell’esempio mostrato sopra: in questo modo il secondo fiore della serie non viene annaffiato. Tuttavia, qualsiasi altra fila creata seguendo questo principio è una risposta corretta. Qui sotto, ad esempio, sono mostrate tutte e tre le possibilità per fare in modo che il quarto fiore della fila non venga annaffiato:
+
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-ex1_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-ex3_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-ex2_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Il drone di questo compito esegue un \emph{algoritmo}. Un algoritmo è una sequenza di istruzioni che risolve un problema concreto. I sistemi informatici come computer, smartphone o droni sono controllati da algoritmi. Di solito gli algoritmi vengono inventati da persone e descritti in linguaggi di programmazione comprensibili per i sistemi informatici.  In informatica il programma ottenuto in questo modo si chiama anche \emph{implementazione} dell’algoritmo su cui si basa.
+
+Gli algoritmi, o anche le loro implementazioni, possono contenere errori quando qualcosa durante l’esecuzione non corrisponde alle intenzioni di chi li ha sviluppati.  In informatica questi errori vengono spesso chiamati \emph{bug}; per questo trovarli e correggerli si chiama \emph{debugging}.  In questo compito è l’algoritmo stesso a contenere un errore: in certi casi un vaso con un fiore assetato non viene annaffiato.
+
+Per verificare se un programma o il suo algoritmo presentano difetti, le sviluppatrici e gli sviluppatori eseguono dei test fornendo differenti dati di input, noti appunto come \emph{casi di test}. Ciascuna delle risposte corrette a questo problema rappresenta un caso di test in grado di portare alla luce l’errore nel codice di Archie.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+Algoritmo, Debugging, Caso di test
+
+\begin{itemize}
+  \item Algoritmo: \href{https://it.wikipedia.org/wiki/Algoritmo}{\BrochureUrlText{https://it.wikipedia.org/wiki/Algoritmo}}
+  \item Debugging: \href{https://it.wikipedia.org/wiki/Debugging}{\BrochureUrlText{https://it.wikipedia.org/wiki/Debugging}}
+  \item Collaudo del software (test): \href{https://it.wikipedia.org/wiki/Collaudo_del_software}{\BrochureUrlText{https://it.wikipedia.org/wiki/Collaudo\_del\_software}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={ShimadaItsuki}, name={Itsuki Shimada}, email={a8124104@gsuite.si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={MatsuzawaYoshiaki}, name={Yoshiaki Matsuzawa}, email={matsuzawa@si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,145 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Il giardino di Gerald}
+\renewcommand{\taskCountry}{LT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Il giardiniere Gerald ha installato un nuovo impianto di irrigazione nel suo giardino fiorito.
+
+Per farlo, Gerald ha utilizzato lo schema sottostante, in cui sono illustrati:
+
+\begin{itemize}
+  \item la pompa \raisebox{-0.5ex}{\begingroup\def\svgwidth{25.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-pump_svg-tex.pdf_tex}\endgroup}
+  \item tutti gli irrigatori \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-LT-01-sprinkler_svg-tex.pdf_tex}\endgroup} e
+  \item tutti i tratti \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-LT-01-connection_svg-tex.pdf_tex}\endgroup} in cui è possibile posare i tubi.
+\end{itemize}
+
+{\centering%
+\begingroup\def\svgwidth{276.4px}\input{\taskGraphicsFolder/graphics/2026-LT-01-body-compatible-withoutletters_svg-tex.pdf_tex}\endgroup\par}
+
+Nello schizzo è indicato anche quanti metri di tubo servono in ogni tratto.
+
+Gerald non ha posato i tubi in ogni tratto disponibile, ma solo il quantitativo necessario affinché
+
+\begin{itemize}
+  \item tutti gli irrigatori siano raggiunti dall’acqua della pompa \textbf{e}
+  \item impiegando il minor numero possibile di metri di tubo in totale.
+\end{itemize}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+In quali tratti Gerald ha posato i tubi?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+La risposta corretta è la seguente:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{276.4px}\input{\taskGraphicsFolder/graphics/2026-LT-01-answer-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Per semplificare la spiegazione, abbiamo etichettato gli irrigatori con delle lettere e distinto i tratti in base alla lunghezza del tubo richiesto. Parleremo inoltre di \emph{ciclo} quando, partendo da un irrigatore (o dalla pompa) e seguendo i tubi installati, è possibile tornare al punto di partenza senza percorrere alcuno tratto più di una volta.
+
+Per trovare la risposta corretta si può usare la seguente strategia:
+
+\begin{itemize}
+  \item Esamina i tratti in ordine di lunghezza, partendo dal più corto.
+  \item Posa un tubo in un tratto se e solo se così \emph{non} si forma un ciclo.
+\end{itemize}
+
+Perché è opportuno evitare i cicli? Un ciclo di tubi richiede più materiale del necessario: rimuovendo un tubo da un ciclo, infatti, tutti gli irrigatori continuano comunque a ricevere l’acqua. Per esempio, se nel giardino di Gerald abbiamo già posato i tubi di lunghezza $4$, $5$ e $6$ e ora posiamo anche il tubo di $7$ metri tra E e F, si forma il ciclo E, F, J, I, E, senza che nessun irrigatore in più riceva l’acqua.  Il tubo tra E e F si può quindi risparmiare.  Siccome la strategia comincia dai tratti (cioè dai tubi) più corti, in ogni possibile ciclo si risparmia il tubo più lungo. Così, in totale, servono meno metri di tubo possibile.
+
+La strategia descritta sopra porta sempre a una posa dei tubi che usa meno metri di tubo possibile e collega tutti gli irrigatori alla pompa.  Per il giardino di Gerald la strategia funziona così:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation1-compatible_svg-tex.pdf_tex}\endgroup}} & {In tutti i tratti di lunghezza da $1$ a $6$ viene posato un tubo, perché così non si forma nessun ciclo.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation2-compatible_svg-tex.pdf_tex}\endgroup}} & {Nei tratti di lunghezza 7\begin{itemize}
+  \item tra B e F viene posato un tubo, ma
+  \item tra E e F non viene posato nessun tubo, perché si formerebbe il ciclo E, F, J, I, E.
+\end{itemize}
+
+} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation3-compatible_svg-tex.pdf_tex}\endgroup}} & {Tra A ed E (lunghezza $8$) non viene posato nessun tubo, perché si formerebbe il ciclo A, B, F, J, I, E, A.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation4-compatible_svg-tex.pdf_tex}\endgroup}} & {Tra G e K (lunghezza $9$) viene posato un tubo.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation5-compatible_svg-tex.pdf_tex}\endgroup}} & {Nei tratti di lunghezza 10\begin{itemize}
+  \item viene posato un tubo tra D e H e uno tra H e L, ma
+  \item tra F e G non viene posato nessun tubo, perché si formerebbe il ciclo F, G, K, J, F.
+\end{itemize}
+
+} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation6-compatible_svg-tex.pdf_tex}\endgroup}} & {Tra B e C (lunghezza $11$) viene posato un tubo.}
+\end{tblr}
+
+Nei tratti di lunghezza $12$ non viene posato nessun tubo, perché ogni volta si formerebbe un ciclo; sicuramente riesci a scoprire tu quale.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+In informatica, la pompa, gli irrigatori e i tratti di collegamento formano complessivamente un \emph{grafo}. Un grafo è una struttura matematica costituita da oggetti detti \emph{nodi} (o vertici) e da collegamenti tra coppie di essi, detti \emph{archi}. Nel nostro problema, la pompa e gli irrigatori rappresentano i nodi, mentre i tratti per i tubi costituiscono gli archi. A ciascun arco è associato un valore numerico corrispondente ai metri di tubo necessari, denominato \emph{peso} dell’arco.»
+
+I grafi sono ampiamente utilizzati per modellare reti di ogni genere, come reti stradali, ferroviarie, elettriche o di telecomunicazioni. Poiché la posa di cavi o binari comporta dei costi elevati, si ricerca spesso un sottografo in cui tutti i nodi siano connessi tra loro utilizzando il minor numero possibile di archi e riducendo al minimo il costo complessivo (ovvero la somma dei pesi). In informatica un sottografo di questo tipo si chiama \emph{albero di copertura minimo}. La strategia descritta sopra per trovare un albero di copertura minimo è nota come \emph{algoritmo di Kruskal}.
+
+Questo algoritmo appartiene alla categoria dei cosiddetti algoritmi greedy (o golosi). Durante la costruzione della soluzione, tali algoritmi compiono a ogni passo la scelta localmente ottimale (in questo caso: selezionare sempre il tratto più corto disponibile), senza valutare gli effetti a lungo termine sulle fasi successive. Nel caso dell’albero di copertura minimo, questa strategia locale garantisce di raggiungere la soluzione globalmente ottimale. Nella pratica gli algoritmi \enquote{golosi} fanno risparmiare molto denaro e molte risorse, perché trovano soluzioni in fretta e sono facili da implementare.  Tuttavia trovano soluzioni ottimali solo per alcuni problemi.  Prima di voler risolvere un problema in modo \enquote{goloso}, bisognerebbe quindi dimostrare che fa parte di questi problemi.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Algoritmo di Kruskal: \href{https://it.wikipedia.org/wiki/Algoritmo_di_Kruskal}{\BrochureUrlText{https://it.wikipedia.org/wiki/Algoritmo\_di\_Kruskal}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={DagieneValentina}, name={Valentina Dagienė}, email={valentina.dagiene@mif.vu.lt}, country=lt}
+\BrochureAddTaskAuthor{key={KinciusVaidotas}, name={Vaidotas Kinčius}, email={vaidotas.kincius@gmail.com}, country=lt}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

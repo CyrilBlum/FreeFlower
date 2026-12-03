@@ -1,0 +1,148 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Le jardin de Gérard}
+\renewcommand{\taskCountry}{LT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Gérard a installé un nouveau système d’arrosage dans son jardin.
+
+Pour cela, il a utilisé le schéma ci-dessous. Sur le schéma, on voit:
+
+\begin{itemize}
+  \item la pompe \raisebox{-0.5ex}{\begingroup\def\svgwidth{25.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-pump_svg-tex.pdf_tex}\endgroup},
+  \item tous les arroseurs \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-LT-01-sprinkler_svg-tex.pdf_tex}\endgroup}, et
+  \item tous les endroits où Gérard pourrait installer des tuyaux \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-LT-01-connection_svg-tex.pdf_tex}\endgroup}.
+\end{itemize}
+
+{\centering%
+\begingroup\def\svgwidth{276.4px}\input{\taskGraphicsFolder/graphics/2026-LT-01-body-compatible-withoutletters_svg-tex.pdf_tex}\endgroup\par}
+
+Gérard a aussi indiqué sur le schéma le nombre de mètres de tuyaux nécessaires à chaque endroit.
+
+Gérard n’a pas installé des tuyaux partout où il pouvait, mais seulement assez pour:
+
+\begin{itemize}
+  \item que la pompe envoie de l’eau à tous les arroseurs \textbf{et}
+  \item qu’aussi peu de mètres de tuyaux que possible ne soient utilisés.
+\end{itemize}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Où Gérard a-t-il installé des tuyaux?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Voici la bonne réponse:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{276.4px}\input{\taskGraphicsFolder/graphics/2026-LT-01-answer-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Pour rendre l’explication plus facile, nous avons donné une lettre à chaque arroseur et appelons les endroits où les tuyaux peuvent être installés par le nombre de mètres de tuyau nécessaires. Nous parlons d’un \emph{cycle} lorsqu’on peut partir d’un arroseur et y revenir en suivant les tuyaux sans passer deux fois par le même tuyau.
+
+Pour trouver la bonne réponse, nous pouvons utiliser la stratégie suivante:
+
+\begin{itemize}
+  \item Parcourir les endroits où des tuyaux peuvent être installés en commençant par le plus court et en continuant par ordre croissant,
+  \item Installer un tuyau à l’endroit où l’on est seulement si cela ne crée pas de cycle.
+\end{itemize}
+
+Pourquoi est-ce important de ne pas créer de cycle? Un cycle utilise plus de tuyau que nécessaire: dans un cycle, on peut toujours enlever le tuyau d’un endroit sans qu’aucun arroseur n’arrête de recevoir de l’eau. Par exemple, si l’on a installé les tuyaux aux endroits de longueur $4$, $5$, et $6$ dans le jardin de
+Gérard et qu’on installe en plus le tuyau de $7$ mètres entre les arroseurs E et F, on crée le cycle E, F, J, I, E sans qu’aucun arroseur supplémentaire ne reçoive de l’eau. Le tuyau entre E et F ne sert donc à rien. Comme cette stratégie commence toujours par le tuyau le plus court, on évite toujours de poser le plus long tuyau d’un cycle possible. On utilise donc aussi peu de tuyau que possible.
+
+La stratégie ci-dessus donne toujours une installation qui utlise le moins de tuyau possible tout en reliant chaque arroseur à la pompe. Pour le jardin de Gérard, elle se déroule comme cela:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation1-compatible_svg-tex.pdf_tex}\endgroup}} & {Un tuyau est installé à tous les endroits $1$ à $6$ car cela ne crée aucun cycle.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation2-compatible_svg-tex.pdf_tex}\endgroup}} & {Aux endroits de longueur $7$:\begin{itemize}
+  \item on installe un tuyau entre B et F,
+  \item on n’installe pas de tuyau entre E et F parce que cela créerait le cycle E, F, J, I, E.
+\end{itemize}
+
+} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation3-compatible_svg-tex.pdf_tex}\endgroup}} & {On n’installe pas de tuyau entre A et E (longueur $8$) parce que cela créerait le cycle A, B, F, J, I, E, A.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation4-compatible_svg-tex.pdf_tex}\endgroup}} & {On installe un tuyau entre G et K (longueur $9$).} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation5-compatible_svg-tex.pdf_tex}\endgroup}} & {Aux endroits de longueur $10$:\begin{itemize}
+  \item on installe un tuyau entre D et H et entre H et L,
+  \item on n’installe pas de tuyau entre F et G parce que cela créerait le cycle F, G, K, J, F.
+\end{itemize}
+
+} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-LT-01-explanation6-compatible_svg-tex.pdf_tex}\endgroup}} & {On installe un tuyau entre B et C (longueur $11$).}
+\end{tblr}
+
+On n’installe pas de tuyau au endroits de longueur $12$, car cela créerait des cycles – tu arrives sûrement à trouver lesquels!
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+D’un point de vue informatique, la pompe, les arroseurs et les endroits où installer les tuyaux forment un \emph{graphe}. Un graphe est une structure composée de \emph{nœuds} (les objets) et d’\emph{arêtes} (les liens entre deux objets). Dans cet exercice du Castor, la pompe et les arroseurs sont les objets, et les endroits où installer des tuyaux sont des arêtes. En plus, les arêtes sont associées à des valeurs (la longueur des tuyaux) que l’on appelle leur \emph{poids}.
+
+Les graphes sont souvent utilisés pour représenter des réseaux, par exemple des réseaux routiers, électriques ou de fibre optique. La pose de voies, de canalisations ou de câbles a un coût. Pour économiser de l’argent, on peut rechercher le chemin le plus court et le moins cher (donc avec le plus petit poids total) entre deux nœuds sur un graphe partiel entre ces deux nœuds. En informatique, on appelle un tel graphe un \emph{arbre couvrant minimum}. La stratégie pour trouver un arbre couvrant minimum décrite plus haut s’appelle l’\emph{algorithme de Kruskal}.
+
+Cet algorithme fait partie de la classe des \emph{algorithmes gloutons}. Ces algorithmes construisent une solution en choisissant la meilleure solution partielle à chaque étape sans prendre en compte l’effet de ce choix sur les étapes suivantes. Dans le cas de la recherche d’un arbre couvrant minimum, cette stratégie locale permet de trouver la solution optimale à coup sûr. Les algorithmes gloutons permettent d’économiser beaucoup de temps et de ressources en trouvant des solutions rapidement et en étant faciles à implémenter, mais ils ne trouvent de solution optimale qu’à certains problèmes. Il faut donc prouver que c’est le cas du problème à résoudre avant d’utiliser un algorithme glouton.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Théorie des graphes: \href{https://fr.wikipedia.org/wiki/Th\%C3\%A9orie_des_graphes}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Théorie\_des\_graphes}}
+  \item Algorithme de Kruskal: \href{https://fr.wikipedia.org/wiki/Algorithme_de_Kruskal}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Algorithme\_de\_Kruskal}}
+  \item Arbre couvrant minimum: \href{https://fr.wikipedia.org/wiki/Arbre_couvrant_de_poids_minimal}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Arbre\_couvrant\_de\_poids\_minimal}}
+  \item Algorithme glouton: \href{https://fr.wikipedia.org/wiki/Algorithme_glouton}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Algorithme\_glouton}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={DagieneValentina}, name={Valentina Dagienė}, email={valentina.dagiene@mif.vu.lt}, country=lt}
+\BrochureAddTaskAuthor{key={KinciusVaidotas}, name={Vaidotas Kinčius}, email={vaidotas.kincius@gmail.com}, country=lt}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

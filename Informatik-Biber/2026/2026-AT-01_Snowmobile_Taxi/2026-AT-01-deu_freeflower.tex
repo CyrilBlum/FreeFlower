@@ -1,0 +1,120 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{3}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{1}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Schneemobil-Taxi}
+\renewcommand{\taskCountry}{AT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{wrapfigure}{R}{216.5px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-AT-01_town-compatible_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+Es ist Winter in Biberheim!
+
+Im Ort gibt es fünf Haltestellen, A bis E. Der Plan rechts zeigt die direkten Busverbindungen zwischen je zwei Haltestellen. Auf jeder Verbindung fahren Busse in beiden Richtungen.
+
+Marcel hat Schneemobil-Taxis. Er bietet genau dann eine direkte Taxi-Verbindung zwischen zwei Haltestellen an, wenn es \emph{keine} direkte Busverbindung zwischen diesen beiden Haltestellen gibt.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Welcher Plan zeigt Marcels direkte Taxi-Verbindungen?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  {A)} & {B)} & {C)} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-A-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-B-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-C-compatible_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+\begin{tblr}{ @{} Q[c,m] Q[c,m] @{} }
+  {D)} & {E)} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-D-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-E-compatible_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+\par}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Antwort D ist richtig.
+
+So findest du die richtige Antwort:  Für jedes Paar von Haltestellen, zwischen denen es keine direkte Busverbindung gibt, zeichnest du eine gestrichelte Linie in den Bus-Plan. Dazu wählst du nach und nach alle Haltestellen von A bis E aus.  Für eine ausgewählte Haltestelle prüfst~du für jede der anderen Haltestellen, ob es eine direkte Busverbindung zwischen der ausgewählten und der anderen Haltestelle gibt. Wenn nicht, zeichnest du eine Linie zwischen den beiden Haltestellen.
+
+Ein Beispiel: Von Haltestelle \textbf{B} aus gibt es direkte Busverbindungen zu \textbf{A} und zu \textbf{D}, aber nicht zu \textbf{C} und zu \textbf{E}.  Also  zeichnest du zwischen \textbf{A} und \textbf{C} und zwischen \textbf{A} und \textbf{E} je eine neue Linie ein.
+
+\begin{BrochureNoBreak}
+Insgesamt ergibt sich dieser Plan, in dem es zwischen je zwei Haltestellen immer eine Verbindung gibt, entweder per Bus oder per Schneemobil-Taxi (die neuen Linien sind gestrichelt):
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_bus-map-solution-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Die neuen Linien sind die fehlenden direkten Verbindungen.  Weil Marcel genau dort eine direkte Taxi-Verbindung anbietet, ergeben die neuen Linien (zusammen mit den Haltestellen) genau Marcels Schneemobil-Taxi-Plan – wie in Antwort \textbf{D}.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+
+
+Die fünf Haltestellen bilden gemeinsam mit den direkten Busverbindungen ein Netzwerk: das Busliniennetz von Biberheim.  Netzwerke spielen in der Informatik eine wichtige Rolle, zum Beispiel Verkehrsnetze in Routenplanern.  Wenn eine Computer-App ihre Benutzer als Kontakte miteinander verbindet, spricht man auch von \enquote{sozialen Netzwerken}.
+
+Für die Darstellung von Netzwerken verwendet die Informatik eine Struktur, die \emph{Graph} genannt wird. Ein Graph besteht aus \emph{Knoten} und \emph{Kanten}.  Die Knoten stehen für die Dinge, die miteinander verbunden sind.  Die Kanten sind Knotenpaare und stehen für die Verbindungen.  Auch das Busliniennetz von Biberheim kann man als Graph darstellen: Die Haltestellen sind die Knoten, und die direkten Busverbindungen sind die Kanten.
+
+Marcel sucht im Busliniennetz-Graphen genau die Knotenpaare (also: Haltestellenpaare), die keine Kanten sind (also: keine direkten Busverbindungen haben).  In der Informatik würde man sagen:  Marcel sucht den \emph{Komplementgraph} des Busliniennetz-Graphen. Ein Komplementgraph hat genau dieselben Knoten wie der ursprüngliche Graph, aber kehrt die Verbindungen um:  Ein Knotenpaar ist genau dann eine Kante im Komplementgraph, wenn es keine Kante im ursprünglichen Graph ist.
+
+Marcels Schneemobil-Taxi-Plan zeigt also den Komplementgraph des Busliniennetz-Graphen.  Interessanterweise können manche Probleme, die auf einem Graphen schwer zu lösen sind, auf dessen Komplementgraphen einfacher werden.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Graph: \href{https://de.wikipedia.org/wiki/Graph_(Graphentheorie)}{\BrochureUrlText{https://de.wikipedia.org/wiki/Graph\_(Graphentheorie)}}
+  \item Komplementgraph: \href{https://de.wikipedia.org/wiki/Komplementgraph}{\BrochureUrlText{https://de.wikipedia.org/wiki/Komplementgraph}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={BaumannLiam}, name={Liam Baumann}, email={liam.baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+
+\newpage}{}

@@ -1,0 +1,139 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{4}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Cache-cache}
+\renewcommand{\taskCountry}{US}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Ben se cache dans l’une des $4$ boîtes numérotées, par exemple dans la boîte $2$.
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-US-03b_example_svg-tex.pdf_tex}\endgroup\par}
+
+Son amie Anja veut le retrouver et regarde pour cela dans une boîte à la fois. Si elle ne trouve pas Ben dans une boîte, celui-ci se déplace discrètement dans une boîte voisine, soit vers la gauche, soit vers la droite. Anja vérifie ensuite si Ben est dans une autre boîte.
+
+Anja réfléchit: si elle vérifie les boîtes dans le bon ordre, elle pourra retrouver Ben en $4$ essais maximum, quelle que soit la manière dont il se déplace.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Dans quel ordre Anja doit-elle vérifier les boîtes pour trouver Ben en 4 essais au maximum?
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-US-03b-interactive_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+Die Kisten können in die einzelnen Felder gezogen werden. Die Kisten können mehrfach verwendet werden. Man kann eine Kiste in ein anderes Feld schieben, dadurch werden die Kisten getauscht.
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Pour être sûre de trouver Ben en quatre essais maximum, Anja doit vérifier les boîtes dans l’un de ces deux ordres :
+
+{\centering%
+\raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup}  ou  \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup}\par}
+
+Montrons pourquoi ces deux réponses sont correctes. Dans ce jeu de cache-cache, nous appelons déplacement chaque changement de boîte par Ben.
+
+Au début, Ben peut choisir librement sa boîte de départ. Ensuite, il peut se déplacer ainsi:
+
+\begin{itemize}
+  \item S’il se trouve dans la boîte $2$ ou $3$, il a deux possibilités: aller à gauche ou à droite.
+  \item S’il se trouve dans la boîte $1$ ou $4$, il n’a qu’une possibilité: aller à droite depuis la boîte $1$, ou à gauche depuis la boîte $4$.
+\end{itemize}
+
+\begin{BrochureNoBreak}
+Ben se déplace après qu’Anja a regardé dans une boîte sans l’y trouver. Pour qu’Anja puisse retrouver Ben en quatre essais maximum, Ben ne peut donc effectuer que trois déplacements au maximum avant d’être trouvé. En examinant toutes les suites de trois déplacements possibles, en partant de chacune des quatre boîtes ($1$, $2$, $3$ et $4$), on obtient les quatre \enquote{arbres} suivants:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation01_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Que se passe-t-il si Anja regarde dans les boîtes dans l’ordre \textbf{2–3–3–2}? Anja regarde d’abord dans la boîte $2$. Si elle y trouve Ben, c’est que Ben avait choisi cette boîte au départ, comme sur le deuxième arbre. Il ne peut donc plus effectuer les déplacements qui partiraient de cette boîte et on peut ignorer le deuxième arbre.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation02_svg-tex.pdf_tex}\endgroup\par}
+
+Pour son deuxième essai, Anja regarde dans la boîte $3$. Si elle y trouve Ben, c’est que la boîte $3$ est sa deuxième boîte. C’est possible si sa première boîte était la $4$, sur l’arbre tout à droite. Ben ne peut plus effectuer les déplacements qui partiraient de cette position. Nous n’avons donc plus besoin de les examiner.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation03_svg-tex.pdf_tex}\endgroup\par}
+
+Si elle n’a toujours pas trouvé Ben, Anja regarde à nouveau dans la boîte $3$ pour son troisième essai. La boîte $3$ apparaît à deux endroits au troisième niveau des arbres restants. Ben ne peut plus effectuer les déplacements qui partiraient de ces positions.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation04_svg-tex.pdf_tex}\endgroup\par}
+
+Pour son quatrième essai, Anja regarde dans la boîte $2$. Au quatrième niveau de l’arbre restant, il ne reste alors que la boîte $2$. Cela signifie que si Anja n’a pas encore trouvé Ben, celui-ci doit forcément se trouver dans la boîte $2$. Anja le trouvera donc en regardant dans cette boîte.
+
+Le raisonnement est le même pour l’ordre \textbf{3–2–2–3}, mais en inversant les arbres de gauche et ceux de droite. En effet, les suites de déplacements possibles à partir des boîtes $1$ et $4$ sont symétriques, tout comme celles à partir des boîtes $2$ et $3$.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+En informatique, on représente souvent le déroulement d’un procédé à partir d’un ou plusieurs points de départ à l’aide d’\emph{arbres}. Ce sont des structures de données qui sont composées de \emph{nœuds} et d’\emph{arêtes} entre deux nœuds. Chaque nœud représente un état possible, et chaque arête représente une transition possible d’un état à un autre, avec une direction qui indique vers quel état on peut avancer.
+
+On peut utiliser ce formalisme pour étudier des situations dans lesquelles deux personnes ont des buts contraires, comme dans cet exercice du Castor: Ben veut se cacher d’Anja, tandis qu’Anja veut le retrouver. Grâce aux graphes qui représentent les différentes suites de déplacements, nous avons pu examiner méthodiquement toutes les possibilités de déplacement de Ben du point de vue d’Anja. Cela nous a permis de trouver une stratégie qui garantit qu’Anja retrouvera Ben. De telles méthodes sont utilisées dans la \emph{théorie des jeux}, pour concevoir des algorithmes et en robotique, par exemple.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Arbre binaire: \href{https://fr.wikipedia.org/wiki/Arbre_binaire}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Arbre\_binaire}}
+  \item Théorie des jeux: \href{https://fr.wikipedia.org/wiki/Th\%C3\%A9orie_des_jeux}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Théorie\_des\_jeux}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={SchrijversEljakim}, name={Eljakim Schrijvers}, email={eljakim@gmail.com}, country=us}
+\BrochureAddTaskAuthor{key={OostendorpJustina}, name={Justina Oostendorp}, email={justina@cuttle.org}, country=us}
+\BrochureAddTaskAuthor{key={StijfAlieke}, name={Alieke Stijf}, email={alieke_stijf@hotmail.com}, country=nl}
+\BrochureAddTaskAuthor{key={WillekesKyra}, name={Kyra Willekes}, email={kwillekes@eljakim.nl}, country=us}
+\BrochureAddTaskAuthor{key={RepettoLorenzo}, name={Lorenzo Repetto}, email={lorenzo.repetto@calvino.edu.it}, country=it}
+\BrochureAddTaskAuthor{key={PalopBelen}, name={Belén Palop}, email={b.palop@ucm.es}, country=es}
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

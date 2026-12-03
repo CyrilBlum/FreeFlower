@@ -1,0 +1,122 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{1}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{La fourmi timide}
+\renewcommand{\taskCountry}{MX}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Une fourmilière a plusieurs pièces. Les pièces sont reliées par des tunnels.
+Chaque pièce a au moins $2$ ouvertures.
+
+{\centering%
+\begingroup\def\svgwidth{356.4px}\input{\taskGraphicsFolder/graphics/2026-MX-03-question_svg-tex.pdf_tex}\endgroup\par}
+
+Ani \raisebox{\dimexpr -0.5ex -0.8ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{44px}\input{\taskGraphicsFolder/graphics/2026-MX-03-ani_svg-tex.pdf_tex}\endgroup}, la fourmi timide, va voir la reine des fourmis \raisebox{-0.5ex}{\begingroup\def\svgwidth{39px}\input{\taskGraphicsFolder/graphics/2026-MX-03-queen_svg-tex.pdf_tex}\endgroup}.
+
+Ani ne passe que par des pièces qui ont exactement $2$ ouvertures.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Par quelles pièces Ani passe-t-elle pour aller jusqu’à la reine?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Voici la bonne réponse:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{356.4px}\input{\taskGraphicsFolder/graphics/2026-MX-03-solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Commence par compter le nombre d’ouvertures de chaque pièce. Ani ne passe pas par les pièces qui ont plus de deux ouvertures:
+
+\begin{itemize}
+  \item La pièce \textbf{B}, qui a $3$ ouvertures,
+  \item La pièce \textbf{E} qui a $4$ ouvertures,
+  \item La pièce \textbf{F} qui a $3$ ouvertures.
+\end{itemize}
+
+{\centering%
+\begingroup\def\svgwidth{356.4px}\input{\taskGraphicsFolder/graphics/2026-MX-03-explanation-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+La pièce \textbf{A} a deux ouvertures. Ani pourrait donc passer par la pièce A, mais elle ne pourrait pas aller plus loin, parce que la seule pièce qui suit, \textbf{E}, a $4$ ouvertures.
+
+Les pièces \textbf{C}, \textbf{D} et \textbf{G} ont deux ouvertures chacune. Le chemin passant par les pièces \textbf{C}, \textbf{D} et \textbf{G} est le seul qu’Ani peut prendre jusqu’à la reine. Tous les autres chemins jusqu’à la reine passent par au moins une pièce avec plus de $2$ ouvertures.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Les pièces de la fourmilière sont reliées par des tunnels. Les pièces et les tunnels forment un réseau. Il existe beaucoup de sortes de réseaux: des ordinateurs reliés les uns aux autres par internet (avec ou sans fil); des villes et les routes qui les relient; des gens reliés par des liens d’amitié, et ainsi de suite.
+
+Beaucoup de programmes informatiques travaillent avec des réseaux. Les calculateurs d’itinéraire sont un exemple connu: ils travaillent avec de grands réseaux de routes et autres voies de circulation. En informatique, les \emph{graphes} sont souvent utilisés pour représenter les réseaux. Les graphes ont des \emph{arêtes} (les liens entre des éléments) et des \emph{nœuds} (les éléments reliés).
+
+On peut aussi utiliser un graphe pour représenter les pièces et les tunnels de cet exercice du Castor. Les nœuds (les cercles sur l’image) représentent les pièces, et les arêtes (les lignes) sont les tunnels.
+
+{\centering%
+\begingroup\def\svgwidth{204.9px}\input{\taskGraphicsFolder/graphics/2026-MX-03-informatics-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+En informatique, il existe beaucoup d’algorithmes pour étudier les graphes et leurs propriétés. Ici, nous avons considéré le \emph{degré} des nœuds, c’est-à-dire le nombre d’arêtes reliées à un nœud.
+
+Dans cet exercice du Castor, la fourmi timide cherche un chemin de S à Z qui ne passe que par des nœuds de degré $2$. Dans les réseaux informatiques, les données \enquote{timides}, c’est-à-dire sensibles, cherchent aussi des chemins par des nœuds ayant un degré aussi bas que possible. En effet, les pirates informatiques préfèrent s’attaquer aux nœuds très connectés et visités (des \emph{hubs}) pour pouvoir accéder à autant de données que possible.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Théorie des graphes: \href{https://fr.wikipedia.org/wiki/Th\%C3\%A9orie_des_graphes}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Théorie\_des\_graphes}}
+  \item Degré des nœuds: \href{https://fr.wikipedia.org/wiki/Degr\%C3\%A9_(th\%C3\%A9orie_des_graphes)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Degré\_(théorie\_des\_graphes)}}
+  \item Routage: \href{https://fr.wikipedia.org/wiki/Routage}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Routage}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={UrenaMario}, name={Mario Urena}, email={mario.urena@secureit.com.mx}, country=mx}
+\BrochureAddTaskAuthor{key={CepedaMaria}, name={Maria Cepeda}, email={marimar@aurovirtual.com}, country=mx}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,167 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Petri-Ampeln}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Mit Petri-Netzen kann man das Verhalten von Systemen beschreiben.
+
+Ein einfaches Petri-Netz zeichnet man mit Kreisen und Quadraten. Ein Quadrat
+
+\begin{itemize}
+  \item hat \emph{Eingabekreise} (erkennbar an einem Pfeil vom Kreis zum Quadrat) und
+  \item \emph{Ausgabekreise} (erkennbar an einem Pfeil vom Quadrat zum Kreis).
+\end{itemize}
+
+Ein Kreis kann eine \emph{Marke} \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-DE-11-token_svg-tex.pdf_tex}\endgroup} enthalten. Enthält jeder Eingabekreis eines Quadrats eine Marke, dann \emph{schaltet} das Quadrat. Anschliessend gilt: Alle Eingabekreise sind leer, und jeder Ausgabekreis enthält eine Marke.
+
+Hier sind einige Beispiele. Nur beim dritten Beispiel schaltet das Quadrat \emph{nicht}.
+
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Vorher} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Nachher} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Quadrat geschaltet} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody1A_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody1B_svg-tex.pdf_tex}\endgroup}}} & {ja} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody2A_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody2B_svg-tex.pdf_tex}\endgroup}}} & {ja} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody3A_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody3B_svg-tex.pdf_tex}\endgroup}}} & {nein} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody4A_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{109px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody4B_svg-tex.pdf_tex}\endgroup}}} & {ja} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+\end{tblr}
+
+\par}
+
+Das folgende Petri-Netz beschreibt das Verhalten zweier Fussgängerampeln.
+Marken geben an, ob eine Ampel rot oder grün ist.
+Zu Beginn ist Ampel $1$ grün und Ampel $2$ rot.
+
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[c,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody1-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{64.9px}\input{\taskGraphicsFolder/graphics/2026-DE-11-taskbody-Ampeln-compatible_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+\par}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Welche der folgenden Aussagen sind für das Netz und die zwei Ampeln sicher wahr? \\
+Es können mehrere Aussagen wahr sein.
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{enumerate}[A)]
+  \item Es kann niemals passieren, dass Ampel $1$ rot ist und gleichzeitig Ampel $2$ grün ist.
+  \item Die Kreise in diesem Petri-Netz enthalten insgesamt niemals mehr als $3$ Marken.
+  \item Die beiden Ampeln sind niemals gleichzeitig rot.
+  \item Die beiden Ampeln sind niemals gleichzeitig grün.
+\end{enumerate}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Die Antworten B und D sind sicher wahr, die Antworten A und C sind hingegen falsch.
+
+Im Ampel-Petri-Netz schalten nacheinander $4$ Quadrate, bis das Netz wieder im Ausgangszustand ist.  Wir schauen uns diese vier Schritte an.  Zur leichteren Erklärung haben wir die Quadrate mit Buchstaben benannt.
+
+{\centering%
+\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-11-expla0-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+\textbf{Schritt 1:} Im Anfangszustand oben schaltet nur Quadrat b, denn es ist das einzige Quadrat, bei dem alle Eingabekreise eine Marke enthalten. Danach ist der Eingabekreis von b leer, und jeder seiner Ausgabekreise enthält eine Marke:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-11-expla1-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+In diesem Zustand sind beide Ampeln rot. Also ist Antwort C falsch.
+
+\begin{BrochureNoBreak}
+\textbf{Schritt 2:} Nur Quadrat c schaltet. Daraus ergibt sich dieser nächste Zustand:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-11-expla2-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+In diesem Zustand ist Ampel $1$ rot, während Ampel $2$ grün ist. Also ist Antwort A falsch.
+
+\begin{BrochureNoBreak}
+\textbf{Schritt 3:} Nur Quadrat d schaltet. Daraus ergibt sich dieser nächste Zustand:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-11-expla3-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Beide Ampeln sind rot. Auch hier sehen wir, dass Antwort C falsch ist.
+
+\textbf{Schritt 4:} Nur Quadrat a schaltet und bringt das System wieder in seinen Ausgangszustand.
+
+Diese vier Schritte können sich nur genau so wiederholen, und das gilt auch für die vier gezeigten Zustände. Darunter ist kein Zustand, in dem beide Ampeln gleichzeitig grün sind. Also ist Antwort D richtig. Ausserdem gibt es keinen Zustand, in dem die Kreise im Petri-Netz mehr als $3$ Marken enthalten. Also ist auch Antwort B richtig.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Diese Biberaufgabe verwendet eine vereinfachte Form von \emph{Petri-Netzen}, einem formalen Modell aus der theoretischen Informatik. Petri-Netze wurden in den 1960er-Jahren von \emph{Carl Adam Petri} eingeführt, der sie im Rahmen seiner Doktorarbeit entwickelte, um Prozesse zu untersuchen, bei denen mehrere Aktionen parallel ablaufen können.
+
+Ein wesentlicher Vorteil von Petri-Netzen besteht darin, dass sich Nebenläufigkeit, Synchronisation und die gemeinsame Nutzung von Ressourcen anschaulich und übersichtlich darstellen lassen. Dadurch können Systemzustände und Zustandsübergänge präzise untersucht werden, während das Modell gleichzeitig leicht verständlich und intuitiv bleibt.
+
+Petri-Netze werden in vielen praktischen Bereichen eingesetzt, beispielsweise bei Ampelsteuerungen, Kommunikationsprotokollen, Produktions- und Arbeitsabläufen, Betriebssystemen und verteilten Systemen. Diese Aufgabe zeigt, wie sich mit Petri-Netzen reale Systeme modellieren und deren Sicherheitseigenschaften überprüfen lassen – zum Beispiel die Eigenschaft, dass zwei Ampeln niemals gleichzeitig grün sind.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+Petri-Netz: \href{https://de.wikipedia.org/wiki/Petri-Netz}{\BrochureUrlText{https://de.wikipedia.org/wiki/Petri-Netz}} \\
+Petri-Netz: \href{https://edutechwiki.unige.ch/en/Petri_net}{\BrochureUrlText{https://edutechwiki.unige.ch/en/Petri\_net}}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+
+\newpage}{}

@@ -1,0 +1,143 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{1}
+\setcounter{taskAgeDifficulty7to8}{1}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Pile di laptop}
+\renewcommand{\taskCountry}{CH}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Quattro bambini frequentano un corso di informatica. Ogni bambino usa sempre lo stesso laptop.
+
+Dopo la lezione mettono i loro laptop in $2$ contenitori. Li impilano in modo che il giorno dopo ognuno possa prendere il proprio laptop direttamente dall’alto, senza dover spostare gli altri laptop.
+
+Oggi, dopo la lezione, escono dall’aula in quest’ordine:
+
+\begin{enumerate}
+  \item Ali
+  \item Bea
+  \item Cleo
+  \item Dan
+\end{enumerate}
+
+Guardando l’orario delle lezioni, sanno già che domani arriveranno al corso di informatica in quest’ordine:
+
+\begin{enumerate}
+  \item Bea
+  \item Ali
+  \item Dan
+  \item Cleo
+\end{enumerate}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+In che modo i bambini devono disporre in pila i laptop oggi, uscendo dall’aula?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+{\centering%
+\begin{tblr}{colspec={ @{} Q[r,f] Q[co=1,l,m] Q[r,f] Q[co=1,l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {A)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerA-compatible_svg-tex.pdf_tex}\endgroup}} & {B)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerB-compatible_svg-tex.pdf_tex}\endgroup}} \\ 
+  {C)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerC-compatible_svg-tex.pdf_tex}\endgroup}} & {D)} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{176.1px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_answerD-compatible_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+\par}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La risposta corretta è B.
+
+Verifichiamo se ciascuna delle quattro opzioni di risposta è compatibile con l’ordine di oggi e con quello di domani.
+
+\textbf{Risposta B}: Domani, quando vorranno riprenderli, Bea e Ali li ritireranno uno dopo l’altro dal contenitore di sinistra, mentre Dan e Cleo faranno lo stesso da quello di destra.
+
+Quando domani i bambini vogliono prendere i loro laptop, Bea e Ali prendono i loro laptop uno dopo l’altro dal contenitore di sinistra, e Dan e Cleo prendono i loro laptop uno dopo l’altro dal contenitore di destra. La risposta B è quindi corretta.
+
+\textbf{Risposta A}: Oggi i bambini possono impilare i laptop come nella risposta A: Ali mette il suo laptop nel contenitore di sinistra, Bea il suo in quella di destra, poi Cleo il suo in quello di sinistra e Dan il suo in quello di destra.
+
+Ma domani Bea arriva per prima: per prendere il suo laptop deve prima togliere il laptop di Dan dal contenitore di destra. La risposta A è quindi sbagliata.
+
+\textbf{Risposta C}: Oggi i bambini \emph{non} possono impilare i laptop come nella risposta C:  Ali mette per primo il suo laptop in uno dei contenitori, quindi il suo laptop può stare solo in fondo al contenitore; qui invece il laptop di Ali si trova in cima al contenitore di destra. La risposta C è quindi sbagliata.
+
+\textbf{Risposta D}: Oggi i bambini possono impilare i laptop come nella risposta D: Ali mette il suo laptop nel contenitore di destra, Bea il suo in quello di sinistra, poi Cleo il suo in quello di destra e Dan il suo in quello di sinistra. Sono disposti come nella risposta A, ma con i contenitori invertiti.
+
+Anche in questo caso, domani Bea non può prendere per prima il suo laptop senza togliere prima il laptop di Dan dal contenitore, che questa volta è quello di sinistra.  Anche la risposta D è quindi sbagliata.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Dai contenitori si può prelevare sempre e solo il laptop che si trova in cima. Il computer inserito per ultimo nel contenitore deve essere rimosso per primo. I due laptop in un contenitore formano infatti una pila.
+
+Anche in informatica esiste una struttura dati analoga, la \emph{pila} (spesso indicata con il termine inglese \enquote{stack}), utile per memorizzare temporaneamente dei dati durante l’esecuzione di un calcolo.
+
+Quando utilizza una pila, un programma può eseguire due operazioni: inserire un elemento in cima (push) oppure rimuovere l’elemento che si trova attualmente in cima (pop). In questo modo uno stack realizza il principio di memorizzazione \emph{LIFO} (abbreviazione dell’inglese: last in, first out).
+
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[c,m] @{} }
+  \SetCell{f}{\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\dp\strutbox \relax}{\begingroup\def\svgwidth{50.5px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_TiCT-push2_svg-tex.pdf_tex}\endgroup}}} & \SetCell{f}{\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\dp\strutbox \relax}{\begingroup\def\svgwidth{26.7px}\input{\taskGraphicsFolder/graphics/2026-CH-03a_TiCT-pop2_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {PUSH} & {POP}
+\end{tblr}
+
+\par}
+
+Se i bambini avessero un solo contenitore, i laptop potrebbero formare una sola pila.  Allora, secondo il principio LIFO, all’inizio della lezione di informatica i bambini dovrebbero prendere i laptop esattamente nell’ordine inverso rispetto a quello in cui li hanno messi nel contenitore alla fine della lezione precedente. Con due contenitori i bambini hanno più possibilità di impilare e riprendere i laptop. Una seconda pila aumenta quindi la flessibilità: in questo modo, grazie allo schema scelto dai bambini, domani i computer potranno essere recuperati in un ordine diverso rispetto al semplice inverso di quello odierno.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item \emph{Pila (stack, LIFO)}: \href{https://it.wikipedia.org/wiki/Pila_(informatica)}{\BrochureUrlText{https://it.wikipedia.org/wiki/Pila\_(informatica)}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={FrohlichNadine}, name={Nadine Fröhlich}, email={nadine.froehlich@unibas.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={TabeshYahya}, name={Yahya Tabesh}, email={yahya.tabesh@gmail.com}, country=ir}
+\BrochureAddTaskAuthor{key={TemplonuevoEzra}, name={Ezra Templonuevo}, email={ejtemplonuevo@gmail.com}, country=ph}
+\BrochureAddTaskAuthor{key={EscherleANora}, name={Nora A.~Escherle}, email={nora.escherle@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

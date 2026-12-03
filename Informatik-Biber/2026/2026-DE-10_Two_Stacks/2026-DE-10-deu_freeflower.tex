@@ -1,0 +1,129 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{3}
+\setcounter{taskAgeDifficulty9to10}{2}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Muddys Methode}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Auf einem Förderband kommen Früchte in folgender Reihenfolge an: zuerst Äpfel \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{13.7px}\input{\taskGraphicsFolder/graphics/2026-DE-10-apple_svg-tex.pdf_tex}\endgroup}, dann Bananen \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{25.3px}\input{\taskGraphicsFolder/graphics/2026-DE-10-banana_svg-tex.pdf_tex}\endgroup} und schliesslich Birnen \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{11.5px}\input{\taskGraphicsFolder/graphics/2026-DE-10-pear_svg-tex.pdf_tex}\endgroup}.
+
+Muddy der Maulwurf möchte wissen, ob von jeder Sorte gleich viele Früchte über das Förderband kommen.  Muddy kann Äpfel, Bananen und Birnen voneinander unterscheiden.  Leider kann Muddy nicht zählen, hat aber zwei Körbe zur Hand, die er auch voneinander unterscheiden kann.
+
+{\centering%
+\begingroup\def\svgwidth{212.9px}\input{\taskGraphicsFolder/graphics/2026-DE-10-taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+Mit den Früchten und den Körben kann er Folgendes machen:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-putinto1_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-putinto2_svg-tex.pdf_tex}\endgroup}} & {eine Frucht in einen der Körbe legen} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-takefrom1_svg-tex.pdf_tex}\endgroup}} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-takefrom2_svg-tex.pdf_tex}\endgroup}} & {eine beliebige Frucht (Muddy kann nicht sehen, welche) aus einem der Körbe nehmen und beiseite legen} \\ 
+  \SetCell[c=2]{}{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-DE-10-putaside_svg-tex.pdf_tex}\endgroup}} & & {eine Frucht vom Band nehmen und beiseite legen}
+\end{tblr}
+
+Damit hat Muddy sich eine Methode überlegt, wie er mit den Früchten auf dem Förderband umgeht. Er wendet diese Methode auf jede neue Frucht an, die bei ihm ankommt.  Das macht er solange, bis das Förderband leer ist oder er versucht, eine Frucht aus einem leeren Korb zu nehmen.  Wenn dann das Förderband leer ist und beide Körbe ebenfalls leer sind, sind gleich viele Äpfel, Bananen und Birnen über das Band gekommen.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Wie sieht Muddys Methode aus?
+
+{\centering%
+\begingroup\def\svgwidth{360.8px}\input{\taskGraphicsFolder/graphics/2026-DE-10-question-deu-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Muddy hat sich diese Methode überlegt: Er legt alle Äpfel in Korb $1$ und alle Bananen in Korb $2$ - oder umgekehrt. Für jede Birne auf dem Förderband nimmt er anschliessend genau einen Apfel und eine Banane aus den Körben und legt dann auch die Birne beiseite.
+
+{\centering%
+\begingroup\def\svgwidth{252.5px}\input{\taskGraphicsFolder/graphics/2026-DE-10-solution-deu-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+Nur wenn gleich viele Äpfel, Bananen und Birnen über das Band gekommen sind, werden gleichzeitig beide Körbe und das Förderband leer sein.  Genauer betrachtet gibt es mehrere Fälle, in denen Muddy aufhört, seine Methode anzuwenden:
+
+\nopagebreak
+
+\textbf{Fall 1:} Mindestens ein Korb ist leer, aber es ist noch mindestens eine Birne auf dem Band.  Dann sind, …
+\end{BrochureNoBreak}
+
+\begin{itemize}
+  \item falls der Apfelkorb leer ist, mehr Birnen als Äpfel über das Band gekommen;
+  \item falls der Bananenkorb leer ist, mehr Birnen als Bananen über das Band gekommen.
+\end{itemize}
+
+\textbf{Fall 2:} Das Förderband ist leer, aber in mindestens einem Korb liegen noch Früchte. Dann sind, …
+
+\begin{itemize}
+  \item falls noch Äpfel im Korb liegen, weniger Birnen als Äpfel über das Band gekommen;
+  \item falls noch Bananen im Korb liegen, weniger Birnen als Bananen über das Band gekommen.
+\end{itemize}
+
+\textbf{Fall 3:} Das Förderband und beide Körbe sind leer.  Dann sind von allen Sorten gleich viele Früchte über das Band gekommen.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Muddy nutzt zwei Körbe, um die Anzahl der Früchte zu vergleichen.  Genauer betrachtet verwendet er die Körbe, um die Äpfel und Bananen solange zu \enquote{speichern}, bis die Birnen kommen.  Weil er Äpfel und Bananen getrennt voneinander speichert, kann er, ohne hinzusehen, für jede Birne auf dem Band aus jedem Korb eine Frucht nehmen und sicher sein, dass er insgesamt einen Apfel und eine Banane genommen hat.
+
+In der Informatik gibt es eine ähnliche Struktur wie in dieser Biberaufgabe: Sie besteht aus einem Eingabeband (wie Muddys Förderband) und zwei \emph{Kellern} (das sind Speicher, wie Muddys Körbe) und wird als \emph{Zweikellerautomat} bezeichnet.  Der Unterschied ist, dass im Gegensatz zu Muddys Körben in den Kellern Ordnung herrscht: Was zuletzt in den Keller gelegt wurde, wird als erstes wieder herausgenommen.
+
+Generell spielen \emph{Automaten} in der theoretischen Informatik eine wichtige Rolle.  Ein Informatik-Automat liest Eingabesymbole, führt abhängig vom Symbol und seinem aktuellen Zustand Aktionen aus und geht in einen Folgezustand über. Die Eingabe wird akzeptiert, wenn das Wort komplett gelesen und ein Zielzustand erreicht wurde. Die Menge aller akzeptierten Wörter ist die Sprache, die der Automat erkennt.  Ein Automat definiert also eine \emph{formale Sprache}, die alternativ auch durch eine \emph{formale Grammatik} beschrieben werden kann.
+
+Generell besteht in der theoretischen Informatik eine fundamentale Verbindung zwischen \emph{formalen Sprachen} (Mengen von Wörtern), \emph{formalen Grammatiken} (den Regelwerken, die diese Sprachen erzeugen) und \emph{Automaten} (den Maschinen-Modellen, die diese Sprachen erkennen bzw. akzeptieren).  Bestimmte Arten von Automaten entsprechen dabei bestimmten Arten von Grammatiken und damit Sprachen.  Zum Beispiel wird eine Sprache, die von einem Kellerautomaten mit nur einem Keller akzeptiert wird, in der \emph{Chomsky-Hierarchie} formaler Sprachen als kontextfreie Sprache bezeichnet. Typische Computersprachen wie Programmier- oder Auszeichnungssprachen (z. B. HTML) sind kontextfrei und lassen sich durch effiziente Algorithmen schnell verarbeiten.
+
+Mit einem Keller bzw. Korb könnte Muddy zwei Fruchtsorten vergleichen, mit zwei Kellern drei. Und so weiter? Nein, tatsächlich macht der zweite Keller schon den entscheidenden Unterschied, und weitere Keller bringen keinen zusätzlichen Vorteil.  Es ist nämlich eine bekannte Tatsache in der Informatik, dass ein Kellerautomat mit zwei Kellern bereits eine Turingmaschine simulieren kann.  Die Turingmaschine steht an der Spitze der Chomsky-Hierarchie und kann jede formale Sprache erkennen, die überhaupt berechenbar ist. Sie - und damit auch der Zweikellerautomat - ist genauso mächtig wie jeder moderne Computer.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item kontextfreie Sprache (CFL – context-free language): \href{https://de.wikipedia.org/wiki/Kontextfreie_Sprache}{\BrochureUrlText{https://de.wikipedia.org/wiki/Kontextfreie\_Sprache}}
+  \item Zweikellerautomat: \href{https://de.wikipedia.org/wiki/Zweikellerautomat}{\BrochureUrlText{https://de.wikipedia.org/wiki/Zweikellerautomat}} (\href{https://de.wikipedia.org/wiki/Kellerautomat}{\BrochureUrlText{https://de.wikipedia.org/wiki/Kellerautomat}})
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwendjoch.de}, country=de}
+
+\newpage}{}

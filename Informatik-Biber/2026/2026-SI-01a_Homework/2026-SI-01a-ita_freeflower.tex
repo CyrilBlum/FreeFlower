@@ -1,0 +1,125 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{2}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Compiti a casa}
+\renewcommand{\taskCountry}{SI}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Sarah svolge i compiti in modo sistematico, uno dopo l’altro. Come compito successivo sceglie sempre quello che richiede meno tempo. Lo fa all’inizio e ogni volta che ne finisce uno.
+
+Oggi Sarah ha cinque compiti. Prima annota ogni compito e quanto tempo le serve per farlo. Poi comincia.
+
+\begin{BrochureNoBreak}
+Dopo aver lavorato per $50$ minuti, si ricorda che deve anche portare a spasso il cane per $20$ minuti.  Annota anche questo come compito:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{263.4px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-taskbody-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+In quale ordine Sarah svolge i compiti?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+La risposta corretta è la seguente:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{343.5px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-solution-brochure_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Sarah seleziona sempre il compito che richiede meno tempo. Per individuarlo facilmente, disponiamo i compiti in una lista ordinata in base alla durata, in modo che la prossima attività da svolgere si trovi sempre in prima posizione.
+
+{\centering%
+\begingroup\def\svgwidth{212.9px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-explanation1_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{tblr}{colspec={ @{} Q[r,h] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{212.9px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-explanation2_svg-tex.pdf_tex}\endgroup}} & {Per primo sceglie inglese \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-english_svg-tex.pdf_tex}\endgroup}, il compito più veloce di tutti.} \\ 
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{212.9px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-explanation3_svg-tex.pdf_tex}\endgroup}} & {Poi sceglie il compito di musica \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-music_svg-tex.pdf_tex}\endgroup}. Quando lo ha finito, ha lavorato in tutto $45$ minuti.} \\ 
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{212.9px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-explanation4_svg-tex.pdf_tex}\endgroup}} & {Sceglie il compito successivo: matematica \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-math_svg-tex.pdf_tex}\endgroup}.} \\ 
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{256.2px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-explanation5_svg-tex.pdf_tex}\endgroup}} & {Dopo $5$ minuti di calcoli concentrati, si ricorda della passeggiata di $20$ minuti con il cane. Questo compito viene aggiunto alla lista rimanente e messo al primo posto, in base al tempo che richiede.} \\ 
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{256.2px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-explanation6_svg-tex.pdf_tex}\endgroup}} & {Ora Sarah porta a spasso il cane \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-walkthedog_svg-tex.pdf_tex}\endgroup}.} \\ 
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{256.2px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-explanation7_svg-tex.pdf_tex}\endgroup}} & {Poi sceglie il compito successivo della lista, ovvero chimica \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-science_svg-tex.pdf_tex}\endgroup}.}
+\end{tblr}
+
+
+
+\begin{tblr}{colspec={ @{} Q[r,h] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{256.2px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-explanation8_svg-tex.pdf_tex}\endgroup}} & {Infine Sarah sceglie il compito più lungo di tutti: informatica \raisebox{\dimexpr -0.5ex -0.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{18px}\input{\taskGraphicsFolder/graphics/2026-SI-01a-informatics_svg-tex.pdf_tex}\endgroup}.  Ora la sua lista dei compiti è finalmente vuota.}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Tra i compiti ancora da svolgere, Sarah sceglie sempre quello che richiede meno tempo. Questa strategia è nota in informatica con il nome di \emph{Shortest Job Next} (\enquote{prima il lavoro più breve})…
+
+Si tratta di una regola di pianificazione che, per esempio, i sistemi operativi dei computer usano per decidere quale compito la CPU del computer deve eseguire come prossimo. Il sistema operativo sceglie, dalla lista dei compiti non ancora conclusi, quello che probabilmente richiede il tempo di esecuzione più breve.  Affinché questa scelta non faccia perdere tempo inutilmente, di solito la lista viene gestita come una \emph{coda di priorità}, dalla quale si può scegliere il compito successivo in modo efficiente.  I compiti possono aggiungersi in momenti diversi ed essere inseriti nella coda, come la passeggiata con il cane in questo compito del Castoro. In ogni caso, il nuovo compito può essere scelto solo quando il compito in corso è terminato.
+
+Il vantaggio di Shortest Job Next è che i compiti brevi vengono svolti rapidamente, senza lunghe attese. Ai compiti più lunghi però può capitare di dover aspettare molto a lungo (in informatica si dice anche che \enquote{muoiono di fame}, in inglese \emph{starvation}), se continuano ad aggiungersi nuovi compiti brevi.  Tuttavia, in questo problema del Castoro nessuno rischia di rimanere \enquote{affamato}, né Sarah né il suo cane: per fortuna i compiti non sono così tanti e se ne aggiunge uno solo.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Shortest Job Next (anche Shortest Job First): \href{https://it.wikipedia.org/wiki/Shortest_job_first}{\BrochureUrlText{https://it.wikipedia.org/wiki/Shortest\_job\_first}}
+  \item Coda di priorità: \href{https://it.wikipedia.org/wiki/Coda_di_priorit\%C3\%A0}{\BrochureUrlText{https://it.wikipedia.org/wiki/Coda\_di\_priorità}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={CerarSpela}, name={Špela Cerar}, email={spela.cerar@pef.uni-lj.si}, country=si}
+\BrochureAddTaskAuthor{key={CavalcanteLeonardo}, name={Leonardo Cavalcante}, email={leonardo.cavalcante@upmat.com.br}, country=br}
+\BrochureAddTaskAuthor{key={AubakirovMaxat}, name={Maxat Aubakirov}, email={max_aubakirov@daryn.kz}, country=kz}
+\BrochureAddTaskAuthor{key={MukundMadhavan}, name={Madhavan Mukund}, email={madhavan@cmi.ac.in}, country=in}
+\BrochureAddTaskAuthor{key={PageHarriet}, name={Harriet Page}, email={harriet.page@raspberrypi.org}, country=uk}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

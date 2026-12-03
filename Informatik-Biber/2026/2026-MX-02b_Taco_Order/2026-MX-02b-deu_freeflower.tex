@@ -1,0 +1,140 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Tacos für lau!}
+\renewcommand{\taskCountry}{MX}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Tacos \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-taco_svg-tex.pdf_tex}\endgroup} sind ein schnell zubereitetes Gericht aus Mexiko. Eine Taquería verspricht: \enquote{Wenn wir für eine Bestellung von höchstens $7$ Tacos länger als $15$ Minuten brauchen, ist sie kostenlos.}
+
+Die Taquería hat drei Köche, die für die verschiedenen Taco-Sorten unterschiedlich lange brauchen (in Minuten \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-stopwatch_svg-tex.pdf_tex}\endgroup}):
+
+\begin{adjustwidth}{1.5em}{0em}
+\begin{tblr}{ @{} Q[l,m] Q[c,m] Q[c,m] Q[c,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Taco-Sorte} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Ana} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Beto} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Carlos} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {Poulet \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-chicken_svg-tex.pdf_tex}\endgroup}} & {5} & {3} & {5} \\ 
+  {Fleisch \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}} & {3} & {5} & {5} \\ 
+  {Vegetarisch \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}} & {2} & {11} & {11}
+\end{tblr}
+
+
+\end{adjustwidth}
+
+Bei einer neuen Bestellung werden die bestellten Tacos der Reihe nach den Köchen zugeteilt, und zwar nach diesen Regeln:
+
+\begin{enumerate}
+  \item Wähle nur einen Koch, der bisher höchstens $9$ Minuten braucht.  Gibt es so einen Koch nicht, wähle nur nach Regel $2$.
+  \item Wähle den Koch, der den Taco am schnellsten zubereiten kann. Bei Gleichstand den, der bisher am wenigsten Zeit braucht. Bei nochmal Gleichstand nach dem Alphabet.
+\end{enumerate}
+
+Wenn alle Tacos zugeteilt sind, legen die Köche gleichzeitig los. Wenn dann ein Koch länger als $15$ Minuten braucht, sind die Tacos für lau!
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+\begin{wrapfigure}{r}{1.5cm}\vspace{-1.5em}\qrcode[height=1.5cm,level=L]{https://wettbewerb.informatik-biber.ch/?action=question_standalone&que_id=4481&t=41c6265360820ee2}\end{wrapfigure}
+
+Finde eine Bestellung, für die die Taquería mehr als 15 Minuten braucht.
+
+Scanne den QR-Code, um auf die interaktive Version dieser Übung zuzugreifen.
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Um eine kostenlose Bestellung zu erhalten, muss einer der drei Köche für \enquote{seine} Tacos mehr als $15$ Minuten brauchen. Das kann man insbesondere mit dieser Strategie erreichen: Weise einem Koch, der bisher höchstens $9$ Minuten braucht, einen Taco zu, für den er mehr als $6$ Minuten braucht.
+
+Man sieht, dass das nur bei Beto und Carlos geht, mit einem vegetarischen Taco ($11$ Minuten). Dazu muss Ana für ihre bisherige Zuteilung schon mehr als $9$ Minuten brauchen, sonst würde dieser Taco nach Regel $2$ ihr zugeteilt.
+
+Also beschäftigen wir Ana mit z.B. $4$ mal \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup} ($12$ Minuten). Mit weiteren $2$ mal \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup} bekommen Beto und Carlos je $5$ Minuten. Dann braucht man nur noch einmal \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup} zu bestellen. Der wird dann nämlich Beto zugeteilt, so dass er für seine Zuteilung $16$ Minuten braucht - die Tacos \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-taco_svg-tex.pdf_tex}\endgroup} sind für lau!
+
+Es gibt $11$ verschiedene Möglichkeiten, am Anfang Tacos zu bestellen, die alle Ana zugeteilt werden und für die sie mehr als $9$ Minuten braucht (\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-chicken_svg-tex.pdf_tex}\endgroup} kommt darin nicht vor, weil Beto und Carlos bei dieser Sorte schneller sind als Ana):
+
+\begin{itemize}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup} (in $4$ verschiedenen Reihenfolgen)
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup} (in $6$ verschiedenen Reihenfolgen)
+\end{itemize}
+
+Danach müssen wir entweder Beto oder Carlos mit Vegi auf mindestens $16$ Minuten bringen. Dafür gibt es $4$ Möglichkeiten:
+
+\begin{itemize}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-chicken_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}
+\end{itemize}
+
+Es gibt also $11$ \ensuremath{\times} $4$ = $44$ Möglichkeiten, die Taquería zu überlasten und kostenlos zu essen. Bei insgesamt $2.187$ möglichen Bestellungen ist die Chance mit ca. $2$ \% aber nicht allzu gross.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Die Regeln der Taquería in dieser Biberaufgabe haben das Ziel, die Bestellungen schnell abzuarbeiten. Allerdings gibt es bestimmte Bestellungen, für die diese Regeln kein optimales Ergebnis liefern. Nun kann man versuchen, wie ein Angreifer diese Tatsache auszunutzen, um kostenlose Tacos zu bekommen.  Die Taquería wiederum könnte dann die Regeln anpassen, um weitere Angriffe abzuwehren. Zum Beispiel könnte sie eine weitere Regel einbauen: Wenn ein Taco die Arbeitszeit des ausgewählten Kochs über $15$ Minuten steigert, dann nimm einen anderen Koch. Aber hält das \emph{alle} Angriffe ab? Leider nicht! Fallen dir Regeln ein, die absolut sicher sind?
+
+In der Informatik ist die Strategie, für einen Algorithmus eine möglichst schwierig zu bearbeitende Eingabe zu finden, auch als \emph{adversarial attack} bekannt.  Man nimmt dabei die Rolle eines Angreifers ein und versucht einen Verteidiger zu etwas zu bringen, was er eigentlich nicht möchte.  Eine besondere Rolle spielen adversarial attacks für KI-Systeme: Mit gezielt manipulierten Trainingsdaten können bei künstlichen neuronalen Netzen Fehlverhalten ausgelöst werden.
+
+Bei Informatiksystemen bzw. den sie steuernden Programmen kann es also Regeln bzw. Algorithmen geben, die anfällig für gezielte Angriffe sind. Im harmlosesten Fall kann dies zu einem langsameren Ablauf führen, oder das Programm stürzt ab. Schlimmer wäre es, wenn Angreifer eine Anfälligkeit ausnutzen, um unberechtigt auf Daten zuzugreifen oder gar beliebige Programme auszuführen. Daher führen Sicherheitsexperten bewusst solche Angriffe selber durch, um mögliche Fehler zu identifizieren und rechtzeitig zu beheben. Das nennt man \emph{Adversarial Testing}.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Lastverteilung: \href{https://de.wikipedia.org/wiki/Lastverteilung_(Informatik)}{\BrochureUrlText{https://de.wikipedia.org/wiki/Lastverteilung\_(Informatik)}}
+  \item Adversarial Attack: \href{https://de.wikipedia.org/wiki/Adversarial_Attack}{\BrochureUrlText{https://de.wikipedia.org/wiki/Adversarial\_Attack}}
+  \item Adversarial Testing: \href{https://www.security-insider.de/was-ist-adversarial-testing-a-4d8f9ad661ac79548140fe547cfd5152/}{\BrochureUrlText{https://www.security-insider.de/was-ist-adversarial-testing-a-4d8f9ad661ac79548140fe547cfd5152/}}
+  \item Softwaretest / Sicherheitstest: \href{https://de.wikipedia.org/wiki/Softwaretest}{\BrochureUrlText{https://de.wikipedia.org/wiki/Softwaretest}}, \href{https://de.wikipedia.org/wiki/Sicherheitstest_(Software)}{\BrochureUrlText{https://de.wikipedia.org/wiki/Sicherheitstest\_(Software)}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={CepedaMaria}, name={Maria Cepeda}, email={marimar@aurovirtual.com}, country=mx}
+\BrochureAddTaskAuthor{key={CepedaCesar}, name={Cesar Cepeda}, email={cesar@cgnix.com}, country=mx}
+\BrochureAddTaskAuthor{key={SotomayorEmma}, name={Emma Sotomayor}, email={emmasoce@gmail.com}, country=mx}
+\BrochureAddTaskAuthor{key={DuanHeather}, name={Heather Duan}, email={duanmenghua@seedasdan.org}, country=hk}
+\BrochureAddTaskAuthor{key={KimDoyong}, name={Doyong Kim}, email={emelmuse@gmail.com}, country=kr}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={WillekesKyra}, name={Kyra Willekes}, email={kwillekes@eljakim.nl}, country=nl}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+
+\newpage}{}

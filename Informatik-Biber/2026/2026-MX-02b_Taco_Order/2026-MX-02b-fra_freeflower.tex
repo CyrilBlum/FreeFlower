@@ -1,0 +1,141 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Commande de tacos}
+\renewcommand{\taskCountry}{MX}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Les tacos sont des plats vite préparés venant du Mexique. Un restaurant de tacos promet que s’il a besoin de plus de $15$ minutes pour préparer un commande de moins de $8$ tacos, la commande est gratuite.
+
+Le restaurant de tacos a trois cuisiniers qui ont besoin de plus ou moins de temps (en minutes \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-stopwatch_svg-tex.pdf_tex}\endgroup} dans le tableau ci-dessous) pour préparer les différentes sortes de tacos:
+
+\begin{adjustwidth}{1.5em}{0em}
+\begin{tblr}{ @{} Q[l,m] Q[c,m] Q[c,m] Q[c,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Sorte de tacos} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Ana} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Beto} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Carlos} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {Poulet \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-chicken_svg-tex.pdf_tex}\endgroup}} & {5} & {3} & {5} \\ 
+  {Bœuf \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}} & {3} & {5} & {5} \\ 
+  {Légumes \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}} & {2} & {11} & {11}
+\end{tblr}
+
+
+\end{adjustwidth}
+
+Lors d’une nouvelle commande, chaque taco à préparer est assigné à un cuisinier dans l’ordre de commande d’après les deux règles suivantes:
+
+\begin{enumerate}
+  \item On choisit un cuisinier qui n’a pas besoin de plus de $9$ minutes pour ses tacos déjà assignés. S’il n’y en a pas, on utilise seulement la règle $2$ pour choisir.
+  \item On choisit le cuisinier qui a besoin du moins de temps pour ce taco. Si plusieurs cuisiniers ont besoin du même temps, on choisit celui qui a besoin du moins de temps pour ses tacos déjà assignés. Si plusieurs cuisiniers ont besoin du même nombre de minutes, on choisit par ordre alphabétique.
+\end{enumerate}
+
+Lorsque tous les tacos sont assignés, tous les cuisiniers commencent en même temps. Si un cuisinier met plus de $15$ minutes, la commande est gratuite!
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+\begin{wrapfigure}{r}{1.5cm}\vspace{-1.5em}\qrcode[height=1.5cm,level=L]{https://concours.castor-informatique.ch/?action=question_standalone&que_id=4517&t=8d7dd7bd0a1373ee}\end{wrapfigure}
+
+Trouve une commande pour laquelle le restaurant de tacos a besoin de plus de 15 minutes.
+
+Scanne le code QR pour accéder à une version interactive de cet exercice.
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Il faut qu’un des cuisiniers ait besoin de plus de $15$ minutes pour qu’une commande soit gratuite. On peut y arriver avec cette stratégie: assigne un taco qui prend plus de $6$ minutes à un cuisinier qui a au moins $9$ minutes de travail déja prévues.
+
+On peut constater que ce n’est possible que pour Beto et Carlos avec le taco aux légumes ($11$ minutes). Pour cela, il faut qu’Ana ait déjà plus de $9$ minutes de travail assigné, sinon c’est elle qui devra faire le taco aux légumes.
+
+On commence donc par occuper Ana avec, par exemple, $4$ tacos au bœuf \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup} ($12$ minutes). Avec $2$ tacos au bœuf en plus, Beto et Carlos sont les deux occupés pour $5$ minutes. Il ne reste plus qu’à commander un taco aux légumes \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}, qui sera assigné à Beto. Beta aura besoin de $16$ minutes pour les tacos qui lui sont assignés – et tous les tacos seront gratuits!
+
+Il y a $11$ possibilités de commander des tacos qui seront tous assignés à Ana et pour lesquels elle aura besoin de plus de $9$ minutes (les tacos au poulet ne peuvent pas en faire partie, parce que Beto et Carlos ont besoin de moins de temps qu’Ana pour les faire):
+
+\begin{itemize}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup} (dans $4$ ordres différents)
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup} (dans $6$ ordres différents)
+\end{itemize}
+
+Ensuite, il faut encore assigner au moins $16$ minutes de travail à Beto ou Carlos en incluant un taco aux légumes. Il y a $4$ possibilités:
+
+\begin{itemize}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-chicken_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}
+  \item \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-beef_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}\raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-MX-02b-salad_svg-tex.pdf_tex}\endgroup}
+\end{itemize}
+
+Il y a donc $11$ x $4$ = $44$ possibilités de surcharger les cuisiniers du restaurant de tacos et de manger gratuitement. Cela représente 2\% des $2187$ commandes possibles en tout, alors le risque n’est pas trop grand pour le restaurant de tacos!
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Dans cet exercice du Castor, le but des règles du restaurant de tacos est de traiter les commandes le plus vite possible, mais il existe certaines commandes pour lesquelles ces règles ne mènent pas à un résultat optimal. On peut donc essayer de profiter de ces règles, comme si on était un adversaire du restaurant de tacos,  pour obtenir des tacos gratuits. D’un autre côté, le restaurant de tacos pourrait modifier ses règles pour éviter que d’autres ne l’\enquote{attaquent}. Il pourrait par exemple ajouter une règle comme celle-ci: \enquote{si un taco fait que le temps de travail total d’un cuisinier dépasse $15$ minutes, choisis un autre cuisinier}. Mais est-ce que cela éviterait \emph{toutes} les attaques? Malheureusement pas. As-tu une idée de règles qui seraient sûres?
+
+En informatique, on appelle la stratégie visant a trouver une entrée aussi difficile à traiter que possible pour un algorithme une \emph{attaque adversariale} ou \emph{attaque par exemples contradictoires}. On prend le rôle d’un adversaire et essaie de faire faire quelque chose qu’il ne veut pas à un défenseur. Ces attaques jouent un rôle important pour les intelligences artificielles: des données d’entraînement manipulées peuvent causer des comportements défaillants.
+
+Les systèmes informatiques et les programmes qui les pilotent peuvent avoir donc des règles et des algorithmes vulnérables à certaines attaques ciblées. Dans les cas anodins, cela peut mener à une exécution plus lente ou à un plantage du programme. Dans des cas plus graves, des pirates peuvent exploiter une vulnérabilité pour accéder sans autorisation à des données, voire pour exécuter n’importe quel programme. C’est pourquoi les experts en sécurité mènent eux-mêmes de telles attaques afin d’identifier d’éventuelles vulnérabilités et de les corriger à temps. C’est ce qu’on appelle les \emph{tests adversariaux}.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Répartition de charge: \href{https://fr.wikipedia.org/wiki/R\%C3\%A9partition_de_charge}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Répartition\_de\_charge}}
+  \item Attaque adversariale: \href{https://liora.io/adversarial-attack-quest-ce-que-cest-et-comment-proteger-lia-contre-cette-menace}{\BrochureUrlText{https://liora.io/adversarial-attack-quest-ce-que-cest-et-comment-proteger-lia-contre-cette-menace}}
+  \item Tests adversariaux: \href{https://auryth.ai/fr/glossary/adversarial-testing/}{\BrochureUrlText{https://auryth.ai/fr/glossary/adversarial-testing/}}
+  \item Test (de programme): \href{https://fr.wikipedia.org/wiki/Test_(informatique)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Test\_(informatique)}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={CepedaMaria}, name={Maria Cepeda}, email={marimar@aurovirtual.com}, country=mx}
+\BrochureAddTaskAuthor{key={CepedaCesar}, name={Cesar Cepeda}, email={cesar@cgnix.com}, country=mx}
+\BrochureAddTaskAuthor{key={SotomayorEmma}, name={Emma Sotomayor}, email={emmasoce@gmail.com}, country=mx}
+\BrochureAddTaskAuthor{key={DuanHeather}, name={Heather Duan}, email={duanmenghua@seedasdan.org}, country=hk}
+\BrochureAddTaskAuthor{key={KimDoyong}, name={Doyong Kim}, email={emelmuse@gmail.com}, country=kr}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={WillekesKyra}, name={Kyra Willekes}, email={kwillekes@eljakim.nl}, country=nl}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

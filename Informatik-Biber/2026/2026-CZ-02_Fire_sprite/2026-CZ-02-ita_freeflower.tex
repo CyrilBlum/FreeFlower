@@ -1,0 +1,113 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{3}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Il folletto di fuoco}
+\renewcommand{\taskCountry}{CZ}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Sul lago ci sono molte isole, collegate tra loro da passerelle.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-Taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+Il folletto di fuoco \raisebox{-0.5ex}{\begingroup\def\svgwidth{28.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-fire_svg-tex.pdf_tex}\endgroup} vuole raggiungere il focolare \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-rock_svg-tex.pdf_tex}\endgroup} sulla roccia e, lungo il percorso, vuole visitare il maggior numero possibile di isole.
+
+Il folletto deve camminare sulle passerelle, perché l’acqua del lago lo spegnerebbe.  Le passerelle, però, sono di legno e bruciano non appena il folletto ci passa sopra: per questo non può attraversare due volte la stessa passerella.  Le isole, invece, può visitarle anche più volte.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Qual è il numero massimo di isole che il folletto di fuoco può visitare?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La risposta corretta è $13$ isole.
+
+Per la spiegazione semplifichiamo la rappresentazione: disegniamo dei punti per le isole e delle linee per le passerelle.
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{137.8px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_division-compatible_svg-tex.pdf_tex}\endgroup}} & {Possiamo dividere le isole del lago in quattro sezioni: le quattro isole in basso (A), l’ultima isola prima della roccia, in alto (D), e, in mezzo, una sezione a sinistra (B) e una a destra (C).  Queste sezioni si possono esaminare indipendentemente l’una dall’altra, poiché tra due sezioni c’è al massimo una passerella.  Il folletto non può quindi andare avanti e indietro tra le sezioni.  In particolare, delle due sezioni centrali B e C può visitarne soltanto una, perché tra queste due sezioni non c’è nessuna passerella.  Infine notiamo che ci sono gruppi di isole collegati alle altre isole da un’unica passerella (vedi i rettangoli blu). Se il folletto ci entrasse, non potrebbe più tornare indietro e non riuscirebbe a raggiungere il focolare.  Non dobbiamo quindi tenere conto di questi gruppi.}
+\end{tblr}
+
+Ora esaminiamo le singole sezioni.
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{42.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_3_svg-tex.pdf_tex}\endgroup}} & {Nella sezione A ci sono quattro isole e abbastanza passerelle per visitarle tutte e quattro, usando ciascuna passerella al massimo una volta.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_6_svg-tex.pdf_tex}\endgroup}} & {Nella sezione B ci sono nove isole (senza contare quella nel rettangolo blu). Il folletto non può visitarle tutte: almeno un’isola resta esclusa. Se il folletto visitasse proprio quest’isola (contrassegnata da una stella), dovrebbe saltarne almeno altre due.  Nella sezione B il folletto può quindi visitare al massimo otto isole.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{55.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_7_svg-tex.pdf_tex}\endgroup}} & {La sezione C ha otto isole (senza contare quelle nei rettangoli blu). Anche qui almeno un’isola resta esclusa.  E anche qui vale lo stesso: se il folletto visitasse proprio quest’isola (contrassegnata da una stella), dovrebbe saltarne almeno altre due. Nella sezione C il folletto può quindi visitare al massimo sette isole.}
+\end{tblr}
+
+Riassumendo, il folletto di fuoco può visitare al massimo $4$ isole nella sezione A, al massimo $8$ isole nelle sezioni B e C (passando per la sezione B) e $1$ isola nella sezione D: in totale, quindi, $13$ isole.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Per la spiegazione abbiamo rappresentato le isole del lago e le passerelle tra di esse come un \emph{grafo}.  Questa struttura matematica è composta da un insieme di \emph{nodi} e da un altro insieme di coppie di nodi, chiamate \emph{archi}.  Le isole del lago si possono rappresentare in modo abbastanza diretto come un grafo, scegliendo le isole come nodi e le passerelle come archi.
+
+Modellare un problema con un grafo è utile, poiché per molte domande e molti problemi che riguardano i grafi l’informatica conosce algoritmi in grado di risolverli.  Spesso hanno un ruolo importante i \emph{cammini} nei grafi: un cammino è una sequenza di nodi in cui tra due nodi consecutivi c’è sempre un arco.
+
+Molti problemi sui grafi consistono nel trovare un cammino che soddisfi determinate condizioni.  In questo compito, per esempio, si cerca il cammino con il maggior numero di nodi che inizia dall’\enquote{isola di partenza} del folletto, in basso a sinistra, termina sulla roccia e in cui ciascun arco può comparire al massimo una volta.  In altri casi bisogna soddisfare condizioni simili, per esempio nella pianificazione del percorso di un robot che deve ispezionare delle tubature: il robot deve passare per tutti i tubi (= archi), percorrendo però in totale la distanza più breve possibile.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Grafo: \href{https://it.wikipedia.org/wiki/Grafo}{\BrochureUrlText{https://it.wikipedia.org/wiki/Grafo}}
+  \item Teoria dei grafi: \href{https://it.wikipedia.org/wiki/Teoria_dei_grafi}{\BrochureUrlText{https://it.wikipedia.org/wiki/Teoria\_dei\_grafi}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={VanicekJiri}, name={Jiří Vaníček}, email={vanicek@pf.jcu.cz}, country=cz}
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GeertAagrenDaniel}, name={Daniel Aagrén Geert}, email={danielaageert@gmail.com}, country=dk}
+\BrochureAddTaskAuthor{key={KaartoHeidi}, name={Heidi Kaarto}, email={heidi.kaarto@utu.fi}, country=fi}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={EscherleANora}, name={Nora A.~Escherle}, email={nora.escherle@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

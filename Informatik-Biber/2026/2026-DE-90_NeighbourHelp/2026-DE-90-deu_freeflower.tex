@@ -1,0 +1,154 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{4}
+\setcounter{taskAgeDifficulty11to13}{4}
+\renewcommand{\taskTitle}{Quartierhilfe}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Biber Belinda braucht dringend Baumstämme. Jeden Tag legt ein anderer Nachbar einen Baumstamm vor den Bau. Belinda möchte an jedem Tag mit der gleichen Wegbeschreibung den Baumstamm einsammeln. Hat Belinda den Baumstamm eingesammelt, will sie nicht mehr bei den nachfolgenden Nachbarn vorbeifahren. Kannst du Belinda helfen, diese Wegbeschreibung zu finden?
+
+Du kannst folgende Anweisungen verwenden:
+
+\begin{tblr}{colspec={ @{} Q[l,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Anweisung} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Erklärung} \\ 
+\specialrule{\lightrulewidth}{2pt}{3pt}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_move-compatible_svg-tex.pdf_tex}\endgroup}} & {Belinda bewegt sich genau ein Feld in Blickrichtung nach vorne. Landet Belinda auf einem Feld mit einem Baumstamm, sammelt sie diesen automatisch ein.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_turn-compatible_svg-tex.pdf_tex}\endgroup}} & {Belinda dreht sich am Ort nach rechts / links.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_repeat-compatible_svg-tex.pdf_tex}\endgroup}} & {Wenn du Anweisungen in den Block ziehst, werden diese wiederholt (\BrochureInlineCode{repeat} = wiederhole).} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_repeat_condition-compatible_svg-tex.pdf_tex}\endgroup}} & {Klicke auf das helle Feld und wähle aus, wie oft die Anweisungen wiederholt werden. \vspace{\BrochureParSkip}\\ Bei \BrochureInlineCode{until} wird geprüft, ob:\begin{itemize}
+  \item Belinda direkt vor einem Biberbau steht (\BrochureInlineCode{lodgeFront}).
+  \item Belinda den Baumstamm eingesammelt hat (\BrochureInlineCode{foundLog}).
+Trifft dies zu, endet die Wiederholung nach der letzten Anweisung im \BrochureInlineCode{repeat}-Block.
+\end{itemize}
+
+Wählst du nichts aus, werden die Anweisungen \emph{dauerhaft} wiederholt.}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+\begin{wrapfigure}{r}{1.5cm}\vspace{-1.5em}\qrcode[height=1.5cm,level=L]{https://wettbewerb.informatik-biber.ch/?action=question_standalone&que_id=4489&t=e0a37e32e98f27b5}\end{wrapfigure}
+
+Notiere eine Wegbeschreibung, mit der Belinda an allen drei Tagen den Baumstamm einsammelt. Sobald sie ihn hat, soll sie bei keinem nachfolgenden Nachbarn vorbeifahren.
+
+
+
+\wrapfill
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-90_1_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-90_2_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-90_3_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {\emph{Tag 1}} & {\emph{Tag 2}} & {\emph{Tag 3}}
+\end{tblr}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Eine richtige Lösung lautet wie folgt:
+
+\input{\taskFolder/\taskBrochureFile_verbatim0.tex}
+
+Um an allen Tagen zum Baumstamm zu gelangen, muss man als Erstes erkennen, dass der Weg durch ein wiederkehrendes Muster beschrieben werden kann:
+
+\input{\taskFolder/\taskBrochureFile_verbatim1.tex}
+
+Um am dritten Tag bis zum Nachbarn mit dem Baumstamm zu gelangen, schreibt man die Anweisungen des Musters dreimal hintereinander auf. Damit sammelt sie auch am ersten und zweiten Tag den Baumstamm auf. Die Wegbeschreibung würde somit insgesamt $27$ Anweisungen enthalten. Um die Beschreibung zu kürzen, kann man die Anweisungen des Musters auch wiederholt ausführen lassen. Dazu packt man sie in einen \BrochureInlineCode{repeat} - Block und wählt \BrochureInlineCode{3} Wiederholungen aus:
+
+\input{\taskFolder/\taskBrochureFile_verbatim2.tex}
+
+Damit enthält die Wegbeschreibung statt $27$ nur noch zehn Befehle.
+
+Wir haben jetzt eigentlich eine Wegbeschreibung für Belinda gefunden. Allerdings ist die Lösung mit \BrochureInlineCode{repeat} und einer festen Anzahl von Wiederholungen nicht ganz zufriedenstellend. Denn wenn das Biberdorf nicht aus drei, sondern z.B. aus fünf Bauten bestehen würde, müssten wir immer die Anzahl der Wiederholungen in der Wegbeschreibung anpassen.
+
+Das Problem lösen wir, indem wir Belindas zweite Einschränkung beachten: Hat Sie einen Baumstamm eingesammelt, möchte sie nicht mehr bei den nachfolgenden Nachbarn vorbeifahren. Genau das wäre aber der Fall, wenn wir \BrochureInlineCode{repeat} immer mit einer festen Anzahl an Wiederholungen festlegen. Damit würde Belinda am ersten Tag, obwohl sie den Baumstamm bereits beim ersten Nachbarn eingesammelt hat, immer noch zu Nachbar zwei und drei fahren. An Tag $2$ wäre es ähnlich.
+
+Daher nutzen wir die Bedingung \BrochureInlineCode{until foundLog} im \BrochureInlineCode{repeat} - Block statt einer konkreten Zahl:
+
+\input{\taskFolder/\taskBrochureFile_verbatim3.tex}
+
+Denn jetzt werden die Anweisungen des Musters nur so lange wiederholt, bis Belinda den Baumstamm eingesammelt hat. Bevor die Anweisungen im \BrochureInlineCode{repeat}- Block erneut ausgeführt werden, wird mithilfe der Bedingung \BrochureInlineCode{until foundLog} überprüft, ob bereits ein Baumstamm gefunden wurde. Wenn ja, werden die Anweisungen nicht nochmals ausgeführt und sie fährt nicht mehr zu den nachfolgenden Nachbarn weiter.
+
+\textbf{Beachte:} Obwohl Belinda den Baumstamm bereits nach dem vierten \BrochureInlineCode{move} aufgesammelt hat und damit die Bedingung \BrochureInlineCode{until foundLog} eigentlich erfüllt ist, werden dennoch die drei nachfolgenden Befehle ausgeführt. Denn die (erneute) Überprüfung mithilfe der Bedingung \BrochureInlineCode{until foundLog} erfolgt immer erst dann, wenn alle Befehle im \BrochureInlineCode{repeat} - Block vollständig ausgeführt worden sind. Daher stoppt Belinda nicht direkt nach dem Einsammeln des Baumstamms, sondern fährt noch weiter zu ihrer nächsten Startposition, jedoch nicht mehr zum nächsten Nachbar.
+
+\input{\taskFolder/\taskBrochureFile_verbatim4.tex}
+
+\begin{BrochureNoBreak}
+\textbf{Vertiefung:} Wir haben den Weg über ein Muster beschrieben. Das Muster wird im \BrochureInlineCode{repeat} - Block in zwei Abschnitte unterteilt:
+
+\nopagebreak
+
+Abschnitt $1$: Weg bis zum Baumstamm
+\end{BrochureNoBreak}
+
+\input{\taskFolder/\taskBrochureFile_verbatim5.tex}
+
+Abschnitt $2$: Weg weiter zur neuen Startposition
+
+\input{\taskFolder/\taskBrochureFile_verbatim6.tex}
+
+Unterteilst du dein Muster in diese beiden Abschnitte, kann Belinda einen beliebigen Weg zum Baumstamm \textbf{und} einen beliebigen Weg zur neuen Startposition (Position $1$ für den zweiten Baumstamm, Position $2$ für den dritten Baumstamm) fahren. Dennoch sammelt Belinda immer alle Baumstämme auf und fährt nie weiter zum nächsten Nachbarn.
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-DE-90_pattern_svg-tex.pdf_tex}\endgroup\par}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Eine \emph{Invariante} (hier: \emph{Schleifeninvariante}) ist eine Eigenschaft, die vor und nach jedem Durchlauf einer Schleife gültig ist. Sie hilft dabei, den Zustand eines Systems zu beschreiben und die Korrektheit eines Verfahrens zu überprüfen. Besonders häufig werden Invarianten bei Schleifen verwendet, um zu zeigen, dass bestimmte Bedingungen bei jedem Schleifendurchlauf erhalten bleiben. Bezogen auf unser Beispiel müssen wir unseren Biber so ausrichten, dass Startposition (vor dem Schleifendurchlauf) und Endposition (nach dem Schleifendurchlauf) identisch sind. Dabei definiert sich die jeweilige Start-/Endposition durch die Blickrichtung und durch den Standort des Bibers in Relation zum nächsten Biberbau.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Schleifeninvariante: \href{https://de.wikipedia.org/wiki/Schleifeninvariante}{\BrochureUrlText{https://de.wikipedia.org/wiki/Schleifeninvariante}}
+  \item Wiederholung: \href{https://de.wikipedia.org/wiki/Schleife_(Programmierung)}{\BrochureUrlText{https://de.wikipedia.org/wiki/Schleife\_(Programmierung)}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={SchmerenbeckDirk}, name={Dirk Schmerenbeck}, email={schmerenbeck@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={HartmannJens}, name={Jens Hartmann}, email={hartmannj@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={PelletJeanPhilippe}, name={Jean-Philippe Pellet}, email={jean-philippe.pellet@hepl.ch}, country=ch}
+\BrochureAddTaskAuthor{key={KinciusVaidotas}, name={Vaidotas Kinčius}, email={vaidotas.kincius@gmail.com}, country=lt}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+
+\newpage}{}

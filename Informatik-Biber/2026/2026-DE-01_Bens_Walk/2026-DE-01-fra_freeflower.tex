@@ -1,0 +1,149 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{2}
+\setcounter{taskAgeDifficulty7to8}{1}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Promenade au parc}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Il y a plusieurs lieux intéressants dans le parc des castors. Chacun de ces lieux porte une inscription composée des symboles \BrochureInlineCode{–} et \BrochureInlineCode{|}.
+
+{\centering%
+\begingroup\def\svgwidth{481.3px}\input{\taskGraphicsFolder/graphics/taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+Simon va se promener dans le parc des castors. Dès qu’il visite un lieu intéressant, il copie l’inscription du lieu sur une feuille. Il écrit les inscriptions les unes après les autres de gauche à droite. À la fin de sa promenade, il a écrit les symboles suivants:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{220.8px}\input{\taskGraphicsFolder/graphics/code_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quels lieux Simon a-t-il visités, et dans quel ordre?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Voici la bonne réponse:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{1\linewidth}\input{\taskGraphicsFolder/graphics/solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+\begin{BrochureNoBreak}
+Voilà ce que Simon a écrit sur sa feuille:
+
+\nopagebreak
+
+\BrochureInlineCode{––||––||––––|–|–|–––––}
+\end{BrochureNoBreak}
+
+Les inscriptions des lieux ont des nombres de symboles différents. On ne peut donc pas encore savoir où finit l’inscription d’un lieu et où commence la suivante sur la feuille de Simon.
+
+Pour trouver la bonne réponse, on parcourt la feuille de gauche à droite, comme Simon a écrit, en testant si un ou plusieurs symbole(s) qui se suivent correspondent au début de l’inscription d’un lieu.
+
+Plusieurs inscriptions commencent par le symbole \BrochureInlineCode{–}. On ne peut donc pas encore savoir quelle inscription Simon a copié en premier, ni quel lieu il a visité d’abord.
+
+Deux inscriptions commencent par \BrochureInlineCode{––}: celle de la grotte \BrochureInlineCode{––|} et celle du pont \BrochureInlineCode{–––}. On ne sait toujours pas laquelle des deux inscriptions Simon a recopié ni quel lieu il a visité d’abord.
+
+Seule l’inscription de la grotte commence par les $3$ symboles \BrochureInlineCode{––|}. On sait maintenant que Simon a d’abord visité la grotte et copié son inscription sur sa feuille. On sait aussi qu’une nouvelle inscription commence à cet endroit.
+
+Le prochain symbole sur la feuille est \BrochureInlineCode{|}. Seules les deux inscriptions de $4$ symboles de la statue, \BrochureInlineCode{|––|}, et du rocher, \BrochureInlineCode{|–––}, commencent ainsi. Les $4$ prochains symboles sur la feuille de Simon, \BrochureInlineCode{|––|}, correspondent exactement à l’inscription de la statue. La statue est donc le deuxième lieu que Simon a visité.
+
+On continue d’avancer le long des symboles étape par étape. On peut ainsi déterminer que Simon a visité $6$ lieux intéressants dans cet ordre:
+
+\begin{adjustwidth}{1.5em}{0em}
+\begin{tblr}{ @{} Q[l,m] Q[l,m] Q[l,m] @{} }
+  {$1$.} & {Grotte} & {\BrochureInlineCode{––|}} \\ 
+  {$2$.} & {Statue} & {\BrochureInlineCode{|––|}} \\ 
+  {$3$.} & {Rocher} & {\BrochureInlineCode{|–––}} \\ 
+  {$4$.} & {Fontaine} & {\BrochureInlineCode{–|–|}} \\ 
+  {$5$.} & {Bosquet} & {\BrochureInlineCode{–|––}} \\ 
+  {$6$.} & {Pont} & {\BrochureInlineCode{–––}}
+\end{tblr}
+
+
+\end{adjustwidth}
+
+L’inscription de la chute d’eau \BrochureInlineCode{–||–––} est aussi présente sur la feuille de Simon, mais il n’existe pas d’inscription qui corresponde au reste de ce que Simon a écrit sur la feuille. Il n’a donc pas visité la chute d’eau.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Tu viens de décoder une suite de mots de code – les inscriptions des lieux intéressants – à partir d’un code sans caractère de séparation entre les mots de code.
+
+Dans cet exercice du Castor, tu as donc décomposé un code – la feuille de Simon – en une suite de mots de codes. Tu as ainsi pu décoder le message et déterminer l’orde des lieux visités.
+
+La décomposition, et ainsi le décodage, a surtout été possible parce que le code (l’ensemble de mots de codes) de cet exercice est un \emph{code préfixe}: aucun mot de code n’est le préfixe d’un autre mot de code, ce qui veut dire qu’aucun mot de code ne commence par un autre mot de code.
+
+Les \emph{codes préfixes} jouent un rôle important en informatique, surtout dans le domaine de la \emph{compression de données}. La propriété qui leur donne leur nom garantit un décodage univoque: lorsqu’une suite de symboles – qui sont souvent des bits en informatique – est lue dans l’ordre, la séparation entre les mots est claire et univoque, et on sait pour chaque position du code s’il s’agit du début ou de la fin d’un mot de code sans devoir utiliser de caractères de séparation ou regarder plus loin dans la suite.
+
+Un exemple connu pour la génération de code préfixe est le \emph{codage de Huffman}, qui a été développé en $1952$ par David A. Huffman. Cette méthode de compression répandue assigne des symboles fréquents aux mots courts et des symboles plus rares aux mots plus longs. Les codages de Huffmann sont construits de manière à être des codes préfixes. On garantit ansi que les données compressées puissent être décodées de manière fiable et efficace.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Code préfixe: \href{https://fr.wikipedia.org/wiki/Code_pr\%C3\%A9fixe}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Code\_préfixe}}
+  \item Compression de données: \href{https://fr.wikipedia.org/wiki/Compression_de_donn\%C3\%A9es}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Compression\_de\_données}}
+  \item Codage de Huffman: \href{https://fr.wikipedia.org/wiki/Codage_de_Huffman}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Codage\_de\_Huffman}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={SysloMMaciej}, name={Maciej M.~Syslo}, email={syslo@ii.uni.wroc.pl}, country=pl}
+\BrochureAddTaskAuthor{key={YuanYichan}, name={Yichan Yuan}, email={yichan@seedasdan.org}, country=cn}
+\BrochureAddTaskAuthor{key={GudmundsdottirArnheidur}, name={Arnheiður Guðmundsdóttir}, email={arnheidur@sky.is}, country=is}
+\BrochureAddTaskAuthor{key={GeertAagrenDaniel}, name={Daniel Aagrén Geert}, email={danielaageert@gmail.com}, country=dk}
+\BrochureAddTaskAuthor{key={EscherleANora}, name={Nora A.~Escherle}, email={nora.escherle@informatik-biber.ch}, country=ch}
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

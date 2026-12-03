@@ -1,0 +1,121 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{3}
+\setcounter{taskAgeDifficulty7to8}{2}
+\setcounter{taskAgeDifficulty9to10}{1}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Colora il quadrato}
+\renewcommand{\taskCountry}{DE}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+In una griglia quadrata, le caselle devono essere colorate di rosso \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-DE-09-red_svg-tex.pdf_tex}\endgroup} o di bianco \raisebox{\dimexpr -0.5ex -.5ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{14.4px}\input{\taskGraphicsFolder/graphics/2026-DE-09-white_svg-tex.pdf_tex}\endgroup}. All’inizio tutte le caselle sono grigie.
+
+I numeri sui bordi indicano quante caselle devono essere \textbf{rosse} in ogni riga, in ogni colonna e in ognuna delle due diagonali. Tutte le altre caselle devono diventare bianche.
+
+\begin{BrochureNoBreak}
+Ecco un piccolo esempio con un quadrato 2\ensuremath{\times}$2$:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-DE-09-example-lines-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+In ogni riga e in ogni colonna deve esserci esattamente una casella rossa. Sulla diagonale che va dall’angolo in alto a sinistra a quello in basso a destra non sono permesse caselle rosse, sull’altra diagonale devono esserci esattamente $2$ caselle rosse.
+
+Questa colorazione è l’unica soluzione per questo quadrato.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Qual è la soluzione per questo quadrato 5\ensuremath{\times}5?
+
+{\centering%
+\begingroup\def\svgwidth{151.5px}\input{\taskGraphicsFolder/graphics/2026-DE-09-challenge-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+La risposta corretta è la seguente:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-solution-compatible_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Non c’è nessun altro modo di colorare le caselle rispettando le indicazioni.  Lo mostra il procedimento descritto qui sotto per trovare questa soluzione:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,l,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation1-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Passo 1:} La riga con l’indicazione \textbf{5} deve essere colorata tutta di rosso, quella con l’indicazione \textbf{0} tutta di bianco.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation2-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Passo 2:} Le caselle ancora grigie nella prima e nella quinta colonna devono essere bianche: in queste colonne c’è infatti già una casella rossa.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation3-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Passo 3:} Le altre caselle grigie della riga centrale devono essere colorate di rosso: solo così questa riga può avere $3$ caselle rosse.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-explanation4-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Passo 4:} Nella quarta riga, le caselle $2$ e $4$ devono essere bianche a causa delle indicazioni per le diagonali; quindi la casella $3$ deve essere rossa.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-DE-09-solution-compatible_svg-tex.pdf_tex}\endgroup}} & {\textbf{Passo 5:} Infine, nella prima riga le caselle $2$, $3$ e $4$ devono necessariamente essere colorate in sequenza \textbf{rosso-bianco-rosso}.}
+\end{tblr}
+
+Senza le indicazioni per le diagonali ci sarebbero più soluzioni.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Ogni possibile colorazione in rosso e bianco del quadrato 5\ensuremath{\times}$5$ rappresenta una potenziale soluzione del rompicapo. Tutte insieme costituiscono il cosiddetto \emph{spazio delle soluzioni}. Esiste un algoritmo molto semplice per trovarla: testare ciascuna candidata verificando se rispetta tutte le condizioni. Tuttavia, per un quadrato 5\ensuremath{\times}$5$ le combinazioni possibili sono ${2^{25}}$ (pari a $33$’$554$’$432$), e occorrerebbe troppo tempo per generarle e verificarle tutte. Per non parlare di un quadrato 6\ensuremath{\times}$6$, con oltre $68$ miliardi di candidate, o di un quadrato 7\ensuremath{\times}$7$, che ne conta oltre $562$’$000$ miliardi!
+
+Per questo motivo in informatica si impiegano metodi di ricerca più efficienti. Quando una soluzione deve soddisfare determinati vincoli, questi ultimi vengono sfruttati per costruirla passo dopo passo. Spesso si ricorre al backtracking: se una scelta effettuata in corso d’opera (ad esempio l’assegnazione di un colore) conduce a un vicolo cieco in cui non è più possibile trovare una soluzione, si torna sui propri passi per provare un’altra opzione.
+
+Il vantaggio di questo approccio è che si applica a qualsiasi problema che richieda di esplorare uno spazio delle soluzioni, indipendentemente dalle dimensioni o dal numero di soluzioni. L’efficacia è massima quando, per la maggior parte delle decisioni, i vincoli non lasciano margini di scelta (ad esempio imponendo un unico colore possibile). Nel procedimento illustrato sopra ciò si è verificato in ogni passaggio, permettendo di giungere alla soluzione senza dover mai tornare indietro.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Algoritmi: \href{https://it.wikipedia.org/wiki/Algoritmo}{\BrochureUrlText{https://it.wikipedia.org/wiki/Algoritmo}}
+  \item Ricerca nello spazio delle soluzioni: \href{https://en.wikipedia.org/wiki/Feasible_region}{\BrochureUrlText{https://en.wikipedia.org/wiki/Feasible\_region}}
+  \item Backtracking: \href{https://it.wikipedia.org/wiki/Backtracking}{\BrochureUrlText{https://it.wikipedia.org/wiki/Backtracking}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

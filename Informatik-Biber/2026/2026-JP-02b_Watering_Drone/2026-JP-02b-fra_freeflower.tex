@@ -1,0 +1,157 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Arrosage défectueux}
+\renewcommand{\taskCountry}{JP}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Archie a un drone \raisebox{\dimexpr -0.5ex -0.1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{41.1px}\input{\taskGraphicsFolder/graphics/2026-JP-02-drone_svg-tex.pdf_tex}\endgroup}.
+
+Il veut que le drone vole au-dessus d’une rangée de pots de fleurs et qu’il arrose toutes les fleurs fanées \raisebox{-0.5ex}{\begingroup\def\svgwidth{26px}\input{\taskGraphicsFolder/graphics/2026-JP-02-wilted_svg-tex.pdf_tex}\endgroup} dans la rangée.
+
+{\centering%
+\begingroup\def\svgwidth{1\linewidth}\input{\taskGraphicsFolder/graphics/2026-JP-02-example_svg-tex.pdf_tex}\endgroup\par}
+
+Archie a écrit le programme suivant pour le drone.
+
+\textbf{Étape 1}:
+
+\begin{adjustwidth}{1.5em}{0em}
+Décolle et vole jusqu’au pot tout à gauche.
+\end{adjustwidth}
+
+\textbf{Étape 2}:
+
+\begin{adjustwidth}{1.5em}{0em}
+Si la fleur du pot actuel est fanée, arrose-la. \\
+Sinon, vole jusqu’au pot suivant à droite.
+\end{adjustwidth}
+
+\textbf{Étape 3}:
+
+\begin{adjustwidth}{1.5em}{0em}
+S’il n’y a pas de fleur dans le pot actuel, atteris. \\
+Sinon, vole jusqu’au pot suivant à droite et retourne à l’étape $2$.
+\end{adjustwidth}
+
+Le drone exécute les étapes du programme les unes après les autres jusqu’à ce qu’il atterrisse.
+
+Mais avec ce programme, le drone ne fait pas toujours ce qu’Archie veut.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Entre une rangée de pots de fleurs dans laquelle une fleur fanée ne se fait \emph{pas} arroser.
+
+\raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{26.7px}\input{\taskGraphicsFolder/graphics/2026-JP-02-pot_svg-tex.pdf_tex}\endgroup}  \raisebox{-0.5ex}{\begingroup\def\svgwidth{26.7px}\input{\taskGraphicsFolder/graphics/2026-JP-02-pot_svg-tex.pdf_tex}\endgroup}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+Voici une bonne réponse:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{264.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-solution_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Le programme d’Archie a un problème. Les étapes $2$ et $3$ exécutent chacune une de deux instructions possibles suivant ce qu’il y a dans le pot sous le drone.
+
+\textbf{Options de l’étape 2:}
+
+\begin{itemize}
+  \item Si le pot contient une fleur fanée \ensuremath{\rightarrow} \emph{arroser la fleur}
+  \item Si le pot ne contient pas de fleur fanée \ensuremath{\rightarrow} \emph{voler jusqu’au pot de droite suivant}
+\end{itemize}
+
+\textbf{Options de l’étape 3:}
+
+\begin{itemize}
+  \item Si le pot ne contient pas de fleur \ensuremath{\rightarrow} \emph{atterrir}
+  \item Si le pot contient une fleur \ensuremath{\rightarrow} \emph{voler jusqu’au pot de droite suivant}
+\end{itemize}
+
+Cela veut dire que si un pot contient une fleur fanée, le drone effectue le \enquote{test d’arrosage} de l’étape $2$ et arrose la fleur, puis passe à l’étape $3$ où il se déplace vers le pot de droite suivant. Il revient alors à l’étape $2$. En résumé, le drone avance d’\emph{un} pot vers la droite. Mais si un pot contient une fleur non fanée (ou s’il est vide) et que le pot juste à droite contient une fleur, le drone se déplace vers la droite à l’étape $2$, puis encore à l’étape $3$. Le drone saute donc le pot survolé sans effectuer l’étape $2$: si la fleur est fanée, elle ne sera pas arrosée. Le drone ne recommencera l’étape $2$ qu’au pot suivant. Dans ce cas, il avance donc de \emph{deux} pots vers la droite.
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,m] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Comme les pots vides ne se trouvent qu’à la fin des rangées, on ne s’en occupe plus pour la suite et on constate qu’une fleur fanée est sautée lors de l’arrosage quand une fleur qui n’est pas fanée et n’est pas sautée par le drone se trouve à sa gauche.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{117.6px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-jump_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+On peut donc créer une rangée de pots dans laquelle une fleur fanée ne sera pas arrosée comme cela: on place d’abord une fleur qui n’est pas fanée juste à gauche de la fleur fanée. Puis, encore plus à gauche, on place des fleurs fanées ou pas de façon à ce que le drone atteigne la fleur fanée en avançant par bonds d’un ou de deux pots.
+
+Le plus simple est de placer directement les fleurs \raisebox{-0.5ex}{\begingroup\def\svgwidth{23.8px}\input{\taskGraphicsFolder/graphics/2026-JP-02-bloomed_svg-tex.pdf_tex}\endgroup}\raisebox{-0.5ex}{\begingroup\def\svgwidth{26px}\input{\taskGraphicsFolder/graphics/2026-JP-02-wilted_svg-tex.pdf_tex}\endgroup} au début de la rangée, comme dans la réponse ci-dessus: la deuxième fleur de la rangée ne sera alors pas arrosée. Toutes les autres rangées de pots construites de cette manière sont également des réponses correctes. Voici, par exemple, les trois possibilités pour faire en sorte que la quatrième fleur de la rangée ne soit pas arrosée :
+
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-ex1_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-ex3_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-JP-02-explanation-ex2_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Le drone de cet exercice du Castor exécute un \emph{algorithme}. Un algorithme est une suite d’instructions qui permet de résoudre un problème spécifique. Les systèmes informatiques comme les ordinateurs, les smartphones ou les drones sont contrôlés par des algorithmes. En général, ceux-ci sont développés par des êtres humains et décrits dans des \emph{langages de programmation} que les systèmes informatiques comprennent. En informatique, un tel programme est appelé \emph{implémentation} d’un algorithme.
+
+Les algorithmes et leurs implémentations peuvent contenir des erreurs, et ils ne se dérouleront alors pas comme leur créateur ou créatrice l’aurait voulu. En informatique, on appelle souvent ces erreurs des \emph{bugs}, et le \emph{débogage} est le procédé utilisé pour les trouver et les corriger. Dans cet exercice, c’est l’algorithme lui-même qui contient une erreur qui fait que, dans certains cas, une fleur qui a soif n’est pas arrosée.
+
+Les développeurs et développeuses de programmes testent ceux-ci avec plusieures entrées pour vérifier qu’un programme et son algorithme ne contiennent pas d’erreurs. Une telle entrée est appelée \emph{cas à tester}. Les $4$ rangées de pots de fleurs des réponses A à D sont $4$ cas à tester, mais seul l’un d’eux montre l’erreur d’Archie.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Algorithme: \href{https://fr.wikipedia.org/wiki/Algorithme}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Algorithme}}
+  \item Bug: \href{https://fr.wikipedia.org/wiki/Bug_(informatique)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Bug\_(informatique)}}
+  \item Test: \href{https://fr.wikipedia.org/wiki/Test_(informatique)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Test\_(informatique)}}
+  \item Langage de programmation: \href{https://fr.wikipedia.org/wiki/Langage_de_programmation}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Langage\_de\_programmation}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={ShimadaItsuki}, name={Itsuki Shimada}, email={a8124104@gsuite.si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={MatsuzawaYoshiaki}, name={Yoshiaki Matsuzawa}, email={matsuzawa@si.aoyama.ac.jp}, country=jp}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

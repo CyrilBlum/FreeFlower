@@ -1,0 +1,145 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{3}
+\setcounter{taskAgeDifficulty11to13}{2}
+\renewcommand{\taskTitle}{Il salto del cavallo}
+\renewcommand{\taskCountry}{NL}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-NL-01-illustration_svg-tex.pdf_tex}\endgroup}} & {Un cavallo salta su un tabellone di gioco con $25$ caselle.  \\ Per visitare una casella, con ogni salto si sposta di:\begin{itemize}
+  \item $2$ caselle in orizzontale e $1$ in verticale, oppure
+  \item $2$ in verticale e $1$ in orizzontale.
+\end{itemize}
+
+}
+\end{tblr}
+
+\begin{tblr}{colspec={ @{} Q[co=1,j,h] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {L’immagine mostra tutti i salti possibili a partire dalla casella centrale.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-NL-01-possible_jumps_svg-tex.pdf_tex}\endgroup}} \\ 
+  {Ora il cavallo parte dalla casella $21$ e, con una serie di salti, visita esclusivamente le caselle numerate.  Ciascuna casella numerata viene visitata esattamente una volta.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{144.3px}\input{\taskGraphicsFolder/graphics/2026-NL-01_challenge_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+In quale ordine il cavallo ha visitato le caselle?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\begin{BrochureNoBreak}
+La risposta corretta è la seguente:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{462.5px}\input{\taskGraphicsFolder/graphics/2026-NL-01_correctanswer_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Dalle regole e dalla struttura del tabellone si può ricavare questa sequenza di salti:
+
+\begin{itemize}
+  \item Il cavallo deve visitare la casella $1$ per ultima: può saltare sulla casella $1$ soltanto dalla casella $12$, e da lì potrebbe solo tornare sulla $12$, cosa che però non è permessa. Le ultime due caselle sono quindi la $12$ e poi la $1$. (12\ensuremath{\rightarrow}$1$)
+  \item Sulla casella $12$ il cavallo può arrivare dalla $3$ o dalla $21$. Tuttavia, la casella di partenza $21$ non può essere la terzultima della sequenza: deve quindi trattarsi della casella $3$. (3\ensuremath{\rightarrow}12\ensuremath{\rightarrow}$1$)
+  \item Dalla casella di partenza $21$ il cavallo può saltare sulle caselle $12$ e $18$. Poiché la $12$ è già la penultima casella della sequenza, la seconda casella può essere soltanto la $18$ (21\ensuremath{\rightarrow}$18$).
+\end{itemize}
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_1_svg-tex.pdf_tex}\endgroup}} & {Conosciamo quindi l’inizio (21\ensuremath{\rightarrow}$18$) e la fine (3\ensuremath{\rightarrow}12\ensuremath{\rightarrow}$1$) della sequenza di salti (in verde).}
+\end{tblr}
+
+Alcune altre considerazioni ci aiutano a completare il percorso:
+
+\begin{itemize}
+  \item Da ciascuna delle caselle $25$, $16$ e $10$ il cavallo può saltare esattamente su due altre caselle.
+\end{itemize}
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_2_svg-tex.pdf_tex}\endgroup}} & {Le sequenze di caselle 7-16$-13$, 18-25$-14$ e 13-10$-3$ devono quindi far parte della sequenza di salti (in blu); resta solo da stabilire in quale direzione vengono percorse.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_3_svg-tex.pdf_tex}\endgroup}} & {Solo alle caselle $7$ e $14$ manca ancora un salto ciascuna. Poiché il cavallo può saltare dall’una all’altra, anche 7$-14$ fa parte della sequenza di salti (in arancione).} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{108.2px}\input{\taskGraphicsFolder/graphics/2026-NL-01-path_4_full_svg-tex.pdf_tex}\endgroup}} & {Abbiamo finito: ogni casella numerata viene visitata esattamente una volta. Le direzioni dei salti all’interno dei singoli tratti si ottengono partendo dalla $21$ e seguendo le linee.}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Molti problemi dell’informatica si possono modellare con l’aiuto dei \emph{grafi}. Un grafo è composto da nodi, che rappresentano degli oggetti, e da archi, che descrivono i collegamenti tra questi oggetti. Gli oggetti possono essere di qualsiasi tipo: per esempio, reti stradali, collegamenti aerei o reti di comunicazione possono essere rappresentati come grafi.
+
+\begin{BrochureNoBreak}
+Anche in questo compito un grafo è utile: se consideriamo le caselle come nodi, gli archi rappresentano la possibilità di saltare da una casella a un’altra.  Ecco il grafo dei salti del cavallo; gli archi che fanno parte della sequenza di salti sono disegnati in verde:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{290.1px}\input{\taskGraphicsFolder/graphics/2026-NL-01-graph_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Un’importante classe di problemi sui grafi consiste nel trovare un cammino che soddisfi determinate condizioni.
+Un esempio noto è la ricerca di un \emph{cammino hamiltoniano:} si tratta di un cammino lungo gli archi del grafo che visita ogni nodo esattamente una volta. La sequenza di salti cercata in questo compito è quindi un cammino hamiltoniano.
+
+I cammini hamiltoniani trovano applicazioni particolarmente interessanti quando gli archi del grafo hanno dei pesi, per esempio quando rappresentano le distanze tra diverse località.  Chi cerca il giro più breve che tocchi tutte le località cerca allora, nel grafo delle località e delle distanze, il cammino hamiltoniano (o più precisamente il ciclo hamiltoniano, dato che il giro riporta al punto di partenza) in cui la somma dei pesi degli archi sia la più piccola possibile.
+
+Anche se la domanda \enquote{In questo grafo esiste un cammino hamiltoniano?} è semplice da formulare, si tratta di uno dei classici problemi difficili dell’informatica. Per grafi qualsiasi, ancora oggi non si conosce un algoritmo efficiente che trovi sempre un cammino hamiltoniano – o che dimostri che non ne esiste nessuno.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Cammino hamiltoniano: \href{https://it.wikipedia.org/wiki/Cammino_hamiltoniano}{\BrochureUrlText{https://it.wikipedia.org/wiki/Cammino\_hamiltoniano}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={WillekesKyra}, name={Kyra Willekes}, email={kwillekes@eljakim.nl}, country=nl}
+\BrochureAddTaskAuthor{key={VlastuinMarcel}, name={Marcel Vlastuin}, email={kwillekes@eljakim.nl}, country=nl}
+\BrochureAddTaskAuthor{key={StijfAlieke}, name={Alieke Stijf}, email={alieke_stijf@hotmail.com}, country=nl}
+\BrochureAddTaskAuthor{key={KaleliogluFiliz}, name={Filiz Kalelioğlu}, email={filizk@baskent.edu.tr}, country=tr}
+\BrochureAddTaskAuthor{key={SebaljDasovicDarija}, name={Darija Dasovic Sebalj}, email={darija@ucitelji.hr}, country=hr}
+\BrochureAddTaskAuthor{key={LehnerLukas}, name={Lukas Lehner}, email={lukas.lehner@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={DatzkoChristian}, name={Christian Datzko}, email={christian@bebras.services}, country=hu}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,100 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{2}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Das beste Ramyeon}
+\renewcommand{\taskCountry}{KR}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{tblr}{colspec={ @{} Q[co=1,j,h] Q[c,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {Chefkoch Dong betreibt ein Restaurant für Ramyeon, eine koreanische Nudelsuppe. Auf der Suche nach dem ultimativen Geschmackserlebnis testet er verschiedene Einstellungen: für Wassertemperatur und Kochzeit, sowie für die Mengen an Eiern, Frühlingszwiebeln und Knoblauch.} & {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-KR-09-ramyeon_svg-tex.pdf_tex}\endgroup}}
+\end{tblr}
+
+Jedes Mal, wenn Dong ein neues Rezept umsetzt, geben ihm Stammgäste eine Bewertung auf einer Skala von $0$ bis $100$. Dong weiss, dass es für jede Einstellung einen einzigen optimalen Wert gibt, unabhängig von den anderen Einstellungen. Ausserdem ist ihm klar: Je weiter die Einstellung vom optimalen Wert entfernt ist, je schlechter wird die Bewertung. Er hat schon einige Rezepte getestet und die Ergebnisse in einer Tabelle festgehalten.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+\begin{wrapfigure}{r}{1.5cm}\vspace{-1.5em}\qrcode[height=1.5cm,level=L]{https://wettbewerb.informatik-biber.ch/?action=question_standalone&que_id=4479&t=aaa68abc005c9d68}\end{wrapfigure}
+
+Scanne den QR-Code, um auf die interaktive Version dieser Übung zuzugreifen.
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Eine perfekte Bewertung von $100$ wird mit einer Wassertemperatur von $100$ °C, $1$ Ei, $20$ g Frühlingszwiebeln, $1$ TL Knoblauch und einer Kochzeit von $270$ s erreicht.
+
+Es ist bekannt, dass der optimale Wert jeder Einstellung unabhängig von den anderen Einstellungen ist. Das können wir nutzen, indem wir nach und nach für jeweils einzelne Einstellung den optimalen Wert bestimmen.  Die bisherigen Tests zeigen für einige Einstellungen bereits, wie das funktioniert.
+
+Mit den Rezepten $2$ und $3$ wird zum Beispiel die optimale Wassertemperatur gefunden. Von den drei getesteten Werten liefert $100$~°C die beste Bewertung.  Von dort aus sinkt die Bewertung: Für $90$~°C ist sie schlechter als für $100$~°C und für $80$~°C noch schlechter. Weil wir wissen, dass die Bewertung schlechter wird, je weiter der Wert einer Einstellung vom optimalen Wert entfernt ist, steht ohne weitere Tests fest, dass noch niedrigere Temperaturen zu noch schlechteren Bewertungen führen. Höhere Werte als $100$~°C kann die Wassertemperatur nicht haben, so dass es nicht möglich ist, mit höheren Temperaturen eine bessere Bewertung zu erreichen. Somit ist $100$~°C der optimale Wert, und wir behalten diesen für weitere Tests bei.
+
+Mit den Rezepten $3$ bis $7$ wird die optimale Menge an Frühlingszwiebeln gefunden. Die Bewertung verändert sich mit einer Erhöhung von $10$ g über $15$ g auf $20$ g, aber verschlechtert sich bei einer weiteren Erhöhung auf $25$ g. Also ist $20$ g die optimale Menge.
+
+Auf die gleiche Weise kann man mit weiteren Tests die optimalen Werte der anderen Einstellungen bestimmen. Bei den Eiern verschlechtert sich die Bewertung sowohl für weniger als auch für mehr als ein Ei; also ist $1$ die optimale Stückzahl. Für Knoblauch ist eine Menge von $1$ TL optimal, und die optimale Kochzeit beträgt $270$ Sekunden.
+
+Setzt man jede einzelne Einstellung auf ihren optimalen Wert, erhält man eine Bewertung von $100$.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+In dieser Biberaufgabe sollen die Einstellungen eines Rezepts so gewählt werden, dass das Ramyeon möglichst gut schmeckt, also eine möglichst gute Bewertung bekommt. Das ist ein Beispiel für ein \emph{Optimierungsproblem}: Es werden Werte für verschiedene Parameter (hier die Einstellungen) gesucht, die eine Zielfunktion (hier die Bewertung) minimieren oder maximieren. Zur Lösung solcher Probleme kennt die Informatik verschiedene \emph{Optimierungsalgorithmen}.
+
+Optimierungsalgorithmen sind von grosser Bedeutung für \emph{maschinelles Lernen}. Dazu werden Modelle mit vielen (manchmal Billionen!) Parametern \enquote{trainiert}, indem ihre Parameter so optimiert werden, dass möglichst gute Ergebnisse auf sogenannten Trainingsdaten erreicht werden. Einer der am häufisten dafür verwendeten Algorithmen ist der \emph{Gradientenabstieg}, der die Steigung der Zielfunktion nutzt, um viele Parameter gleichzeitig in die richtige Richtung anzupassen.
+
+Welcher Optimierungsalgorithmus am besten geeignet ist, hängt von den Eigenschaften des jeweiligen Problems ab. In dieser Aufgabe wissen wir, dass die Parameter unabhängig voneinander sind in ihrem Einfluss auf die Bewertung. Das vereinfacht das Optimieren deutlich, gilt aber bei echten Problemen meistens nicht:  Es ist zum Beispiel naheliegend, dass bei niedrigerer Wassertemperatur eine längere Kochzeit notwendig ist. Ein geeigneter Algorithmus für den Fall unabhängiger Parameter ist der \emph{Koordinatenabstieg}. Dabei wird immer nur ein Parameter gleichzeitig verändert und die Auswirkung auf das Ergebnis beobachtet. So werden nacheinander die einzelnen Parameter angepasst, um schrittweise eine immer bessere Lösung zu finden.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Optimierungsprobleme \href{https://mathepedia.de/Optimierung.html}{\BrochureUrlText{https://mathepedia.de/Optimierung.html}}
+  \item Optimierungsalgorithmen \href{https://de.statisticseasily.com/Glossar/}{\BrochureUrlText{https://de.statisticseasily.com/Glossar/}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={KimDoyong}, name={Doyong Kim}, email={emelmuse@gmail.com}, country=kr}
+\BrochureAddTaskAuthor{key={LimGunwoong}, name={Gunwoong Lim}, email={flyinggw7@gmail.com}, country=kr}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={SchluterMargareta}, name={Margareta Schlüter}, email={greta.schlueter@sonnwendjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={susanne.falkenberg@informatik-biber.ch}, country=ch}
+
+\newpage}{}

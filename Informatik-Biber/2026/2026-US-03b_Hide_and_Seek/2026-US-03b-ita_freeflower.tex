@@ -1,0 +1,140 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{4}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{4}
+\setcounter{taskAgeDifficulty9to10}{4}
+\setcounter{taskAgeDifficulty11to13}{3}
+\renewcommand{\taskTitle}{Nascondino}
+\renewcommand{\taskCountry}{US}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Ben si nasconde in una di quattro scatole numerate, per esempio nella scatola $2$.
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-US-03b_example_svg-tex.pdf_tex}\endgroup\par}
+
+La sua amica Anja vuole trovarlo e a ogni turno guarda dentro una scatola. Se non lo trova, mentre Anja si sposta per controllare un’altra scatola, Ben si sposta inosservato in una scatola adiacente (a destra o a sinistra).
+
+Anja riflette: se guarda nelle scatole nell’ordine giusto, le bastano al massimo $4$ tentativi per trovare sicuramente Ben, in qualunque modo lui si sposti.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Indica un ordine di questo tipo!
+
+{\centering%
+\begingroup\input{\taskGraphicsFolder/graphics/2026-US-03b-interactive_svg-tex.pdf_tex}\endgroup\par}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+Die Kisten können in die einzelnen Felder gezogen werden. Die Kisten können mehrfach verwendet werden. Man kann eine Kiste in ein anderes Feld schieben, dadurch werden die Kisten getauscht.
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Per trovare sicuramente Ben con $4$ tentativi, Anja deve guardare nelle scatole in uno di questi due ordini:
+
+{\centering%
+\raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup}  oppure  \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box2_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-US-03b-box3_svg-tex.pdf_tex}\endgroup}\par}
+
+Ora mostriamo che queste risposte sono corrette. Chiamiamo \emph{mossa} ogni spostamento di Ben in questo gioco del nascondino.
+
+All’inizio Ben può scegliere liberamente la sua \enquote{scatola di partenza}.  Poi, se Ben
+
+\begin{itemize}
+  \item si trova nella scatola $2$ o $3$, ha due possibilità per la mossa successiva: va a sinistra oppure a destra;
+  \item si trova nella scatola $1$ o $4$, ha una sola possibilità per la mossa successiva: va a destra (dalla scatola $1$) oppure a sinistra (dalla scatola $4$).
+\end{itemize}
+
+\begin{BrochureNoBreak}
+Ben fa la sua mossa dopo che Anja ha guardato in una scatola senza trovarlo.  Se Anja deve trovarlo con (al massimo) $4$ tentativi, fino ad allora Ben può fare al massimo tre mosse.  Per questo osserviamo tutte le possibili sequenze di tre mosse, partendo da ogni possibile scatola di partenza (1$-4$):
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation01_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Cosa succede se Anja guarda nelle scatole nell’ordine \textbf{2-3-3-2}?  Prima Anja guarda nella scatola $2$.  Se trova Ben lì, la scatola $2$ è la sua scatola di partenza, e Ben non può più fare le mosse che partono da lì.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation02_svg-tex.pdf_tex}\endgroup\par}
+
+Poi Anja guarda nella scatola $3$.  Se trova Ben lì, questa è la sua seconda scatola. Al secondo livello delle sequenze di mosse, la scatola $3$ compare ancora solo tutta a destra. Ora Ben non può più fare le mosse che partono da lì, e non dobbiamo più considerarle.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation03_svg-tex.pdf_tex}\endgroup\par}
+
+Come terzo tentativo, Anja guarda di nuovo nella scatola $3$.  Questa compare ancora in due punti al terzo livello delle sequenze di mosse.  Ora Ben non può più fare le mosse che partono da lì.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-US-03b-explanation04_svg-tex.pdf_tex}\endgroup\par}
+
+Al quarto livello delle sequenze di mosse ora compare solo la scatola $2$.  Quindi solo la scatola $2$ può essere la quarta scatola di Ben, se Anja non lo ha ancora trovato.  Se ora Anja guarda nella scatola $2$, Ben deve per forza essere lì.
+
+Per la risposta \textbf{3–2–2–3} vale lo stesso ragionamento, ma a specchio: infatti le sequenze di mosse che partono dalle scatole $1$ e $4$ sono speculari tra loro, e lo stesso vale per quelle che partono dalle scatole $2$ e $3$.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+In informatica, le possibili sequenze di eventi che partono da uno o più punti di partenza vengono spesso rappresentate come grafi degli stati o come alberi.  Si tratta di strutture dati composte da nodi e da archi, ognuno dei quali collega due nodi.  Ogni nodo rappresenta un possibile stato.  Ogni arco rappresenta un possibile passo da uno stato a quello successivo e per questo ha una direzione.
+
+Queste rappresentazioni si possono usare, tra l’altro, quando ci sono due giocatori con obiettivi opposti, come in questo compito:  Ben vuole nascondersi da Anja, Anja vuole trovare Ben.  Con l’aiuto dei grafi delle sequenze di mosse, dal punto di vista di Anja abbiamo potuto esaminare in modo sistematico tutti i possibili comportamenti del suo \enquote{avversario} Ben e trovare così una strategia che porta Anja sicuramente al successo. Questi metodi vengono usati, tra l’altro, nella \emph{teoria dei giochi}, nella progettazione di algoritmi e nella robotica.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Albero binario: \href{https://it.wikipedia.org/wiki/Albero_binario}{\BrochureUrlText{https://it.wikipedia.org/wiki/Albero\_binario}}
+  \item Teoria\_dei\_giochi: \href{https://it.wikipedia.org/wiki/Teoria_dei_giochi}{\BrochureUrlText{https://it.wikipedia.org/wiki/Teoria\_dei\_giochi}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={SchrijversEljakim}, name={Eljakim Schrijvers}, email={eljakim@gmail.com}, country=us}
+\BrochureAddTaskAuthor{key={OostendorpJustina}, name={Justina Oostendorp}, email={justina@cuttle.org}, country=us}
+\BrochureAddTaskAuthor{key={StijfAlieke}, name={Alieke Stijf}, email={alieke_stijf@hotmail.com}, country=nl}
+\BrochureAddTaskAuthor{key={WillekesKyra}, name={Kyra Willekes}, email={kwillekes@eljakim.nl}, country=us}
+\BrochureAddTaskAuthor{key={RepettoLorenzo}, name={Lorenzo Repetto}, email={lorenzo.repetto@calvino.edu.it}, country=it}
+\BrochureAddTaskAuthor{key={PalopBelen}, name={Belén Palop}, email={b.palop@ucm.es}, country=es}
+\BrochureAddTaskAuthor{key={BaumannWilfried}, name={Wilfried Baumann}, email={baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={StaubJacqueline}, name={Jacqueline Staub}, email={staub@uni-trier.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

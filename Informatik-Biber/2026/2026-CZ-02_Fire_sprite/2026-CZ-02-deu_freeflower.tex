@@ -1,0 +1,111 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{0}
+\setcounter{taskAgeDifficulty5to6}{4}
+\setcounter{taskAgeDifficulty7to8}{3}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{1}
+\renewcommand{\taskTitle}{Feuergeist}
+\renewcommand{\taskCountry}{CZ}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Auf dem See gibt es viele Inseln, die durch Stege miteinander verbunden sind.
+
+{\centering%
+\begingroup\def\svgwidth{432.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-Taskbody_svg-tex.pdf_tex}\endgroup\par}
+
+Der Feuergeist \raisebox{-0.5ex}{\begingroup\def\svgwidth{28.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-fire_svg-tex.pdf_tex}\endgroup} geht zur Feuerstelle \raisebox{\dimexpr -0.5ex -1ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{43.3px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-rock_svg-tex.pdf_tex}\endgroup} auf dem Fels. Auf dem Weg dahin will er so viele Inseln wie möglich besuchen.
+
+Der Feuergeist muss über die Stege gehen. Das Wasser im See würde ihn löschen.  Die Stege aber sind aus Holz und brennen ab, sobald der Feuergeist darüber geht. Daher kann er über keinen Steg zweimal gehen.  Die Inseln kann er aber mehrmals besuchen.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Wie viele Inseln kann der Feuergeist höchstens besuchen?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+Die richtige Antwort ist $13$ Inseln.
+
+Für die Erklärung vereinfachen wir die Darstellung: Wir zeichnen Punkte für die Inseln und Linien für die Stege.
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,h] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{137.8px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_division-compatible_svg-tex.pdf_tex}\endgroup}} & {Wir können die Inseln im See in vier Abschnitte unterteilen: vier Inseln unten (A), die letzte Insel vor dem Felsen ganz oben (D) und dazwischen ein Abschnitt links (B) und einer rechts (C).  Diese Abschnitte können wir unabhängig voneinander untersuchen, denn: Von jedem Abschnitt gibt es höchstens einen Steg zu einem anderen Abschnitt.  Der Feuergeist kann also nicht zwischen den Abschnitten hin und her gehen.  Insbesondere kann er von den mittleren Abschnitten B und C nur einen besuchen, da es keinen Steg zwischen diesen Abschnitten gibt.  Schliesslich stellen wir noch fest, dass es Gruppen von Inseln gibt, die jeweils nur über einen einzigen Steg mit den anderen Inseln verbunden sind (siehe blaue Rechtecke). Würde der Feuergeist sie betreten, käme er nicht zurück und könnte nicht zur Feuerstelle gehen.  Wir brauchen diese Gruppen also nicht berücksichtigen.}
+\end{tblr}
+
+Nun schauen wir uns die einzelnen Abschnitte an.
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{42.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_3_svg-tex.pdf_tex}\endgroup}} & {In Abschnitt A gibt es $4$ Inseln und genügend Stege, um alle $4$ Inseln zu besuchen und dabei jeden Steg höchstens einmal zu benutzen.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{53.4px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_6_svg-tex.pdf_tex}\endgroup}} & {In Abschnitt B gibt es (ohne die Insel im blauen Rechteck) $9$ Inseln. Der Feuergeist kann nicht alle besuchen; mindestens $1$ Insel bleibt unbesucht. Würde der Geist genau diese Insel (mit einem Stern markiert) besuchen, müsste er mindestens $2$ andere Inseln auslassen.  In Abschnitt B kann der Feuergeist also höchstens $8$ Inseln besuchen.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{55.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-02-explanation_7_svg-tex.pdf_tex}\endgroup}} & {Abschnitt C hat (ohne die Inseln in den blauen Rechtecken) $8$ Inseln. Auch hier bleibt mindestens $1$ Insel unbesucht.  Auch hier gilt: Würde der Geist genau diese Insel (mit einem Stern markiert) besuchen, müsste er mindestens $2$ andere Inseln auslassen. In Abschnitt C kann der Feuergeist also höchstens $7$ Inseln besuchen.}
+\end{tblr}
+
+In Abschnitt A kann der Feuergeist also höchstens $4$ Inseln besuchen, in den Abschnitten B und C höchstens $8$ Inseln (indem er durch Abschnitt B geht) und in Abschnitt D $1$ Insel; insgesamt also $13$ Inseln.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Die Inseln im See und die Stege dazwischen haben wir für die Erklärung als \emph{Graph} modelliert.  Diese mathematische Struktur besteht aus einer Menge von \emph{Knoten} und einer weiteren Menge von Knotenpaaren, die als \emph{Kanten} bezeichnet werden.  Die Inselwelt des Sees lässt sich recht unmittelbar als Graph darstellen, indem man die Inseln als Knoten und die Stege als Kanten wählt.
+
+Eine Modellierung mit Hilfe von Graphen ist nützlich, weil die Informatik für viele Fragen oder Probleme, die sich für Graphen stellen, Algorithmen zu deren Lösung kennt.  Häufig spielen \emph{Wege} durch Graphen eine wichtige Rolle: Ein Weg ist eine Abfolge von Knoten, so dass es zwischen zwei aufeinanderfolgenden Knoten eine Kante gibt.
+
+In zahlreichen Graphenproblemen geht es darum, einen Weg durch einen Graphen zu finden, der bestimmte Bedingungen erfüllt.  In dieser Biberaufgabe zum Beispiel ist der Weg mit der grössten Anzahl von Knoten gesucht, der bei der \enquote{Start-Insel} des Feuergeistes unten links beginnt, mit dem Felsen endet und in dem jede Kante höchstens einmal vorkommen darf.  In anderen Fällen müssen ähnliche Bedingungen erfüllt werden, zum Beispiel bei der Routenplanung für eine Inspektion von Rohrleitungen durch einen Roboter: Hier soll der Roboter alle Rohre (= Kanten) besuchen, aber insgesamt möglichst wenig Strecke zurücklegen müssen.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Graph: \href{https://de.wikipedia.org/wiki/Graph_(Graphentheorie)}{\BrochureUrlText{https://de.wikipedia.org/wiki/Graph\_(Graphentheorie)}}
+  \item Graphentheorie: \href{https://de.wikipedia.org/wiki/Graphentheorie}{\BrochureUrlText{https://de.wikipedia.org/wiki/Graphentheorie}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={VanicekJiri}, name={Jiří Vaníček}, email={vanicek@pf.jcu.cz}, country=cz}
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GeertAagrenDaniel}, name={Daniel Aagrén Geert}, email={danielaageert@gmail.com}, country=dk}
+\BrochureAddTaskAuthor{key={KaartoHeidi}, name={Heidi Kaarto}, email={heidi.kaarto@utu.fi}, country=fi}
+\BrochureAddTaskAuthor{key={SerafiniGiovanni}, name={Giovanni Serafini}, email={giovanni.serafini@inf.ethz.ch}, country=ch}
+\BrochureAddTaskAuthor{key={FutschekGerald}, name={Gerald Futschek}, email={gerald.futschek@tuwien.ac.at}, country=at}
+\BrochureAddTaskAuthor{key={EscherleANora}, name={Nora A.~Escherle}, email={nora.escherle@informatik-biber.ch}, country=ch}
+
+\newpage}{}

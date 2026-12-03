@@ -1,0 +1,125 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{3}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{1}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Motoneige}
+\renewcommand{\taskCountry}{AT}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+\begin{wrapfigure}{R}{216.5px}
+\raisebox{-.46cm}[\dimexpr \height-.92cm \relax][-.46cm]{\begingroup\def\svgwidth{216.5px}\input{\taskGraphicsFolder/graphics/2026-AT-01_town-compatible_svg-tex.pdf_tex}\endgroup}
+\end{wrapfigure}
+
+C’est l’hiver à Castorville!
+
+Le village compte $5$ arrêts de bus, de A à E. Le plan à droite montre les liaisons directes entre les différents arrêts. Les bus circulent dans les deux sens sur chaque liaison.
+
+Marcel possède des motoneiges. Il propose des liaisons directes en motoneige entre tous les arrêts qui ne sont pas reliés directement par les bus.
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quel plan montre les liaisons directes en motoneige proposées par Marcel?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  {A)} & {B)} & {C)} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-A-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-B-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-C-compatible_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+\begin{tblr}{ @{} Q[c,m] Q[c,m] @{} }
+  {D)} & {E)} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-D-compatible_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_snowmobile-map-E-compatible_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+\par}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La bonne réponse est D.
+
+\begin{BrochureNoBreak}
+Voici comment trouver la bonne réponse:
+
+\nopagebreak
+
+Pour chaque paire d’arrêts qui ne sont pas reliés directement par un bus, trace une ligne en pointillés sur le plan des arrêts de bus.
+\end{BrochureNoBreak}
+
+Pour cela, examine les arrêts un par un, de A à E. Pour chaque arrêt choisi, vérifie s’il existe une liaison directe en bus avec chacun des $4$ autres arrêts. Si ce n’est pas le cas, trace une ligne pointillée entre les deux arrêts.
+
+Prenons un exemple: depuis l’arrêt \textbf{B}, il y a des liaisons directes en bus vers les arrêts \textbf{A} et \textbf{D}, mais pas vers les arrêts \textbf{C} et \textbf{E}. Tu dois donc ajouter une ligne pointillée entre \textbf{B} et \textbf{C}, et une autre entre \textbf{B} et \textbf{E}.
+
+À la fin, tu as un plan sur lequel chaque paire d’arrêts est reliée, soit par le bus, soit par une motoneige. Les nouvelles liaisons sont représentées en pointillés.
+
+{\centering%
+\begingroup\def\svgwidth{125.6px}\input{\taskGraphicsFolder/graphics/2026-AT-01_bus-map-solution-compatible_svg-tex.pdf_tex}\endgroup\par}
+
+Les lignes ajoutées représentent les liaisons directes qui n’existent pas en bus. Comme Marcel propose précisément ces liaisons en motoneige, les nouvelles lignes et les arrêts forment le plan de ses liaisons: c’est le plan de la réponse \textbf{D}.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+
+
+Les cinq arrêts et les liaisons directes en bus forment ensemble un réseau: le réseau de bus de Castorville. Les réseaux jouent un rôle important en informatique. Par exemple, les applications de navigation utilisent des réseaux de transport pour calculer des itinéraires. Lorsqu’une application relie ses utilisateurs et leurs contacts, on parle aussi de réseau social.
+
+En informatique, on utilise une structure appelée \emph{graphe} pour représenter des réseaux. Un graphe est composé de \emph{nœuds} et d’\emph{arêtes}. Les nœuds représentent les éléments qui sont reliés entre eux, et les arêtes représentent les liens entre ces éléments. Chaque arête relie deux nœuds. On peut donc représenter le réseau de bus de Castorville sous la forme d’un graphe: les arrêts de bus sont les nœuds et les liaisons directes en bus sont les arêtes.
+
+Marcel cherche les paires de nœuds (c’est-à-dire les paires d’arrêts) qui ne sont pas reliés par une arête (autrement dit, qui n’ont pas de liaison directe en bus). En informatique, on dit que Marcel cherche le \emph{graphe complémentaire} du graphe du réseau de bus. Le graphe complémentaire d’un graphe possède exactement les mêmes nœuds que le graphe de départ, mais les liaisons sont inversées: deux nœuds sont reliés par une arête dans le graphe complémentaire si et seulement s’ils ne sont pas reliés par une arête dans le graphe de départ.
+
+Le plan des liaisons en motoneige de Marcel représente donc le graphe complémentaire du réseau de bus. C’est intéressant de noter que certains problèmes difficiles à résoudre sur un graphe peuvent être plus faciles à résoudre sur son graphe complémentaire!
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Graphe: \href{https://fr.wikipedia.org/wiki/Graphe_(math\%C3\%A9matiques_discr\%C3\%A8tes)}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Graphe\_(mathématiques\_discrètes)}}
+  \item Graphe complémentaire: \href{https://fr.wikipedia.org/wiki/Graphe_compl\%C3\%A9mentaire}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Graphe\_complémentaire}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={BaumannLiam}, name={Liam Baumann}, email={liam.baumann@ocg.at}, country=at}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}

@@ -1,0 +1,149 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{2}
+\setcounter{taskAgeDifficulty5to6}{0}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{La gru}
+\renewcommand{\taskCountry}{CZ}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Una gru ha due pulsanti: uno per \enquote{su} \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} e uno per \enquote{giù} \raisebox{\dimexpr -0.5ex -2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup}.
+
+Se premi \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup}, il carico sale fino in cima.
+
+Se premi \raisebox{\dimexpr -0.5ex -2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup}, il carico scende fino in fondo.
+
+{\centering%
+\begingroup\def\svgwidth{262.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_crane_svg-tex.pdf_tex}\endgroup\par}
+
+\begin{BrochureNoBreak}
+All’inizio il carico si trova in basso. Poi i pulsanti vengono premuti in questo ordine:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{363.7px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_sequence_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Quante volte il carico sale fino in cima?
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+\begin{enumerate}[A)]
+  \item $4$ volte
+  \item $5$ volte
+  \item $8$ volte
+  \item $10$ volte
+\end{enumerate}
+
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+La risposta corretta è B.
+
+Il carico sale fino in cima solo quando si trova in basso e poi viene premuto \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup}.
+
+Questo succede una volta proprio all’inizio.
+
+\begin{BrochureNoBreak}
+Succede poi altre quattro volte, cioè quando il carico scende fino in fondo con \raisebox{\dimexpr -0.5ex -2ex \relax}[0pt][0pt]{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup} e subito dopo risale fino in cima con \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup}:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{363.7px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_explanation_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+Se invece il carico è già in alto grazie a \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} e si preme di nuovo \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup}, non succede niente.
+In tutto, quindi, il carico sale fino in cima cinque volte, come nella risposta B.
+
+Risposta A: se hai scelto \enquote{$4$ volte}, forse non hai contato la salita all’inizio.
+
+Risposta C: se hai scelto \enquote{$8$ volte}, forse hai pensato che con \raisebox{-0.5ex}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup} il carico salga sempre fino in cima.
+
+Risposta D: se hai scelto \enquote{$10$ volte}, forse hai contato anche le discese fino in fondo.
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+Con i due pulsanti puoi dare alla gru due comandi diversi: \enquote{Porta il carico fino in cima!} e \enquote{Porta il carico fino in fondo!}.  Come abbiamo già visto sopra, però, non tutti i comandi hanno un effetto.  L’effetto dei comandi dipende infatti dallo \emph{stato} in cui si trova il carico: in basso o in alto.  Questa tabella mostra l’effetto dei comandi a seconda dello stato.
+
+{\centering%
+\begin{tblr}{ @{} Q[c,m] Q[l,m] Q[l,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0},f}{Comando} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Stato: carico in basso \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_statedown_svg-tex.pdf_tex}\endgroup}} & \SetCell{f,font=\bfseries\setstretch{1.0}}{Stato: carico in alto \raisebox{-0.5ex}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_stateup_svg-tex.pdf_tex}\endgroup}} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{21.6px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_up_svg-tex.pdf_tex}\endgroup}}} & {Il carico sale.} & {Non succede niente.} \\ 
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{20.9px}\input{\taskGraphicsFolder/graphics/2026-CZ-05_down_svg-tex.pdf_tex}\endgroup}}} & {Non succede niente.} & {Il carico scende.}
+\end{tblr}
+
+\par}
+
+In informatica il funzionamento di macchine come la gru di questo compito viene spesso descritto con l’aiuto degli stati.  Per farlo non si usano solo tabelle, ma spesso anche diagrammi, cioè disegni.  Uno stato viene rappresentato con un cerchio, mentre delle frecce mostrano l’effetto dei comandi nei diversi stati.
+
+\begin{BrochureNoBreak}
+Il diagramma degli stati della gru è questo:
+
+\nopagebreak
+
+{\centering%
+\begingroup\def\svgwidth{247.5px}\input{\taskGraphicsFolder/graphics/2026-CZ-05-diI_svg-tex.pdf_tex}\endgroup\par}
+\end{BrochureNoBreak}
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item \emph{Sequenza di comandi:} \href{https://it.wikipedia.org/wiki/Struttura_di_controllo}{\BrochureUrlText{https://it.wikipedia.org/wiki/Struttura\_di\_controllo}}
+  \item \emph{Automa a stati finiti:} \href{https://it.wikipedia.org/wiki/Automa_a_stati_finiti}{\BrochureUrlText{https://it.wikipedia.org/wiki/Automa\_a\_stati\_finiti}}
+  \item \emph{Automa a stati finiti (in tedesco):} \href{https://informatik.mygymer.ch/ef2023/02-automaten/01-automaten.html}{\BrochureUrlText{https://informatik.mygymer.ch/ef2023/02-automaten/01-automaten.html}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={VanicekJiri}, name={Jiří Vaníček}, email={vanicek@jcu.cz}, country=cz}
+\BrochureAddTaskAuthor{key={PalopBelen}, name={Belén Palop}, email={b.palop@ucm.es}, country=es}
+\BrochureAddTaskAuthor{key={DagieneValentina}, name={Valentina Dagienė}, email={valentina.dagiene@mif.vu.lt}, country=lt}
+\BrochureAddTaskAuthor{key={SchluterKirsten}, name={Kirsten Schlüter}, email={kirsten.schlueter@sonnwenjoch.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={GiangChristian}, name={Christian Giang}, email={christian.giang@supsi.ch}, country=ch}
+\BrochureAddTaskAuthor{key={BabazadehMasiar}, name={Masiar Babazadeh}, email={masiar.babazadeh@supsi.ch}, country=ch}
+
+\newpage}{}

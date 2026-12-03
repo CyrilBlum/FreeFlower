@@ -1,0 +1,143 @@
+% Definition of the meta information: task difficulties, task ID, task title, task country; definition of the variables as well as their scope is in commands.tex
+\setcounter{taskAgeDifficulty3to4}{2}
+\setcounter{taskAgeDifficulty5to6}{1}
+\setcounter{taskAgeDifficulty7to8}{0}
+\setcounter{taskAgeDifficulty9to10}{0}
+\setcounter{taskAgeDifficulty11to13}{0}
+\renewcommand{\taskTitle}{Vidéos}
+\renewcommand{\taskCountry}{HU}
+\graphicspath{{\taskGraphicsFolder/graphics/}}
+
+% include this task only if for the age groups being processed this task is relevant
+\ifthenelse{
+  \(\boolean{age3to4} \AND \(\value{taskAgeDifficulty3to4} > 0\)\) \OR
+  \(\boolean{age5to6} \AND \(\value{taskAgeDifficulty5to6} > 0\)\) \OR
+  \(\boolean{age7to8} \AND \(\value{taskAgeDifficulty7to8} > 0\)\) \OR
+  \(\boolean{age9to10} \AND \(\value{taskAgeDifficulty9to10} > 0\)\) \OR
+  \(\boolean{age11to13} \AND \(\value{taskAgeDifficulty11to13} > 0\)\)}{
+
+\newchapter{\taskTitle}
+\begin{myexercise}
+
+% task body
+Zara aime bien regarder des vidéos sur ZickZock.
+ZickZock lui propose toujours de nouvelles vidéos. Ça marche comme ça:
+
+\begin{itemize}
+  \item ZickZock cherche des gens qui ont vu au moins deux vidéos aussi vues par Zara.
+  \item ZickZock lui propose ensuite toutes les vidéos que ces gens ont regardées, mais que Zara n’a pas encore vues.
+\end{itemize}
+
+Zara a regardé ces vidéos:
+
+\begin{tblr}{ @{} Q[c,m] Q[c,m] Q[c,m] @{} }
+  {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoA_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoB_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoC_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+Anna, Bert et Chloé, les amis de Zara, ont regardé ces vidéos:
+
+\begin{tblr}{ @{} Q[l,m] Q[l,m] Q[l,m] Q[l,m] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Personne} & \SetCell[c=3]{f,font=\bfseries\setstretch{1.0}}{Vidéos} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {Anna} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoB_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoC_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoE_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {Bert} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoA_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoD_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoC_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {Chloé} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoB_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoD_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoF_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+\wrapfill
+\begin{BrochureNoBreak}
+
+% question (as \emph{})
+{\em
+Parmis les vidéos suivantes, lesquelles sont recommandées à Zara par ZickZock?
+
+\raisebox{-0.5ex}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoA_svg-tex.pdf_tex}\endgroup}~~~\raisebox{-0.5ex}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoB_svg-tex.pdf_tex}\endgroup}~~~\raisebox{-0.5ex}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoC_svg-tex.pdf_tex}\endgroup}~~~\raisebox{-0.5ex}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoD_svg-tex.pdf_tex}\endgroup}~~~\raisebox{-0.5ex}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoE_svg-tex.pdf_tex}\endgroup}~~~\raisebox{-0.5ex}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoF_svg-tex.pdf_tex}\endgroup}
+
+
+}
+
+% answer alternatives (as \begin{enumerate}[A)]) or interactivity
+
+
+\end{BrochureNoBreak}
+\end{myexercise}
+
+% only shown if solutions are included
+\begin{myanswer}
+
+% answer explanation
+\BrochureHeading{\BrochureSolution}
+\textbf{Voici la bonne réponse:}
+
+\begin{BrochureNoBreak}
+ZickZock propose ces vidéos à Zara:
+
+\nopagebreak
+
+\raisebox{-0.5ex}{\begingroup\def\svgwidth{78.6px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoD-recommendation_svg-tex.pdf_tex}\endgroup} \raisebox{-0.5ex}{\begingroup\def\svgwidth{78.6px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoE-recommendation_svg-tex.pdf_tex}\endgroup}.
+\end{BrochureNoBreak}
+
+On trouve la bonne réponse en parcourant le tableau des vidéos vues par les amis de Zara comme ZickZock le fait:
+
+\begin{tblr}{colspec={ @{} Q[c,m] Q[co=1,j,m] @{} }, rowsep=0.5\BrochureParSkip}
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-seen_svg-tex.pdf_tex}\endgroup}} & {Dans le tableau, on cherche les personnes qui ont vu au moins deux des vidéos que Zara a vues.} \\ 
+  {\raisebox{\dimexpr -\height/2+\dp\strutbox/2 \relax}{\begingroup\def\svgwidth{36.1px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-reco_svg-tex.pdf_tex}\endgroup}} & {Dans les lignes des personnes trouvées, on cherche ensuite toutes les vidéos que Zara n’a pas vues. Ce sont celles que ZickZock recommande.}
+\end{tblr}
+
+Allons-y:
+
+\begin{itemize}
+  \item \textbf{Anna} a vu deux vidéos vues par Zara; les deux premières de sa liste. ZickZock recommande la troisième vidéo à Zara.
+  \item \textbf{Bert} a aussi vu deux vidéos vues par Zara; celle de gauche et celle de droite. ZickZock recommande donc la vidéo du milieu à Zara.
+  \item \textbf{Chloé} n’a vu qu’une seule vidéo que Zara a vue aussi, la première. ZickZock ne recommande donc aucune des vidéos de Chloé à Zara.
+\end{itemize}
+
+\begin{tblr}{ @{} Q[l,m] Q[l,h] Q[l,h] Q[l,h] @{} }
+  \SetCell{f,font=\bfseries\setstretch{1.0}}{Personne} & \SetCell[c=3]{f,font=\bfseries\setstretch{1.0}}{Vidéos} \\ 
+\specialrule{\lightrulewidth}{0.5pt}{2pt}
+  {Anna} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{80.1px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoB-seen_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{80.1px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoC-seen_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{78.6px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoE-recommendation_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {Bert} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{79.4px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoA-seen_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{78.6px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoD-recommendation_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{80.1px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoC-seen_svg-tex.pdf_tex}\endgroup}}} \\ 
+  {Chloé} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{80.1px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoB-seen_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoD_svg-tex.pdf_tex}\endgroup}}} & {\raisebox{0pt}[\dimexpr\height+2.5px\relax][\dimexpr\depth+2.5px\relax]{\raisebox{\dimexpr -\height+\ht\strutbox \relax}{\begingroup\def\svgwidth{72.2px}\input{\taskGraphicsFolder/graphics/2026-HU-01a-videoF_svg-tex.pdf_tex}\endgroup}}}
+\end{tblr}
+
+
+
+% it's informatics
+\BrochureHeading{\BrochureItsInformatics}
+ZickZock est un \emph{système de recommandation}. Tu en as peut-être déjà rencontré sur des applications comme Netflix, YouTube ou Spotify, qui te proposent des vidéos, chansons ou autres types de contenu qui pourraient te plaire.
+
+Dans cet exercice du Castor, ZickZock utilise une forme simple d’une méthode appelée \emph{filtrage collaboratif}. Cette méthode utilise la comparaison avec d’autres utilisateurs pour faire des recommandations. L’algorithme cherche des gens qui aiment les mêmes choses que toi, et si ces gens ont vu une certaine vidéo ou écouté une certaine chanson que tu ne connais pas encore, l’algorithme peut te la recommander.
+
+Les systèmes de recommandation peuvent aussi utiliser d’autres méthodes. Les \emph{approches basées sur le contenu} donnent plus d’importance au contenu de ce qui t’intéresse. Par exemple, si tu as lu plusieurs articles sur l’astronomie, un tel algorithme te recommandera peut-être des articles sur les planètes ou les fusées.
+
+De telles recommandations sont utiles, car elles te permettent de trouver facilement des choses qui t’intéressent, Mais elles peuvent aussi contribuer à la formation d’une \emph{bulle de filtres}. Cela veut dire que tu ne vois plus que des choses que tu aimes déjà. Tu pourrais donc rater des choses importantes et surprenantes dans d’autres domaines.
+
+
+
+% keywords and websites (as \begin{itemize})
+\BrochureHeading{\BrochureWebsitesAndKeywords}
+{\raggedright
+\begin{itemize}
+  \item Système de recommandation: \href{https://fr.wikipedia.org/wiki/Syst\%C3\%A8me_de_recommandation}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Système\_de\_recommandation}}
+  \item Filtrage collaboratif: \href{https://fr.wikipedia.org/wiki/Filtrage_collaboratif}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Filtrage\_collaboratif}}
+  \item Bulle de filtres: \href{https://fr.wikipedia.org/wiki/Bulle_de_filtres}{\BrochureUrlText{https://fr.wikipedia.org/wiki/Bulle\_de\_filtres}}
+\end{itemize}
+
+
+}
+
+% end of solutions
+\end{myanswer}
+
+% all authors
+\BrochureAddTaskAuthor{key={PluharZsuzsa}, name={Zsuzsa Pluhár}, email={pluharzs@ik.elte.hu}, country=hu}
+\BrochureAddTaskAuthor{key={CepedaMaria}, name={Maria Cepeda}, email={marimar@aurovirtual.com}, country=mx}
+\BrochureAddTaskAuthor{key={SkupasBronius}, name={Bronius Skūpas}, email={bronius@gmail.com}, country=lt}
+\BrochureAddTaskAuthor{key={WeigendMichael}, name={Michael Weigend}, email={mw@creative-informatics.de}, country=de}
+\BrochureAddTaskAuthor{key={FalkenbergThutSusanne}, name={Susanne Falkenberg-Thut}, email={falkenberg@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PohlWolfgang}, name={Wolfgang Pohl}, email={pohl@bwinf.de}, country=de}
+\BrochureAddTaskAuthor{key={PelletElsa}, name={Elsa Pellet}, email={elsa.pellet@gmx.net}, country=ch}
+
+\newpage}{}
