@@ -236,7 +236,7 @@ Das Scannen eines falschen Codes könnte zu falschen Preisen an der Kasse führe
     wobei \texttt{X} die Zahl 10 repräsentierte. Für die neun Ziffern $x_1$, $x_2$, $\cdots$, $x_9$, hat man das Prüfsymbol $x_{10}$ wie folgt bestimmt:
     \[10\times x_1+9\times x_2+8\times x_3+\cdots+2\times x_9 + x_{10}\]
     ist ein Vielfaches von 11. Falls $x_{10} = 10$ ist das Prüfsymbol \texttt{X}.
-    \begin{enumerate}
+    \begin{aenum}
         \item Bestimmen Sie für die folgenden Symbolfolgen, welche \gls{ISBN}-10-Codes sind und welche es nicht sind:
               \begin{itemize}
                   \item \texttt{020144124\textbf{1}}
@@ -245,9 +245,9 @@ Das Scannen eines falschen Codes könnte zu falschen Preisen an der Kasse führe
                   \item \texttt{010144124\textbf{X}}
               \end{itemize}
         \item Die neunstellige Zahl eines Buches ist \texttt{354042278}. Bestimmen Sie das Prüfsymbol des \gls{ISBN}-10-Codes des Buches.
-    \end{enumerate}
+    \end{aenum}
     \begin{myanswer}
-        \textbf{a) Prüfung der Symbolfolgen}
+        \textbf{(a) Prüfung der Symbolfolgen}
 
         Zur Erinnerung: Ein \gls{ISBN}-10-Code ist gültig, wenn die gewichtete Summe
         \[
@@ -255,9 +255,11 @@ Das Scannen eines falschen Codes könnte zu falschen Preisen an der Kasse führe
         \]
         ist.
 
-        Aufgabe (a): Wenn wir diese Formel anwenden, finden wir heraus, dass alle ausser dem zweiten Code gültige \gls{ISBN}-Codes sind.
+        Wenn wir diese Formel anwenden, finden wir heraus, dass alle ausser dem zweiten Code gültige \gls{ISBN}-Codes sind.
 
-        Aufgabe (b): $3*10+5*9+4*8+0*7+4*6+2*5+2*4+7*3+8*2=186 \rightarrow x_{10}=1$, da $187=11*17$.
+        \textbf{(b) Bestimmung des Prüfsymbols}
+
+        $3*10+5*9+4*8+0*7+4*6+2*5+2*4+7*3+8*2=186 \rightarrow x_{10}=1$, da $187=11*17$.
 
     \end{myanswer}
 
@@ -1876,7 +1878,7 @@ ohne Loch einer 0.
 \begin{figure}[H]
     \centering
     \includegraphics[width = 0.5\textwidth]{Grundlagen_Info/05_Datenintegritaet/Figures/Fortran_punch_card_ESA.jpg}
-    \caption[Fortran Lochkarte der European Space Agency (ESA), 70er Jahre]{Fortran Lochkarte der European Space Agency (ESA), 70er Jahre, Till Niermann, CC BY-SA 3.0, via \href{https://commons.wikimedia.org/wiki/File:Fortran_punch_card_ESA.jpg}{Wikimedia Commons}}
+    \caption[Fortran-Lochkarte der European Space Agency (ESA), 70er Jahre]{Fortran-Lochkarte der European Space Agency (ESA), 70er Jahre, Till Niermann, CC BY-SA 3.0, via \href{https://commons.wikimedia.org/wiki/File:Fortran_punch_card_ESA.jpg}{Wikimedia Commons}}
     \label{fig:lochkarte}
 \end{figure}
 
@@ -2455,7 +2457,7 @@ Die Parität $P$ wird zusammen mit den Daten gespeichert. Fällt eine Festplatte
 
 \section{\glsentryshort{RAID}}
 
-\gls{RAID} ist eine spannende Technologie, um die Funktionsweise von Paritätsbits in der Praxis zu illustrieren. \gls{RAID} ist ein Standard zur Organisation mehrerer Festplatten zu einem sogenannten logischen Laufwerk. Dabei werden mehrere physische Festplatten zu einer \enquote{virtuellen} Festplatte zusammengefasst. Ziel ist es, die Datensicherheit, die Ausfallsicherheit und/oder die Lese- und Schreib-Leistung zu verbessern. \gls{RAID} wird häufig in Servern und Speichersystemen eingesetzt, um Redundanz zu gewährleisten oder die Geschwindigkeit von Speicherzugriffen zu erhöhen.
+\gls{RAID} ist eine spannende Technologie, um die Funktionsweise von Paritätsbits in der Praxis zu illustrieren. \gls{RAID} ist ein Standard zur Organisation mehrerer Festplatten zu einem sogenannten logischen Laufwerk. Dabei werden mehrere physische Festplatten zu einer \enquote{virtuellen} Festplatte zusammengefasst. Ziel ist es, die Datensicherheit, die Ausfallsicherheit und/oder die Lese- und Schreibleistung zu verbessern. \gls{RAID} wird häufig in Servern und Speichersystemen eingesetzt, um Redundanz zu gewährleisten oder die Geschwindigkeit von Speicherzugriffen zu erhöhen.
 
 Im Kontext der fehlerkorrigierenden und fehlererkennenden Codierung spielt \gls{RAID} eine wichtige Rolle. Während \gls{RAID} 0 sich auf Performance ohne Redundanz konzentriert, nutzen andere \acrshort{RAID}-Level, insbesondere \gls{RAID} 5 und \gls{RAID} 6, Paritätsdaten zur Fehlerkorrektur. Im Folgenden schauen wir uns nur diejenigen \acrshort{RAID}-Typen an, welche heute am weitesten verbreitet sind.
 
