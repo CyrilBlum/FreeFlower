@@ -462,6 +462,31 @@ Die erste Teilung trennt \{A,B\} (50\%) von \{C,D,E,F\} (50\%). Die Gruppe \{C,D
 	\end{myanswer}
 \end{myexercise}
 
+\begin{mychallenge}\label{ex:maxbal-problem}
+	Shannon-Fano darf die sortierte Liste nur an einer Stelle teilen. Bei der \tib{maximalen Balance} dürfen die beiden Gruppen beliebige Buchstaben enthalten, sie müssen in der sortierten Liste nicht nebeneinander stehen. Gewählt wird die Teilung, bei der sich die Häufigkeiten der beiden Gruppen am wenigsten unterscheiden. Jede Gruppe wird auf dieselbe Weise weiter geteilt.
+
+	Wenden Sie die maximale Balance auf die Verteilung aus \cref{ex:problem} an. Ist die mittlere Codelänge kürzer als mit der Shannon-Fano-Kodierung?
+
+	\begin{myanswer}
+		Die beste Teilung ist \{A,E\} (55\%) gegen \{B,C,D\} (45\%) mit der Differenz 10, Shannon-Fano erreicht nur 14. Danach wird A von E getrennt und einer der Buchstaben B, C, D von den beiden anderen, zum Beispiel A $=$ \texttt{00}, E $=$ \texttt{01}, B $=$ \texttt{10}, C $=$ \texttt{110}, D $=$ \texttt{111}.
+
+		Mittlere Codelänge: $(0.42+0.13+0.15)\times2 + (0.15+0.15)\times3 = 2.30$ Bit pro Zeichen. Das ist sogar etwas schlechter als Shannon-Fano mit 2.28 Bit pro Zeichen, obwohl die erste Teilung besser ausbalanciert ist. A erhält weiterhin 2 Bits. Eine gut ausbalancierte erste Teilung garantiert also keine kurze Kodierung.
+	\end{myanswer}
+\end{mychallenge}
+
+\begin{mychallenge}\label{ex:maxbal-besser}
+	Finden Sie umgekehrt einen Text, bei dem die maximale Balance (\cref{ex:maxbal-problem}) kürzer kodiert als die Shannon-Fano-Kodierung. Tipp: Versuchen Sie es mit sechs Buchstaben, die etwa gleich häufig vorkommen.
+
+	\begin{myanswer}
+		Ein Beispiel: Ein Text mit 20 Buchstaben enthält A und B je 4-mal und C, D, E, F je 3-mal.
+		\begin{itemize}
+			\item Shannon-Fano: Die beste Stelle in der sortierten Liste trennt \{A,B,C\} (11) von \{D,E,F\} (9). Danach A (4) gegen \{B,C\} (7) und zum Beispiel D (3) gegen \{E,F\} (6). A und D erhalten 2 Bits, B, C, E, F je 3 Bits. Länge: $4\cdot2 + 4\cdot3 + 3\cdot3 + 3\cdot2 + 3\cdot3 + 3\cdot3 = 53$ Bits.
+			\item Maximale Balance: \{A,C,D\} (10) gegen \{B,E,F\} (10) ist ganz ausgeglichen, A und B stehen dabei nicht nebeneinander. Danach A gegen \{C,D\} und B gegen \{E,F\}. A und B erhalten 2 Bits, C, D, E, F je 3 Bits. Länge: $4\cdot2 + 4\cdot2 + 4\cdot(3\cdot3) = 52$ Bits.
+		\end{itemize}
+		Die maximale Balance ist hier gleich gut wie die Huffman-Kodierung (\cref{sec:huffman}). Dafür muss man bei sechs Buchstaben 31 mögliche Teilungen vergleichen, bei Shannon-Fano nur 5. Keines der beiden Verfahren ist immer besser als das andere, und keines ist immer optimal.
+	\end{myanswer}
+\end{mychallenge}
+
 \subsection{Bottom-Up-Ansatz: Huffman-Kodierung}\label{sec:huffman}
 
 Idee:
