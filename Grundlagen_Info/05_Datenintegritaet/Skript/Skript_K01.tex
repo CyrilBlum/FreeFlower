@@ -291,7 +291,7 @@ Im Folgenden unterscheiden wir zwischen \textbf{k-fehler\-erkennenden} sowie \te
 \begin{itemize}
     \item In Codierung 1 handelt es sich schlicht und einfach um die ursprüngliche Nachricht.
     \item In Codierung 2 wird die ursprüngliche Nachricht verdreifacht.
-    \item In Codierung 3 wird die ursprüngliche Nachricht verdoppelt, dazu kommt ein \textbf{Paritätsbit} (\underline{unterstrichen}) am Ende der Nachricht.
+    \item In Codierung 3 wird die ursprüngliche Nachricht verdoppelt, dazu kommt ein \textbf{Paritätsbit} (\underline{unterstrichen}) am Ende der Nachricht. Das Paritätsbit bezieht sich nur auf die ersten zwei Zeichen, also auf die ursprüngliche Nachricht (Codierung 1): Es ist \texttt{1}, wenn diese zwei Bits eine ungerade Anzahl Einsen enthalten, sonst \texttt{0}.
 \end{itemize}
 \begin{table}[H]
     \centering
