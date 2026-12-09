@@ -7,6 +7,80 @@
     \emoji{clamp}\textbf{Kompression}: Intro
 \end{frame}
 
+% Einstiegsrätsel: Die SuS rechnen den Speicherbedarf von unkomprimiertem
+% 4K-Video aus und stossen auf einen Widerspruch zu ihrem eigenen Handy.
+% Folie 1 stellt das Rätsel nur mit Grafiken, Folie 2 löst es animiert auf.
+% Zahlen: 3840*2160*3 B = 24.9 MB pro Bild, *30*60 = 44.8 GB pro Minute,
+% 128 GB : 44.8 GB = 2.9 min; iPhone HEVC 4K30 ca. 170 MB/min, 128 GB reichen
+% damit für rund 12.5 h (Faktor 263).
+\begin{frame}{Ein Rätsel \emoji{mobile-phone}}
+	\centering
+	\begin{tikzpicture}[font=\sffamily]
+		% Handy mit 128 GB Speicher
+		\begin{scope}[schritt=1]
+			\draw[very thick, rounded corners=6pt, fill=black!80] (0,0) rectangle (2.6,3.8);
+			\fill[white, rounded corners=2pt] (0.15,0.4) rectangle (2.45,3.45);
+			\fill[black!80, rounded corners=1pt] (1.05,3.58) rectangle (1.55,3.66);
+			\node[font=\sffamily\bfseries\Large] at (1.3,1.9) {128 GB};
+		\end{scope}
+		% Filmstreifen: 30 Bilder pro Sekunde in 4K
+		\begin{scope}[schritt=2, shift={(3.6,0.6)}]
+			\foreach \i in {3,2,1,0} {
+					\draw[thick, fill=blue!\the\numexpr 10+8*\i\relax!white]
+					(0.35*\i,0.3*\i) rectangle ++(3.2,1.8);
+				}
+			\node[font=\sffamily\bfseries] at (1.6,0.9) {3840 $\times$ 2160};
+			\node[anchor=north] at (2.1,-0.15) {\textbf{30} Bilder pro Sekunde};
+		\end{scope}
+		% Ein Pixel = 3 Byte (Rot, Grün, Blau)
+		\begin{scope}[schritt=3, shift={(9.9,0.9)}]
+			\fill[red!80] (0,0) rectangle (0.8,1.6);
+			\fill[green!60!black] (0.8,0) rectangle (1.6,1.6);
+			\fill[blue!80] (1.6,0) rectangle (2.4,1.6);
+			\draw[thick] (0,0) rectangle (2.4,1.6);
+			\foreach \x/\c in {0.4/R, 1.2/G, 2.0/B}
+			\node[white, font=\sffamily\bfseries] at (\x,0.8) {\c};
+			\node[anchor=north] at (1.2,-0.15) {1 Pixel = \textbf{3 Byte}};
+		\end{scope}
+	\end{tikzpicture}
+
+	\vspace{1.2em}
+	\uncover<4->{\Large Wie viele Minuten Video passen auf Ihr Handy?}
+\end{frame}
+
+\begin{frame}{Ein Rätsel \emoji{mobile-phone}}{Auflösung}
+	\centering
+	% Speicherbalken: 12 Einheiten entsprechen 128 GB, 1 Minute unkomprimiert = 4.2 Einheiten
+	\begin{tikzpicture}[font=\sffamily, x=0.85cm, y=1cm]
+		\def\B{12} % Breite des Balkens = 128 GB
+		% Zeile 1: unkomprimiert, 44.8 GB pro Minute = 4.2 cm
+		\node[anchor=east, align=right] at (-0.2,2.6) {unkomprimiert};
+		\draw[thick] (0,2.2) rectangle (\B,3);
+		\foreach \k/\s in {0/2, 1/3} {
+				\filldraw[schritt=\s, fill=red!60, draw=red!80!black]
+				(4.2*\k,2.2) rectangle ++(4.2,0.8);
+				\node[schritt=\s] at (4.2*\k+2.1,2.6) {1 Minute};
+			}
+		% dritte Minute passt nur noch zu 86 %
+		\filldraw[schritt=4, fill=red!60, draw=red!80!black] (8.4,2.2) rectangle (\B,3);
+		\node[schritt=4] at (10.2,2.6) {voll!};
+		\node[schritt=4, anchor=north, text=red!70!black, font=\sffamily\bfseries]
+		at (\B/2,2.1) {nach 2.9 Minuten};
+		% Zeile 2: im Handy, 170 MB pro Minute = 0.016 cm
+		\node[schritt=5, anchor=east, align=right] at (-0.2,0.4) {im Handy};
+		\draw[schritt=5, thick] (0,0) rectangle (\B,0.8);
+		\fill[schritt=5, green!50!black] (0,0) rectangle (0.04,0.8);
+		\draw[schritt=5, <-, thick] (0.05,0.85) -- ++(0.6,0.5)
+		node[anchor=west, font=\sffamily\small] {1 Minute};
+		\fill[schritt=6, green!50!black!60] (0.04,0) rectangle (\B,0.8);
+		\node[schritt=6, white, font=\sffamily\bfseries] at (\B/2,0.4) {rund 12 Stunden};
+	\end{tikzpicture}
+
+	\vspace{1.5em}
+	\uncover<7->{\Large 263-mal kleiner. Wie geht das?\\[.3em]
+		\textrightarrow{} \textbf{Kompression} \emoji{clamp}}
+\end{frame}
+
 \begin{frame}{Weshalb Kompression? \emoji{clamp}}
 	\begin{itemize}
 		\item Speicherplatz optimieren
