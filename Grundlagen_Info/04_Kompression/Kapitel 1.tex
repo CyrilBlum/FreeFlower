@@ -376,8 +376,8 @@ Claude Shannon begründete 1948 mit seinem Artikel \emph{A Mathematical Theory o
 \textbf{Regel}:
 \begin{enumerate}
 	\item Die Buchstaben nach ihrer Häufigkeit absteigend sortieren.
-	\item Die sortierte Liste an einer Stelle in eine obere und eine untere Gruppe teilen. Gewählt wird die Stelle, an der sich die Häufigkeiten der beiden Gruppen am wenigsten unterscheiden. Haben mehrere Stellen dieselbe kleinste Differenz, darf man jede davon nehmen.
-	\item Die obere Gruppe erhält die Ziffer 0, die untere die Ziffer 1.
+	\item Die sortierte Liste an einer Stelle in eine linke und eine rechte Gruppe teilen. Gewählt wird die Stelle, an der sich die Häufigkeiten der beiden Gruppen am wenigsten unterscheiden. Haben mehrere Stellen dieselbe kleinste Differenz, darf man jede davon nehmen.
+	\item Jeder Buchstabe der linken Gruppe erhält als nächste Ziffer seines Codeworts eine 0 und kommt in den linken Teilbaum, jeder Buchstabe der rechten Gruppe erhält eine 1 und kommt in den rechten Teilbaum.
 	\item Jede Gruppe mit mehr als einem Buchstaben wird auf dieselbe Weise weiter geteilt.
 \end{enumerate}
 
