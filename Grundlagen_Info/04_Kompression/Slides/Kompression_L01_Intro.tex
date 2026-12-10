@@ -29,8 +29,12 @@
 					\draw[thick, fill=blue!\the\numexpr 10+8*\i\relax!white]
 					(0.35*\i,0.3*\i) rectangle ++(3.2,1.8);
 				}
-			\node[font=\sffamily\bfseries] at (1.6,0.9) {3840 $\times$ 2160};
-			\node[anchor=north] at (2.1,-0.15) {\textbf{30} Bilder pro Sekunde};
+			% Masse am vordersten Bild: Breite an der langen, Höhe an der kurzen Seite
+			\draw[<->, thick] (0,-0.15) -- (3.2,-0.15)
+			node[midway, below, font=\sffamily\bfseries] {3840};
+			\draw[<->, thick] (-0.15,0) -- (-0.15,1.8)
+			node[midway, above, rotate=90, font=\sffamily\bfseries] {2160};
+			\node[anchor=north] at (2.1,-0.7) {\textbf{30} Bilder pro Sekunde};
 		\end{scope}
 		% Ein Pixel = 3 Byte (Rot, Grün, Blau)
 		\begin{scope}[schritt=3, shift={(9.9,0.9)}]
