@@ -314,7 +314,7 @@ MeinGame/
 
     Optional: Skalieren Sie das Bild auf eine bestimmte Höhe, wobei das Seitenverhältnis beibehalten wird, indem Sie das Seitenverhältnis mit den Befehlen \lstinline|img.get_width()| und \lstinline|img.get_height()| berechnen.
 
-    \textbf{Tipp:} Viele kostenlose Soundeffekte finden Sie unter \url{https://pixabay.com/sound-effects}.
+    \textbf{Tipp:} Eigene Sprites und Animationen zeichnen Sie im Browser mit \url{https://pixelart.cblum.ch} und exportieren sie dort als PNG oder Spritesheet. Viele kostenlose Soundeffekte finden Sie unter \url{https://pixabay.com/sound-effects}. Beachten Sie bei fremden Dateien die Lizenz (s. \cref{sec:K08_urheberrecht}).
 	\begin{myanswer}
 		Diese Musterlösung finden Sie in \cref{sec:K08_sol}.
 	\end{myanswer}
@@ -644,6 +644,74 @@ Boni können zusätzlich zu den grundlegenden Anforderungen umgesetzt werden, um
 \end{todolist}
 
 Die Bewertungskriterien und die Regeln zur Verwendung von KI-Tools gibt Ihnen Ihre Lehrperson bekannt.
+
+\subsection{Bilder und Sounds aus dem Internet: Urheberrecht}\label{sec:K08_urheberrecht}
+
+Für Ihr Game brauchen Sie Bilder, Sounds und vielleicht Musik. Vieles davon finden Sie im Internet. Dass eine Datei frei abrufbar ist, heisst aber nicht, dass Sie sie in Ihrem Game verwenden dürfen.
+
+\begin{mydefinition}[Urheberrecht]
+    Zeichnungen, Fotos, Sprites, Musik, Soundeffekte und auch Programmcode sind in der Regel urheberrechtlich geschützt. In der Schweiz entsteht dieser Schutz automatisch, sobald jemand ein Werk schafft. Es braucht dafür weder ein \textcopyright-Zeichen noch eine Registrierung. Der Schutz gilt bis viele Jahrzehnte nach dem Tod der Urheberin oder des Urhebers. Nur sie oder er entscheidet, wer das Werk kopieren, bearbeiten oder weitergeben darf.
+\end{mydefinition}
+
+Für den privaten Gebrauch und im Unterricht erlaubt das Gesetz einiges. Ihr Game geben Sie aber weiter: an die Lehrperson, an andere Klassen (z.\,B. auf \url{https://games.cblum.ch}) und vielleicht später auf GitHub oder an Freunde. Für jede fremde Datei darin brauchen Sie darum eine Erlaubnis. Diese Erlaubnis heisst \textbf{Lizenz}. Viele Seiten für Game-Grafiken und -Sounds verwenden die Lizenzen von Creative Commons (\url{https://creativecommons.org/cc-licenses/}). Sie sind aus Bausteinen zusammengesetzt:
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{lX}
+        \textbf{Lizenz / Baustein} & \textbf{Was Sie tun müssen oder nicht dürfen} \\\midrule
+        CC0 & Keine Bedingungen. Die Datei ist frei, eine Quellenangabe ist freiwillig. \\
+        BY & Sie nennen die Urheberin oder den Urheber (Quellenangabe). \\
+        SA & Bearbeitete Fassungen geben Sie unter derselben Lizenz weiter. \\
+        NC & Keine kommerzielle Nutzung. Ein Schulprojekt ist nicht kommerziell. \\
+        ND & Nur unverändert verwenden: nicht zuschneiden, umfärben oder den Hintergrund entfernen. \\
+        Eigene Lizenz der Seite & Manche Seiten (z.\,B. Pixabay, Mixkit, itch.io) haben eigene Bedingungen. Lesen Sie diese auf der Seite nach. \\
+    \end{tabularx}
+\end{table}
+
+Die Bausteine werden kombiniert, z.\,B. \enquote{CC BY-SA 4.0} oder \enquote{CC BY-NC-ND 4.0}.
+
+\begin{myattention}[Regeln für das Game-Projekt]
+    Für Bilder, Sounds und Musik in Ihrem Game gilt:
+    \begin{itemize}
+        \item Am einfachsten sind eigene Dateien: selbst gezeichnete Sprites (z.\,B. mit \url{https://pixelart.cblum.ch}), mit dem Handy aufgenommene Geräusche oder mit \url{https://sfxr.me} erzeugte 8-Bit-Sounds.
+        \item Fremde Dateien verwenden Sie nur, wenn die Lizenz klar angegeben ist und die Verwendung erlaubt. Finden Sie keine Lizenz, verwenden Sie die Datei nicht.
+        \item Nicht erlaubt sind Figuren, Sprites und Musik aus bekannten Spielen, Filmen und Serien (z.\,B. Mario, Pokémon, Minecraft), Songs von Spotify oder YouTube und Bilder aus der Google-Bildersuche. Das gilt auch, wenn Sie die Datei umbenennen oder leicht verändern.
+        \item Bei Bildern, die eine KI erzeugt hat, gelten die Nutzungsbedingungen des Tools und die KI-Regeln Ihrer Lehrperson. Nennen Sie das Tool in den Quellen.
+        \item Notieren Sie jede fremde Datei in einer Textdatei \texttt{QUELLEN.txt} im Projektordner: Dateiname, Titel, Autorin oder Autor, Quelle (URL) und Lizenz.
+    \end{itemize}
+\end{myattention}
+
+Eine \texttt{QUELLEN.txt} kann zum Beispiel so aussehen:
+\begin{lstlisting}[numbers=none]
+raumschiff.png  "Space Shooter Remastered", Kenney,
+                https://kenney.nl/assets/space-shooter-remastered, CC0
+hintergrund.png selbst gezeichnet
+sprung.wav      selbst erzeugt mit https://sfxr.me
+\end{lstlisting}
+
+\begin{mychallenge}[Urheberrecht im eigenen Game]
+    \begin{enumerate}
+        \item Entscheiden Sie für jeden Fall, ob Sie die Datei in Ihrem Game verwenden dürfen, und begründen Sie kurz.
+        \begin{enumerate}
+            \item Ein Mario-Sprite aus der Google-Bildersuche.
+            \item Ein Soundeffekt von OpenGameArt mit der Lizenz CC BY 4.0. Sie schneiden ihn kürzer.
+            \item Ein Bild mit der Lizenz CC BY-ND 4.0. Sie entfernen den Hintergrund.
+            \item Ein Song aus einem YouTube-Video, den Sie als MP3 heruntergeladen haben, als Hintergrundmusik.
+            \item Ein Sprite-Paket von Kenney mit der Lizenz CC0.
+        \end{enumerate}
+        \item Erstellen Sie für Ihr Game eine \texttt{QUELLEN.txt} mit allen fremden Bildern und Sounds. Ersetzen Sie jede Datei, für die Sie keine Lizenz finden.
+        \item Bonus: Zeigen Sie die Quellen in Ihrem Game in einem Credits-Bildschirm an, z.\,B. im Startmenü oder mit einer Taste.
+    \end{enumerate}
+    \begin{myanswer}
+        \begin{enumerate}[label=(\alph*)]
+            \item Mario-Sprite: nein. Die Figur gehört Nintendo, und die Bildersuche gibt keine Erlaubnis.
+            \item Soundeffekt CC BY: ja. Kürzen ist erlaubt, Sie müssen die Urheberin oder den Urheber in den Quellen nennen.
+            \item Bild CC BY-ND: nein. ND verbietet Bearbeitungen. Unverändert und mit Quellenangabe dürften Sie es verwenden.
+            \item Song von YouTube: nein. Der Song ist geschützt, und Sie haben keine Lizenz für Ihr Game.
+            \item Kenney-Paket CC0: ja, ohne Bedingungen. Eine Quellenangabe ist trotzdem sinnvoll.
+        \end{enumerate}
+    \end{myanswer}
+\end{mychallenge}
 
 
 \iftoggle{exerciseonly}{}{%
