@@ -38,18 +38,51 @@ Ausserdem verrät häufig schon der Bildinhalt viel: ein Strassenschild, eine Ha
 \end{myexercise}
 
 \begin{myexercise}[Detektivarbeit am Testfoto]\label{ex:testfoto}
-	Laden Sie das Testfoto \enquote{Lena\_Garten.jpg} herunter, das Ihre Lehrperson bereitgestellt hat.
-	Öffnen Sie die Dateiinformationen auf dem Laptop
-	(Windows: Rechtsklick, \enquote{Eigenschaften}, Register \enquote{Details}; macOS: in \enquote{Vorschau} öffnen, \enquote{Werkzeuge}, \enquote{Informationen einblenden}).
+	Öffnen Sie das Testfoto \enquote{Lena\_Garten.jpg} über den Link, den Ihre Lehrperson auf Moodle bereitgestellt hat.
+	Sie können die ganze Aufgabe nur mit dem Handy lösen. Mit dem Laptop sehen Sie noch mehr Details.
+
+	\textbf{Mit dem Handy}
+	\begin{itemize}
+		\item \textbf{iPhone:} Den Link in Safari öffnen, das Bild lange gedrückt halten und \enquote{Zu Fotos hinzufügen} wählen.
+		      In der App \enquote{Fotos} das Bild öffnen und nach oben wischen (oder \faInfoCircle{} antippen).
+		      Oben stehen Datum und Uhrzeit, darunter das Gerät, ganz unten eine Karte mit dem Aufnahmeort.
+		\item \textbf{Android:} Den Link in Chrome öffnen, das Bild lange gedrückt halten und \enquote{Bild herunterladen} wählen.
+		      In \enquote{Google Fotos} (Bibliothek, Ordner \enquote{Download}) das Bild öffnen und nach oben wischen (oder \menu{\faEllipsisV > Details}).
+		      Dort stehen Datum, Gerät und der Ort mit Karte.
+	\end{itemize}
+
+	\textbf{Mit dem Laptop}
+	\begin{itemize}
+		\item \textbf{macOS:} Das Bild in \enquote{Vorschau} öffnen und das Info-Fenster mit \keys{\cmd + I} öffnen (oder \menu{Werkzeuge > Informationen einblenden}).
+		      Im Info-Fenster gibt es mehrere Register:
+		      \begin{center}
+			      \renewcommand{\arraystretch}{1.3}
+			      \small
+			      \begin{tabular}{lp{9.4cm}}
+				      \textbf{Register} & \textbf{Was steht dort?}                                                                     \\
+				      \midrule
+				      Allgemein         & Dateiname, Grösse in Pixel, Dateigrösse                                                     \\
+				      EXIF              & Angaben der Kamera, u.\,a. Datum und Uhrzeit der Aufnahme                                    \\
+				      GPS               & Breite, Länge und Höhe des Aufnahmeorts; Knopf \enquote{In \enquote*{Karten} anzeigen}       \\
+				      JFIF              & technische Angaben zum Bildformat JPEG (für diese Aufgabe unwichtig)                         \\
+				      TIFF              & Hersteller und Modell des Geräts, Software-Version                                           \\
+			      \end{tabular}
+		      \end{center}
+		\item \textbf{Windows:} Rechtsklick auf die Datei, \enquote{Eigenschaften} (oder Datei anklicken und \keys{Alt + \return}), Register \enquote{Details}.
+		      Datum und Gerät stehen unter \enquote{Kamera}, die Koordinaten unter \enquote{GPS}.
+	\end{itemize}
+
 	\begin{enumerate}
 		\item Wann wurde das Foto aufgenommen?
 		\item Mit welchem Gerät?
-		\item Wo wurde es aufgenommen? Geben Sie die Koordinaten in eine Kartenanwendung ein.
+		\item Wo wurde es aufgenommen? Öffnen Sie den Ort auf der Karte (auf dem Laptop: Koordinaten in eine Kartenanwendung eingeben).
 		\item Erklären Sie in einem Satz, wie der Unbekannte Lenas Wohnort herausfinden konnte.
 	\end{enumerate}
+	\schreibzeile
+	\schreibzeile
 	\begin{myanswer}
-		(a) 30.~Januar 2027, 14:23~Uhr. (b) Apple iPhone~13.
-		(c) $47{,}35455^\circ$\,N, $8{,}55127^\circ$\,E: Chinagarten in Zürich (im Fall steht dieser Ort für Lenas Garten).
+		(a) 30.~Januar 2027, 14:23~Uhr (macOS: Register EXIF). (b) Apple iPhone~13 (macOS: Register TIFF).
+		(c) $47{,}35455^\circ$\,N, $8{,}55127^\circ$\,E (macOS: Register GPS): Chinagarten in Zürich (im Fall steht dieser Ort für Lenas Garten).
 		(d) Lena hat ein Foto aus ihrem Garten verschickt, das die \acrshort{GPS}-Koordinaten enthielt. Wer die Datei erhielt, konnte den Ort auf einer Karte anzeigen.
 	\end{myanswer}
 \end{myexercise}
@@ -90,9 +123,35 @@ Manche brauchen diese wirklich (eine Karten-App den Standort), andere sammeln da
 	\end{center}
 \end{myexercise}
 
+\section{Cookies: Wiedererkennung im Browser}
+
+Fast jede Webseite fragt beim ersten Besuch nach \tib{Cookies}.
+Ein Cookie ist eine kleine Textdatei, die eine Webseite in Ihrem Browser speichert.
+Nützliche Cookies merken sich zum Beispiel, dass Sie angemeldet sind oder was in Ihrem Warenkorb liegt.
+Werbefirmen speichern aber auch eine Kennnummer in einem Cookie. Begegnet Ihr Browser derselben Werbefirma auf einer anderen Webseite, erkennt sie Sie wieder.
+So entsteht über viele Webseiten hinweg ein Profil Ihrer Interessen.
+Darum gibt es die Cookie-Banner: Sie dürfen solche Cookies ablehnen.
+
+\begin{myexercise}[Cookies löschen]
+	Suchen Sie in Ihrem Browser die Einstellung, mit der Sie die gespeicherten Cookies löschen können, und notieren Sie den Weg.
+	Sie müssen die Cookies nicht wirklich löschen.
+	\begin{itemize}
+		\item Chrome und Edge: \menu{Einstellungen > Datenschutz und Sicherheit > Browserdaten löschen} (Shortcut: \keys{\ctrl + \shift + Entf}, auf dem Mac \keys{\cmd + \shift + \backspace}).
+		\item Firefox: \menu{Einstellungen > Datenschutz \& Sicherheit > Cookies und Website-Daten}.
+		\item Safari auf dem Mac: \menu{Einstellungen > Datenschutz > Websitedaten verwalten}.
+		\item iPhone: \menu{Einstellungen > Apps > Safari > Verlauf und Websitedaten löschen}.
+	\end{itemize}
+	Was passiert, wenn Sie die Cookies löschen und danach eine Webseite öffnen, auf der Sie angemeldet waren?
+	\schreibzeile
+	\schreibzeile
+	\begin{myanswer}
+		Man ist abgemeldet und muss sich neu anmelden. Das Cookie-Banner erscheint wieder, und die Werbefirmen kennen die alte Kennnummer nicht mehr.
+	\end{myanswer}
+\end{myexercise}
+
 \section{Ihr Gerät hat einen Fingerabdruck}
 
-Viele Menschen lehnen auf Webseiten die Cookies ab, damit sie nicht verfolgt werden.
+Viele Menschen lehnen Werbe-Cookies ab oder löschen sie, damit sie nicht verfolgt werden.
 Die Werbebranche nutzt deshalb zunehmend eine andere Methode: das \tib{Fingerprinting}.
 Dabei liest eine Webseite Dutzende harmlose Merkmale Ihres Geräts aus -- Bildschirmgrösse, Zeitzone, Sprache, installierte Schriftarten, Version des Betriebssystems und vieles mehr.
 Einzeln sagen diese Merkmale wenig aus. Zusammen ergeben sie aber eine Kombination, die je nach Messung bei 80 bis 90 Prozent aller Geräte einzigartig ist.
@@ -109,7 +168,15 @@ So kann ein Gerät wiedererkannt werden, auch ohne Cookies und ohne dass Sie es 
 \end{myexercise}
 
 \begin{mychallenge}[Inkognito hilft nicht]
-	Wiederholen Sie den Test in einem privaten Fenster (Inkognito-Modus).
+	Wiederholen Sie den Test in einem privaten Fenster (Inkognito-Modus). So öffnen Sie es:
+	\begin{itemize}
+		\item Chrome: \keys{\ctrl + \shift + N} (Mac: \keys{\cmd + \shift + N}) oder \menu{\faEllipsisV > Neues Inkognitofenster}.
+		\item Edge (\enquote{InPrivate}): \keys{\ctrl + \shift + N} oder \menu{\dots > Neues InPrivate-Fenster}.
+		\item Firefox: \keys{\ctrl + \shift + P} (Mac: \keys{\cmd + \shift + P}).
+		\item Safari auf dem Mac: \keys{\cmd + \shift + N} oder \menu{Ablage > Neues privates Fenster}.
+		\item iPhone (Safari): Tab-Übersicht \faClone[regular] antippen, dann \enquote{Privat}.
+		\item Android (Chrome): \menu{\faEllipsisV > Neuer Inkognitotab}.
+	\end{itemize}
 	Erklären Sie, warum der Inkognito-Modus zwar den Verlauf und die Cookies löscht, aber kaum gegen Fingerprinting schützt.
 	\schreibzeile
 	\schreibzeile

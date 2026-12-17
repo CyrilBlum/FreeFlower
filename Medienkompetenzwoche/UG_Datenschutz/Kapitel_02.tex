@@ -23,19 +23,21 @@ Bei 26 Kleinbuchstaben und Länge 6 gibt es $26 \cdot 26 \cdot 26 \cdot 26 \cdot
 
 \begin{myexercise}[Passwörter knacken -- nachgerechnet]\label{ex:passwort_rechnen}
 	Ergänzen Sie die Tabelle mit dem Taschenrechner. Die erste Zeile ist als Beispiel ausgefüllt.
+	Die Zeit erhalten Sie, indem Sie die Anzahl Möglichkeiten durch $10^{10}$ (Versuche pro Sekunde) teilen.
 	Rechnen Sie die Zeit in eine anschauliche Einheit um (Sekunden, Stunden, Tage, Jahre).
 
 	\begin{center}
 		\renewcommand{\arraystretch}{1.6}
-		\begin{tabular}{p{4.4cm}ccp{2.4cm}p{2.6cm}}
-			\textbf{Passwort-Art}             & \textbf{Vorrat} & \textbf{Länge} & \textbf{Möglichkeiten}  & \textbf{Zeit}         \\
+		\small
+		\begin{tabular}{p{3.3cm}ccp{2.9cm}p{4.1cm}}
+			\textbf{Passwort-Art}              & \textbf{Vorrat} & \textbf{Länge} & \textbf{Möglichkeiten}       & \textbf{Zeit}      \\
 			\midrule
-			nur Kleinbuchstaben               & 26              & 6              & $26^6 \approx \num{3.1e8}$ & \num{0.03}~s        \\
-			nur Kleinbuchstaben               & 26              & 8              &                         &                       \\
-			Klein-, Grossbuchstaben, Ziffern  & 62              & 8              &                         &                       \\
-			Klein-, Grossbuchstaben, Ziffern  & 62              & 12             &                         &                       \\
-			4 zufällige Wörter aus einer Liste & 7776           & 4              &                         &                       \\
-			5 zufällige Wörter aus einer Liste & 7776           & 5              &                         &                       \\
+			nur Kleinbuchstaben                & 26              & 6              & $26^6 \approx \num{3.1e8}$   & $\num{3.1e8} : 10^{10} \approx \num{0.03}$~s \\
+			nur Kleinbuchstaben                & 26              & 8              &                              &                                                \\
+			Klein-, Grossbuchstaben, Ziffern   & 62              & 8              &                              &                                                \\
+			Klein-, Grossbuchstaben, Ziffern   & 62              & 12             &                              &                                                \\
+			4 zufällige Wörter aus einer Liste & 7776            & 4              &                              &                                                \\
+			5 zufällige Wörter aus einer Liste & 7776            & 5              &                              &                                                \\
 		\end{tabular}
 	\end{center}
 
@@ -111,7 +113,15 @@ Phishing-Nachrichten wirken oft echt. Seit es \gls{KI} gibt, sind sie sogar fehl
 Achten Sie deshalb weniger auf Rechtschreibfehler, sondern auf diese \tib{Warnsignale}:
 Zeitdruck oder Drohung, ungewöhnliche Bitte (Geld, Passwort, Code), unbekannter Absender, Link mit seltsamer Adresse, \enquote{zu gut, um wahr zu sein}.
 
-\begin{myexercise}[Echt oder Falle?]\label{ex:phishing}
+\begin{myexercise}[Phishing-Quiz]\label{ex:phishing_quiz}
+	Machen Sie das Phishing-Quiz unter \url{https://phishingquiz.withgoogle.com/?hl=de}. Name und E-Mail-Adresse dürfen Sie erfinden.
+	Schauen Sie nach jeder Antwort die Erklärung an: Dort sind die Warnsignale markiert.
+	Wie viele von acht Nachrichten haben Sie richtig erkannt? Welches Warnsignal hatten Sie übersehen?
+	\schreibzeile
+	\schreibzeile
+\end{myexercise}
+
+\begin{mychallenge}[Echt oder Falle?]\label{ex:phishing}
 	Entscheiden Sie bei jeder Nachricht: echt oder Falle? Notieren Sie die Warnsignale in der Tabelle. Alle Firmen, Adressen und Nummern sind erfunden.
 
 	\begin{center}
@@ -146,12 +156,29 @@ Zeitdruck oder Drohung, ungewöhnliche Bitte (Geld, Passwort, Code), unbekannter
 			\item Falle: Drohung (Sperrung), Zeitdruck, Aufforderung zur Passworteingabe; die Adressen von Absender und Link gehören nicht zum echten Dienst.
 		\end{aenum}
 	\end{myanswer}
-\end{myexercise}
+\end{mychallenge}
 
-\begin{mychallenge}[Phishing-Quiz]
-	Machen Sie das Phishing-Quiz unter \url{https://phishingquiz.withgoogle.com}. Name und E-Mail-Adresse dürfen Sie erfinden.
-	Wie viele von acht Nachrichten haben Sie richtig erkannt? Welches Warnsignal hatten Sie übersehen?
+\begin{mychallenge}[Phishingsichere Anmeldung mit Passkeys]\label{ex:passkeys}
+	Auch die \gls{TFA} lässt sich überlisten: Auf einer gefälschten Login-Seite tippt man nicht nur das Passwort ein, sondern auch den Code aus der SMS oder der Code-App.
+	Die Betrüger geben beides sofort auf der echten Seite ein und sind drin.
+	Phishingsicher sind \tib{Passkeys} (gespeichert im Handy oder Laptop) und Sicherheitsschlüssel (ein kleiner USB- oder NFC-Stick).
+	Das Gerät prüft selbst, ob die Adresse der Webseite stimmt, und meldet sich nur bei der echten Seite an.
+	Es gibt nichts abzutippen, das man verraten könnte. Entsperrt wird der Passkey mit Fingerabdruck, Gesicht oder dem Code des Handys.
+	\begin{enumerate}
+		\item Erklären Sie mit eigenen Worten, warum ein SMS-Code nicht vor einer gefälschten Login-Seite schützt, ein Passkey aber schon.
+		\item Ordnen Sie von \enquote{am wenigsten} bis \enquote{am besten gegen Phishing geschützt}: Passkey, Passwort allein, Passwort und Code aus einer App, Passwort und SMS-Code.
+		\item Prüfen Sie bei einem Konto, das Sie nutzen (z.\,B. Google-Konto, Microsoft-Konto oder WhatsApp), ob es Passkeys anbietet. Notieren Sie den Weg zur Einstellung.
+	\end{enumerate}
 	\schreibzeile
+	\schreibzeile
+	\schreibzeile
+	\begin{myanswer}
+		\begin{aenum}
+			\item Den SMS-Code tippt man selbst ein, auch auf einer gefälschten Seite; die Betrüger leiten ihn sofort weiter. Ein Passkey funktioniert nur auf der Webseite, für die er erstellt wurde. Auf einer gefälschten Adresse antwortet er gar nicht.
+			\item Passwort allein $<$ Passwort und SMS-Code $\approx$ Passwort und Code aus einer App $<$ Passkey. SMS-Codes und App-Codes lassen sich beide auf einer gefälschten Seite abfangen; die App ist sonst aber sicherer als SMS.
+			\item Google: \menu{myaccount.google.com > Sicherheit > Passkeys und Sicherheitsschlüssel}. WhatsApp: \menu{Einstellungen > Account > Passkeys}. Bezeichnungen können je nach Version abweichen.
+		\end{aenum}
+	\end{myanswer}
 \end{mychallenge}
 
 \begin{fallakte}[-- Station B]
