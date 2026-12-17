@@ -1,0 +1,146 @@
+\begin{frame}[label=title]
+    \centering
+    \begin{figure}[H]
+        \includegraphics[keepaspectratio, width=0.7\paperwidth, height=.6\paperheight]{Logos/FreeFlower.pdf}
+    \end{figure}
+    Informatik: Data Science und Sicherheit\\
+    \emoji{clamp}\textbf{Kompression}: Grenzen der Kompression
+\end{frame}
+
+\begin{frame}{Einstieg}
+\begin{itemize}[<+->]
+\item Eine Textdatei wird gezippt: von 100\,000 auf etwa 30\,000 Bytes
+\item Was passiert, wenn man die ZIP-Datei nochmals zippt?
+\item Gibt es ein Verfahren, das \textbf{jede} Datei verlustfrei verkleinert?
+\end{itemize}
+\end{frame}
+
+% Experiment zuerst, damit die SchülerInnen die Grenze selbst beobachten
+\begin{frame}{Experiment: Was lässt sich komprimieren?}
+\small
+Anleitung im Skript (Vorgehen 1.1), drei Dateien im Ordner \texttt{Kompression}:
+\begin{itemize}[<+->]
+\item \texttt{text.txt}: ein langer Text, z.\,B. ein Wikipedia-Artikel, als reiner Text gespeichert
+\item \texttt{zufall.bin}: 100\,000 zufällige Bytes, von Moodle herunterladen
+\item \texttt{foto.jpg}: ein Foto im JPEG-Format
+\item Jede Datei zippen, dann die ZIP-Datei nochmals zippen
+\item Genaue Grösse in Bytes ablesen (Eigenschaften bzw. Informationen)
+\end{itemize}
+\end{frame}
+
+\begin{frame}[label=auftrag-experiment]{Auftrag}
+	\begin{itemize}
+		\item \aufgabebox{Aufgabe 1.22}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Beobachtung}
+\small
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrr}
+\textbf{Datei} & \textbf{Original} & \textbf{1.~ZIP} & \textbf{2.~ZIP} \\\midrule
+\uncover<2->{\texttt{text.txt} & 100\,000 & 29\,849 & 30\,023 \\}
+\uncover<3->{\texttt{zufall.bin} & 100\,000 & 100\,190 & 100\,388 \\}
+\uncover<4->{\texttt{foto.jpg} & 2\,828\,517 & 2\,817\,169 & 2\,817\,758 \\}
+\end{tabular}
+\end{table}
+\begin{itemize}
+\item<5-> Text: 70\% kleiner, viele Wiederholungen und ungleich häufige Zeichen
+\item<6-> Zufallsdaten: keine Muster, ZIP fügt nur Name, Datum und Prüfsumme hinzu
+\item<7-> Foto: als JPEG schon komprimiert
+\item<8-> Zweites Zippen: Jede Datei wird etwas \textbf{grösser}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Schubfachprinzip}
+\begin{itemize}[<+->]
+\item Verteilt man mehr Gegenstände auf Schubfächer, als es Fächer gibt, liegen in mindestens einem Fach zwei Gegenstände
+\item Verlustfreie Kompression: Zwei verschiedene Dateien dürfen nie dieselbe komprimierte Datei erhalten
+\item Sonst wüsste man beim Dekomprimieren nicht, welche gemeint ist
+\item Dateien $=$ Gegenstände, komprimierte Dateien $=$ Schubfächer
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Beispiel: Dateien mit 3 Bits}
+Kann ein Verfahren jede Datei mit 3 Bits kürzer machen?
+\begin{figure}[H]
+\centering
+% Gemeinsame Abbildung mit dem Skript, Schritt für Schritt
+\resizebox{.95\textwidth}{!}{\input{Grundlagen_Info/04_Kompression/Figures/tikz_schubfach}}
+\end{figure}
+\uncover<4->{8 Dateien, aber nur $1 + 2 + 4 = 7$ kürzere Dateien $\rightarrow$ zwei Dateien im selben Fach}
+\end{frame}
+
+\begin{frame}{Allgemein}
+\begin{itemize}[<+->]
+\item Genau $n$ Bits: $2^n$ Dateien
+\item Kürzer als $n$ Bits: $2^0 + 2^1 + \dots + 2^{n-1} = 2^n - 1$ Dateien
+\item \textbf{Kein verlustfreies Verfahren kann jede Datei verkleinern}
+\item Wenn es manche Dateien kürzer macht, muss es andere gleich lang lassen oder verlängern
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Warum funktioniert Kompression trotzdem?}
+\begin{itemize}[<+->]
+\item Gespeicherte Dateien sind nicht beliebig, sie enthalten Muster
+\item Wiederholungen $\rightarrow$ LZ77, ungleich häufige Zeichen $\rightarrow$ Huffman
+\item Typische Dateien erhalten kurze Codes, ungewöhnliche werden etwas länger
+\item \textbf{Zufällige Daten}: keine Muster, nicht komprimierbar
+\item \textbf{Komprimierte Daten} (ZIP, JPEG, MP3, MP4): sehen fast zufällig aus
+\item \textbf{Verschlüsselte Daten}: sollen zufällig aussehen $\rightarrow$ zuerst komprimieren, dann verschlüsseln
+\item Verlustbehaftete Verfahren (JPEG) sind nicht an diese Grenze gebunden, dafür geht Information verloren
+\end{itemize}
+\end{frame}
+
+\begin{frame}[label=auftrag]{Auftrag}
+	\begin{itemize}
+		\item \aufgabebox{Aufgaben 1.23--1.25}
+	\end{itemize}
+\end{frame}
+
+% Zusatz: ideale Codelänge und Entropie (Skript Abschnitt 1.5.1)
+\begin{frame}{Ideale Codelänge}
+\begin{itemize}[<+->]
+\item Huffman: Häufigkeit $\frac{1}{2}$ $\rightarrow$ 1 Bit, $\frac{1}{4}$ $\rightarrow$ 2 Bits, $\frac{1}{8}$ $\rightarrow$ 3 Bits
+\item $p = \frac{1}{2^k}$ $\rightarrow$ $k$ Bits, also $2^k = \frac{1}{p}$
+\item Ideale Codelänge: $\log_2 \frac{1}{p}$ Bits (Taschenrechner: $\ln x / \ln 2$)
+\end{itemize}
+\uncover<4->{%
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\textbf{Häufigkeit $p$} & 50\% & 30\% & 25\% & 20\% & 12.5\% & 10\% \\\midrule
+\textbf{Ideale Codelänge} & 1 & 1.74 & 2 & 2.32 & 3 & 3.32
+\end{tabular}
+\end{table}}
+\begin{itemize}
+\item<5-> Meist keine ganze Zahl: Huffman muss runden, arithmetische Kodierung kommt näher heran
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Entropie}
+\begin{itemize}[<+->]
+\item Mittlere ideale Codelänge:
+\[ H = p_1 \cdot \log_2 \tfrac{1}{p_1} + p_2 \cdot \log_2 \tfrac{1}{p_2} + \dots + p_n \cdot \log_2 \tfrac{1}{p_n} \]
+\item Kodiert man jedes Zeichen einzeln, braucht kein Verfahren im Mittel weniger als $H$ Bits pro Zeichen
+\item Huffman bleibt weniger als 1 Bit pro Zeichen über $H$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Beispiele}
+\small
+\begin{itemize}[<+->]
+\item A~50\%, B~20\%, C~20\%, D~10\%: $H = 0.5 \cdot 1 + 0.2 \cdot 2.32 + 0.2 \cdot 2.32 + 0.1 \cdot 3.32 \approx 1.76$ Bits, Huffman 1.8 Bits
+\item \texttt{zufall.bin}: 256 Bytes je mit $p = \frac{1}{256}$ $\rightarrow$ $H = \log_2 256 = 8$ Bits pro Byte, nichts zu sparen
+\item \texttt{HALLO HALLO HALLO}: $H \approx 2.22$ Bits pro Zeichen $\rightarrow$ rund 37.7 Bits, Huffman 39 Bits
+\item DEFLATE braucht nur 28 Bits: LZ77 nutzt Wiederholungen ganzer Zeichenfolgen, die Entropie nur die Häufigkeit einzelner Zeichen
+\end{itemize}
+\end{frame}
+
+\begin{frame}[label=auftrag-entropie]{Auftrag}
+	\begin{itemize}
+		\item \aufgabebox{Aufgaben 1.26--1.28}
+	\end{itemize}
+\end{frame}

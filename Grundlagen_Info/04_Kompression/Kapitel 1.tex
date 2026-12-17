@@ -1043,3 +1043,179 @@ Die arithmetische Kodierung kommt oft mit weniger Bits aus als Huffman, braucht 
 \begin{mychallenge}
 	Lösen Sie die Challenge-Aufgaben auf Moodle zur Kompression!
 \end{mychallenge}
+
+\section{Grenzen der Kompression}\label{sec:grenzen}
+In \cref{ex:zip-doppelt} wurde eine ZIP-Datei ein zweites Mal gezippt und kaum kleiner. Liegt das nur an ZIP, oder gibt es ein besseres Verfahren, das jede Datei verlustfrei verkleinert? Die Antwort ist nein, und der Grund ist ein einfaches Zählargument.
+
+\begin{mydefinition}[Schubfachprinzip]
+	Verteilt man mehr Gegenstände auf Schubfächer, als es Fächer gibt, liegen in mindestens einem Fach zwei Gegenstände.
+\end{mydefinition}
+
+Ein verlustfreies Kompressionsverfahren ordnet jeder Datei eine komprimierte Datei zu. Zwei verschiedene Dateien dürfen dabei nie dieselbe komprimierte Datei erhalten, sonst wüsste man beim Dekomprimieren nicht, welche der beiden gemeint ist. Die Dateien sind die Gegenstände, die möglichen komprimierten Dateien die Schubfächer.
+
+\begin{myexample}\label{ex:schubfach-3bit}
+	Mit genau 3 Bits gibt es $2^3 = 8$ verschiedene Dateien (\texttt{000} bis \texttt{111}). Kürzer als 3 Bits sind die leere Datei, die 2 Dateien mit 1 Bit und die 4 Dateien mit 2 Bits, zusammen $1 + 2 + 4 = 7$ Dateien. Ein Verfahren, das jede 3-Bit-Datei kürzer macht, müsste 8 Dateien auf 7 Fächer verteilen. Spätestens die achte Datei landet in einem besetzten Fach (\cref{fig:schubfach}).
+	\begin{figure}[H]
+		\centering
+		\input{Grundlagen_Info/04_Kompression/Figures/tikz_schubfach}
+		\caption{8 Dateien mit 3 Bits, aber nur 7 kürzere Dateien}
+		\label{fig:schubfach}
+	\end{figure}
+\end{myexample}
+
+Dasselbe gilt für jede Länge $n$: Es gibt $2^n$ Dateien mit genau $n$ Bits, aber nur $2^0 + 2^1 + \dots + 2^{n-1} = 2^n - 1$ kürzere Dateien. \tib{Kein verlustfreies Verfahren kann jede Datei verkleinern.} Wenn es manche Dateien kürzer macht, muss es andere gleich lang lassen oder verlängern.
+
+Kompression funktioniert trotzdem, weil die Dateien, die wir tatsächlich speichern, nicht beliebig sind. Texte, Tabellen und Programme enthalten Muster: Zeichenfolgen wiederholen sich (das nutzt LZ77) und Zeichen sind unterschiedlich häufig (das nutzt Huffman). Ein gutes Verfahren gibt solchen typischen Dateien kurze Codes und nimmt in Kauf, dass ungewöhnliche Dateien etwas länger werden.
+\begin{itemize}
+	\item \tib{Zufällige Daten} haben keine Muster und lassen sich nicht komprimieren. ZIP macht sie sogar etwas grösser, weil es Name, Datum und Prüfsumme dazuschreibt.
+	\item \tib{Bereits komprimierte Daten} (ZIP, JPEG, MP3, MP4) sehen fast wie Zufallsdaten aus. Die Muster wurden schon ausgenutzt, eine zweite Kompression bringt nichts mehr.
+	\item \tib{Verschlüsselte Daten} sollen für Unbefugte wie zufällig aussehen. Wer Daten komprimieren und verschlüsseln will, komprimiert deshalb zuerst und verschlüsselt danach.
+\end{itemize}
+Verlustbehaftete Verfahren wie JPEG sind an diese Grenze nicht gebunden, weil sie das Original gar nicht wiederherstellen müssen. Dafür geht Information verloren.
+
+\begin{myprocedure}[Experiment: Was lässt sich komprimieren?]\label{proc:zip-experiment}
+	So gehen Sie vor:
+	\begin{enumerate}
+		\item Legen Sie einen Ordner \texttt{Kompression} an.
+		\item \textbf{Text:} Kopieren Sie einen langen Text (z.\,B. einen ganzen Wikipedia-Artikel) in einen einfachen Texteditor (Windows: Editor, macOS: TextEdit mit \enquote{Format > In reinen Text umwandeln}) und speichern Sie ihn als \texttt{text.txt}.
+		\item \textbf{Zufallsdaten:} Laden Sie die Datei \texttt{zufall.bin} von Moodle herunter und speichern Sie sie im Ordner. Sie enthält 100\,000 zufällige Bytes.
+		\item \textbf{Foto:} Kopieren Sie ein Foto im JPEG-Format (Endung \texttt{.jpg}) in den Ordner und nennen Sie es \texttt{foto.jpg}.
+		\item \textbf{Zippen:} Komprimieren Sie jede der drei Dateien einzeln (Rechtsklick auf die Datei, Windows: \enquote{In ZIP-Datei komprimieren} bzw. \enquote{Senden an > ZIP-komprimierter Ordner}, macOS: \enquote{komprimieren}).
+		\item \textbf{Nochmals zippen:} Komprimieren Sie jede der drei ZIP-Dateien ein zweites Mal.
+		\item \textbf{Grösse ablesen:} Lesen Sie die genaue Grösse in Bytes ab (Windows: Rechtsklick > Eigenschaften, macOS: Rechtsklick > Informationen). Die Listenansicht zeigt nur gerundete Werte.
+	\end{enumerate}
+\end{myprocedure}
+
+\begin{myexercise}\label{ex:zip-experiment}
+	Führen Sie das Experiment aus \cref{proc:zip-experiment} durch.
+	\begin{aenum}
+		\item Tragen Sie für die drei Dateien die Grösse des Originals, nach dem ersten und nach dem zweiten Zippen in eine Tabelle ein. Berechnen Sie jeweils die Ersparnis in Prozent.
+		\item Erklären Sie die Unterschiede zwischen den drei Dateien.
+		\item Warum wird beim zweiten Zippen keine Datei mehr wesentlich kleiner?
+	\end{aenum}
+	\begin{myanswer}
+		\begin{aenum}
+			\item Die Werte hängen vom Text und vom Foto ab. Ein Beispiel (Ersparnis jeweils gegenüber der Datei davor, negativ heisst grösser):
+			      \begin{center}
+			      	\small
+			      	\begin{tabular}{lrrr}
+			      		\textbf{Datei} & \textbf{Original} & \textbf{1.~ZIP} & \textbf{2.~ZIP} \\\midrule
+			      		\texttt{text.txt} & 100\,000 & 29\,849 (70.2\%) & 30\,023 ($-0.6$\%) \\
+			      		\texttt{zufall.bin} & 100\,000 & 100\,190 ($-0.2$\%) & 100\,388 ($-0.2$\%) \\
+			      		\texttt{foto.jpg} & 2\,828\,517 & 2\,817\,169 (0.4\%) & 2\,817\,758 ($-0.02$\%)
+			      	\end{tabular}
+			      \end{center}
+			\item Der Text enthält viele Wiederholungen (Wörter, Endungen, Leerzeichen) und unterschiedlich häufige Zeichen, das nutzen LZ77 und Huffman aus. Die Zufallsdaten haben keine Muster, ZIP fügt nur Verwaltungsdaten hinzu und die Datei wird grösser. Das Foto ist als JPEG schon komprimiert und sieht für ZIP fast wie Zufallsdaten aus.
+			\item Nach dem ersten Zippen sind die Muster bereits ausgenutzt, die ZIP-Datei sieht wie Zufallsdaten aus (\cref{ex:zip-doppelt}). Wegen der Verwaltungsdaten wird sie beim zweiten Zippen sogar etwas grösser.
+		\end{aenum}
+	\end{myanswer}
+\end{myexercise}
+
+\begin{myexercise}\label{ex:schubfach-8bit}
+	\begin{aenum}
+		\item Wie viele verschiedene Dateien mit genau 8 Bits gibt es?
+		\item Wie viele Dateien sind kürzer als 8 Bits (die leere Datei mitgezählt)?
+		\item Ein Programm soll jede Datei mit 8 Bits verlustfrei auf weniger als 8 Bits verkürzen. Begründen Sie mit dem Schubfachprinzip, warum das nicht möglich ist.
+	\end{aenum}
+	\begin{myanswer}
+		\begin{aenum}
+			\item $2^8 = 256$ Dateien.
+			\item $2^0 + 2^1 + \dots + 2^7 = 1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 = 255 = 2^8 - 1$ Dateien.
+			\item 256 Dateien müssten auf 255 kürzere Dateien verteilt werden. Nach dem Schubfachprinzip erhalten mindestens zwei Dateien dieselbe komprimierte Datei. Beim Dekomprimieren wäre dann nicht klar, welche der beiden Dateien herauskommen soll.
+		\end{aenum}
+	\end{myanswer}
+\end{myexercise}
+
+\begin{myexercise}\label{ex:wunderprogramm}
+	Eine Firma wirbt für ein Programm, das jede Datei verlustfrei auf die Hälfte verkleinert, auch Dateien, die schon komprimiert sind. Nehmen Sie Stellung.
+	\begin{myanswer}
+		Das kann nicht stimmen. Wendet man das Programm immer wieder auf das Ergebnis an, würde jede Datei schliesslich auf 1 Bit schrumpfen. Mit 1 Bit gibt es aber nur 2 verschiedene Dateien, man könnte also nur 2 verschiedene Originale wiederherstellen. Schon für Dateien mit 8 Bits zeigt \cref{ex:schubfach-8bit}, dass nicht alle kürzer werden können.
+	\end{myanswer}
+\end{myexercise}
+
+\begin{myexercise}\label{ex:komprimieren-verschluesseln}
+	Sie möchten eine grosse Datei komprimieren und verschlüsseln, bevor Sie sie verschicken. In welcher Reihenfolge gehen Sie vor? Begründen Sie.
+	\begin{myanswer}
+		Zuerst komprimieren, dann verschlüsseln. Verschlüsselte Daten sehen wie Zufallsdaten aus und lassen sich nicht mehr komprimieren. In umgekehrter Reihenfolge würde die Datei also nicht kleiner.
+	\end{myanswer}
+\end{myexercise}
+
+\subsection{Ideale Codelänge und Entropie}\label{sec:entropie}
+Das Schubfachprinzip zeigt, dass nicht jede Datei kürzer werden kann. Wie kurz ein Text im Mittel höchstens werden kann, wenn man nur die Häufigkeiten seiner Zeichen kennt, beschreibt die \tib{Entropie}.
+
+\textbf{Ideale Codelänge.} In den Huffman-Bäumen dieses Kapitels erhält ein Zeichen mit der Häufigkeit $\frac{1}{2}$ ein Codewort mit 1 Bit, eines mit $\frac{1}{4}$ eines mit 2 Bits und eines mit $\frac{1}{8}$ eines mit 3 Bits. Allgemein passt zu einer Häufigkeit $p = \frac{1}{2^k}$ eine Länge von $k$ Bits, also $2^k = \frac{1}{p}$ und damit
+\[
+	\text{ideale Codelänge} = \log_2 \frac{1}{p} \text{ Bits}.
+\]
+Diese Formel lässt sich für jede Häufigkeit ausrechnen, das Ergebnis ist aber meist keine ganze Zahl (\cref{table:ideale-codelaenge}). Auf dem Taschenrechner erhält man $\log_2 x$ als $\ln x / \ln 2$.
+\begin{table}[H]
+	\centering
+	\begin{tabular}{lcccccc}
+		\textbf{Häufigkeit $p$} & 50\% & 30\% & 25\% & 20\% & 12.5\% & 10\% \\\midrule
+		\textbf{Ideale Codelänge (Bits)} & 1 & 1.74 & 2 & 2.32 & 3 & 3.32
+	\end{tabular}
+	\caption{Ideale Codelänge $\log_2 \frac{1}{p}$}
+	\label{table:ideale-codelaenge}
+\end{table}
+Für 30\% ergibt sich 1.74 Bits, also tatsächlich ein Wert zwischen 1 und 2 Bits, wie es zu Beginn des Abschnitts zur arithmetischen Kompression vermutet wurde. Huffman muss auf 1 oder 2 Bits runden, die arithmetische Kodierung kommt der idealen Länge näher.
+
+\begin{mydefinition}[Entropie]
+	Kommen die Zeichen eines Texts mit den Häufigkeiten $p_1, p_2, \dots, p_n$ vor, so ist die \tib{Entropie}
+	\[
+		H = p_1 \cdot \log_2 \frac{1}{p_1} + p_2 \cdot \log_2 \frac{1}{p_2} + \dots + p_n \cdot \log_2 \frac{1}{p_n} \quad \text{Bits pro Zeichen.}
+	\]
+	Sie ist die mittlere ideale Codelänge.
+\end{mydefinition}
+
+Claude Shannon, den Sie von der Shannon-Fano-Kodierung kennen, hat 1948 gezeigt: Kodiert man jedes Zeichen einzeln, kommt kein Verfahren im Mittel mit weniger als $H$ Bits pro Zeichen aus. Die Entropie ist damit eine Grenze der Kompression, ähnlich wie das Schubfachprinzip. Die Huffman-Kodierung bleibt immer weniger als 1 Bit pro Zeichen über $H$.
+
+\begin{myexample}\label{ex:entropie}
+	\textbf{Arithmetische Kodierung.} Für die Häufigkeiten aus \cref{ex:arithm-adba} (A~50\%, B~20\%, C~20\%, D~10\%) ist
+	\[
+		H = 0.5 \cdot 1 + 0.2 \cdot 2.32 + 0.2 \cdot 2.32 + 0.1 \cdot 3.32 \approx 1.76 \text{ Bits pro Zeichen.}
+	\]
+	Die Huffman-Kodierung (A~\texttt{0}, C~\texttt{10}, B~\texttt{110}, D~\texttt{111}) braucht im Mittel $0.5 \cdot 1 + 0.2 \cdot 2 + 0.2 \cdot 3 + 0.1 \cdot 3 = 1.8$ Bits pro Zeichen. Bei langen Texten kommt die arithmetische Kodierung nahe an 1.76 Bits heran.
+
+	\textbf{Zufallsdaten.} In der Datei \texttt{zufall.bin} aus \cref{proc:zip-experiment} kommen alle 256 möglichen Bytes gleich häufig vor, also je mit $p = \frac{1}{256}$. Damit ist $H = \log_2 256 = 8$ Bits pro Byte. Ein Byte hat bereits 8 Bits, es gibt nichts zu sparen.
+
+	\textbf{HALLO HALLO HALLO.} Mit den Häufigkeiten L~$\frac{6}{17}$, H, A, O je $\frac{3}{17}$ und \textvisiblespace~$\frac{2}{17}$ ist $H \approx 2.22$ Bits pro Zeichen, für die 17 Zeichen also rund 37.7 Bits. Huffman braucht 39 Bits (\cref{ex:deflate-hallo}), DEFLATE aber nur 28. Das ist kein Widerspruch: Die Entropie berücksichtigt nur, wie häufig einzelne Zeichen sind. LZ77 nutzt zusätzlich aus, dass sich ganze Zeichenfolgen wiederholen.
+\end{myexample}
+
+\begin{myexercise}\label{ex:entropie-zweierpotenzen}
+	Ein Text enthält die Zeichen A~50\%, B~25\%, C~12.5\% und D~12.5\%.
+	\begin{aenum}
+		\item Berechnen Sie die ideale Codelänge jedes Zeichens.
+		\item Berechnen Sie die Entropie $H$.
+		\item Bestimmen Sie eine Huffman-Kodierung und ihre mittlere Codelänge. Vergleichen Sie mit $H$.
+	\end{aenum}
+	\begin{myanswer}
+		\begin{aenum}
+			\item A~1 Bit, B~2 Bits, C~3 Bits, D~3 Bits.
+			\item $H = 0.5 \cdot 1 + 0.25 \cdot 2 + 0.125 \cdot 3 + 0.125 \cdot 3 = 1.75$ Bits pro Zeichen.
+			\item Huffman verbindet zuerst C mit D (25\%), dann \{C,D\} mit B (50\%) und am Schluss mit A, z.\,B. A~\texttt{0}, B~\texttt{10}, C~\texttt{110}, D~\texttt{111}. Die mittlere Codelänge ist $0.5 \cdot 1 + 0.25 \cdot 2 + 0.125 \cdot 3 + 0.125 \cdot 3 = 1.75$ Bits, also genau $H$. Alle Häufigkeiten sind Zweierpotenzen ($\frac{1}{2}$, $\frac{1}{4}$, $\frac{1}{8}$), die idealen Codelängen sind also ganze Zahlen und Huffman erreicht sie.
+		\end{aenum}
+	\end{myanswer}
+\end{myexercise}
+
+\begin{myexercise}\label{ex:entropie-allgemein}
+	Ein Text enthält die Zeichen A~40\%, B~25\%, C~25\% und D~10\%.
+	\begin{aenum}
+		\item Berechnen Sie die ideale Codelänge jedes Zeichens auf zwei Nachkommastellen.
+		\item Berechnen Sie die Entropie $H$.
+		\item Bestimmen Sie eine Huffman-Kodierung und ihre mittlere Codelänge. Warum ist sie grösser als $H$?
+	\end{aenum}
+	\begin{myanswer}
+		\begin{aenum}
+			\item A~$\log_2 2.5 \approx 1.32$ Bits, B und C je $\log_2 4 = 2$ Bits, D~$\log_2 10 \approx 3.32$ Bits.
+			\item $H \approx 0.4 \cdot 1.32 + 0.25 \cdot 2 + 0.25 \cdot 2 + 0.1 \cdot 3.32 \approx 1.86$ Bits pro Zeichen.
+			\item Huffman verbindet zuerst D mit B (35\%), dann C mit \{D,B\} (60\%) und am Schluss mit A, z.\,B. A~\texttt{0}, C~\texttt{10}, B~\texttt{110}, D~\texttt{111}. Die mittlere Codelänge ist $0.4 \cdot 1 + 0.25 \cdot 2 + 0.25 \cdot 3 + 0.1 \cdot 3 = 1.95$ Bits. Sie liegt über $H$, weil A und D keine ganzzahlige ideale Codelänge haben. Huffman muss auf ganze Bits runden.
+		\end{aenum}
+	\end{myanswer}
+\end{myexercise}
+
+\begin{myexercise}\label{ex:entropie-deflate}
+	Für \texttt{HALLO HALLO HALLO} ergibt die Entropie rund 37.7 Bits, DEFLATE braucht aber nur 28 Bits (\cref{ex:entropie}). Erklären Sie, warum das der Aussage von Shannon nicht widerspricht.
+	\begin{myanswer}
+		Shannons Grenze gilt für Verfahren, die jedes Zeichen einzeln kodieren, und berücksichtigt nur die Häufigkeiten der einzelnen Zeichen. DEFLATE ersetzt mit LZ77 zuerst die Wiederholung \texttt{HALLO }\dots{} durch ein Paar (Abstand, Länge) und nutzt damit aus, dass ganze Zeichenfolgen wiederkehren. Diese Information steckt nicht in den Zeichenhäufigkeiten.
+	\end{myanswer}
+\end{myexercise}

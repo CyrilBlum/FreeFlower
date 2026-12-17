@@ -1,0 +1,25 @@
+% Schubfachprinzip: Die 8 Dateien mit 3 Bits sollen auf die 7 kürzeren Dateien
+% (leer, 0, 1, 00, 01, 10, 11) abgebildet werden. Nach 7 Pfeilen ist jedes
+% Fach besetzt, die 8. Datei muss in ein besetztes Fach (rot).
+% Gemeinsam für Skript und Folien (Kompression_L05_Grenzen.tex).
+% Folien: Schritt 1 obere Reihe, 2 untere Reihe, 3 sieben Pfeile, 4 Kollision.
+\begin{tikzpicture}[>=stealth,
+		datei/.style={draw, rounded corners=2pt, minimum width=11mm, minimum height=7mm, font=\ttfamily\small},
+		fach/.style={datei, fill=RoyalBlue!10},
+		background rectangle/.style={fill=black!3,rounded corners}, show background rectangle]
+	% Obere Reihe: alle 2^3 = 8 Dateien mit genau 3 Bits
+	\foreach \b [count=\i from 0] in {000,001,010,011,100,101,110,111}
+	\node[datei, schritt=1] (o\i) at (1.5*\i, 0) {\b};
+	\node[anchor=east, align=right, font=\small, schritt=1] at (-1, 0) {8 Dateien\\mit 3 Bits};
+	% Untere Reihe: alle 2^0 + 2^1 + 2^2 = 7 kürzeren Dateien, um eine halbe Spalte versetzt
+	\foreach \b [count=\i from 0] in {{},0,1,00,01,10,11}
+	\node[fach, schritt=2] (u\i) at (1.5*\i+.75, -2.2) {\b};
+	\node[font=\footnotesize\itshape, schritt=2] at (u0.south) [below=1pt] {leer};
+	\node[anchor=east, align=right, font=\small, schritt=2] at (-1, -2.2) {7 kürzere\\Dateien};
+	% Eine mögliche Zuordnung: die ersten sieben Dateien belegen je ein Fach
+	\foreach \i in {0,...,6}
+	\draw[->, thick, schritt=3] (o\i.south) -- (u\i.north);
+	% Die achte Datei findet kein freies Fach mehr
+	\draw[->, very thick, red, schritt=4] (o7.south) -- (u6.north east)
+	node[midway, right=2pt, font=\small, align=left] {schon\\besetzt};
+\end{tikzpicture}
