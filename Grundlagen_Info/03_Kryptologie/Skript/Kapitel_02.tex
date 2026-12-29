@@ -247,7 +247,7 @@ Der Vigenère-Schlüssel wird also vermutlich \texttt{ICH} lauten, da $\text{Ord
 \end{myexample}
 
 \begin{myexercise}
-	Kopieren Sie den folgenden Kryptotext und versuchen Sie, ihn mit dem \href{https://cryptbreaker.marcwidmer.xyz/solve}{Analysetool} zu entziffern, wenn Sie wissen, dass die Schlüssellänge drei ist. Schauen Sie sich die Buchstabenhäufigkeiten für jede der 3 Gruppen an, indem Sie unter \emph{Analysewerkzeug} die Häufigkeitsanalyse auswählen und \emph{stride} (Schrittgrösse) 3. Unterhalb der Grafiken kann man zwischen jeder der drei Gruppen hin- und herwechseln. Probieren Sie den wahrscheinlichsten Schlüssel aus, indem Sie beim \emph{Entschlüsselungswerkzeug} die Methode \emph{Vigenère} auswählen und den Schlüssel eingeben.
+	Öffnen Sie den folgenden Kryptotext im \href{https://krypto.cblum.ch/aufgabe/vigenere-1}{Krypto-Labor} und versuchen Sie, ihn zu entziffern, wenn Sie wissen, dass die Schlüssellänge drei ist. Wählen Sie unter \emph{Untersuchen} das Werkzeug \emph{Häufigkeit} und stellen Sie die \emph{Schrittweite} 3 ein. Über dem Diagramm können Sie zwischen den drei Gruppen wechseln. Verschieben Sie bei jeder Gruppe den grauen Vergleich, bis er möglichst gut zu den farbigen Balken passt. Probieren Sie den wahrscheinlichsten Schlüssel aus, indem Sie unter \emph{Entschlüsseln} das Verfahren \emph{Vigenère} auswählen und den Schlüssel eingeben.
 
 	\texttt{\colorstring[black]{WORBHHHLUQOWWLDSYSQOWOUKSUDSNEGAAZAEBKISMRILHGPCVLIBZTRLMHYUSIEBILWJKULZSPGHCEFZUQOIQOWCOLSBCVKISZMOSFSZTNBHOSTSUFILHZPCVTEWUHSYZBVCVQEBLMKHHBNEBLIUAIVYDFHEBNTSBCVGUBBNUBTGVMCLGHPHFDAZAEBDISPHFHUGKUBZTIUDBLBSSUATIQOSHLIUAMSPNPBS}}
 
@@ -384,24 +384,24 @@ Der Kasiski-Test erlaubt uns, Hinweise auf die Schlüssellänge zu erhalten, ohn
 
 	\texttt{\colorstring[black]{CMFBAMXPESRGILLDMNCEDMTKEHRPVFEIOKLHGIVSJYSQZDMUXYLRBJITQNZTDMOVMUMFCSDMUZGDRTTHVISGUMOURNFICFTRMFSEQIJKESJBVHHKFLNCPFINVMMCIFIKLGDRECIBLFRUEIJEEFCNEARMBCELEULRTREUALMURUEHJVAMJPIDDVVEGDRFZNDWIFCGWDYUKWULDHYNJVNVOVBDREVRESFIDDVVEGHRUVLKILKUDPMVREEFYIFOFZTDRVEDEISKIFOFZTDRXVRCIOUIDNVXEMHMZCGIORUBLJEIGVFIPDVTFEMPJTHDRFETVMDBLTRHLNSISJTTIUQTHQWFRKMFXEMHFELDMUSIKHTZNCDJVLDYOUWDVUVFDWUXEGEMKEMRBTHCIOVNRMDYDHITTHTPBEGDLPVRHKFEIMMIIEQXBVGKMDYEMESSEHXSZCGXFEERFJCDDXALDDQEZEFVVEDKEHVFTISUIDFFIPQYFWUMKVESDVFJTTRTLNCJVVRCM}}
 
-	Verwenden Sie dazu folgendes Online-Tool: \url{https://cryptbreaker.marcwidmer.xyz/solve}
+	Sie finden den Text im Krypto-Labor: \url{https://krypto.cblum.ch/aufgabe/vigenere-2}
 	\begin{enumerate}
-		\item Verwenden Sie das Analyse-Werkzeug \emph{Kasiski-Analyse}, um die Abstände der sich wiederholenden Sequenzen der Länge 4 zu bestimmen.
+		\item Verwenden Sie das Werkzeug \emph{Kasiski} mit der Sequenzlänge 4, um die Abstände der sich wiederholenden Sequenzen zu bestimmen.
 		      \begin{itemize}
 			      \item Notieren Sie sich die Positionen und Abstände der sich wiederholenden Sequenzen der Länge 4.
 			      \item Zerlegen Sie die Abstände in Primfaktoren.
 			      \item Finden Sie den grössten gemeinsamen Teiler der Abstände, um die Schlüssellänge zu erraten.
 		      \end{itemize}
-		\item Überprüfen Sie Ihre Vermutung, indem Sie im Analyse-Werkzeug die Häufigkeitsanalyse mit der Schrittweite (\emph{stride}) gleich der vermuteten Schlüssellänge durchführen.
-		\item Entschlüsseln Sie den Text mit dem \emph{Vigenère}-Entschlüsselungswerkzeug.
+		\item Überprüfen Sie Ihre Vermutung, indem Sie im Werkzeug \emph{Häufigkeit} die vermutete Schlüssellänge als \emph{Schrittweite} einstellen.
+		\item Entschlüsseln Sie den Text unter \emph{Entschlüsseln} mit dem Verfahren \emph{Vigenère}.
 	\end{enumerate}
 
 	\begin{myanswer}
 		\begin{enumerate}
-			\item Wir beobachten folgende Positionen und Abstände bei den Zeichenfolgen der Länge 4 (Positionen ab 0 gezählt, wie im Tool):
+			\item Wir beobachten unter anderem folgende Positionen und Abstände bei den Zeichenfolgen der Länge 4:
 			      \begin{itemize}
-				      \item \texttt{XEMH}: 283, 348 (Abstand 65) $\rightarrow$ $5\times13$
-				      \item \texttt{IDDV}: 178, 223 (Abstand 45) $\rightarrow$ $3\times3\times5$
+				      \item \texttt{XEMH}: 284, 349 (Abstand 65) $\rightarrow$ $5\times13$
+				      \item \texttt{IDDV}: 179, 224 (Abstand 45) $\rightarrow$ $3\times3\times5$
 			      \end{itemize}
 			      Bereits aus diesen beiden Zeichenfolgen erkennen wir einen gemeinsamen Teiler von 5 und somit eine mögliche Schlüssellänge von 5.
 			\item Die Häufigkeitsanalyse mit Schrittweite 5 bestätigt unsere Vermutung, da die Häufigkeitsverteilung pro Gruppe stark von der Gleichverteilung abweicht.
@@ -430,9 +430,9 @@ Der Kasiski-Test erlaubt uns, Hinweise auf die Schlüssellänge zu erhalten, ohn
 \end{myexercise}
 
 \begin{mychallenge}
-	Versuchen Sie, auf diesem Link eine weitere Challenge-Aufgabe zu lösen, indem Sie die Werkzeuge \emph{Kasiski}, \emph{Frequency} (Häufigkeit) und \emph{Vigenère} verwenden:
+	Lösen Sie eine weitere Knobelaufgabe im Krypto-Labor, indem Sie die Werkzeuge \emph{Kasiski} und \emph{Häufigkeit} sowie das Verfahren \emph{Vigenère} verwenden:
 
-	\qrcode[height=2cm]{https://cryptbreaker.marcwidmer.xyz/problems/vigenere}
+	\qrcode[height=2cm]{https://krypto.cblum.ch/aufgaben/vigenere}
 	\begin{myanswer}
 		Der konkrete Schlüssel und der Klartext hängen von der gewählten Challenge ab. Ein möglicher Lösungsweg ist:
 		\begin{enumerate}
@@ -592,7 +592,7 @@ Aus \cref{fig:fc} lässt sich ablesen, dass die Schlüssellänge vermutlich 3 se
 
 \begin{myexercise}
 
-	Kopieren Sie den folgenden Kryptotext und versuchen Sie, ihn mit dem \href{https://cryptbreaker.marcwidmer.xyz}{Analysetool} zu entziffern, indem Sie zuerst das Tool \emph{Friedman} und danach das Tool \emph{Frequency} verwenden. Wie lautet der Schlüssel?
+	Öffnen Sie den folgenden Kryptotext im \href{https://krypto.cblum.ch/aufgabe/vigenere-3}{Krypto-Labor} und versuchen Sie, ihn zu entziffern, indem Sie zuerst das Werkzeug \emph{Friedman} und danach das Werkzeug \emph{Häufigkeit} verwenden. Wie lautet der Schlüssel?
 
 	\texttt{\colorstring[black]{FZNZKVEDZFCRRZVFZTZFLVIOVBKMZWOVGVBAVSZSMVEDBHVNJANVNBZFZCCRFESPSTJEITSLECZJEGNAPIGZBEZEDQIDIOUBEZZAIVRUSOXEIWFJSZWDYBDBBCLZWOLNYTSVUZAJTHHSJEENZFSEIGJEDDSTVRBSHVNYRJVFPSSJOGQIVSZSMVNBSTTHVTGVNDGUNIZRJVMZWOVIXVCZNNCHCUZQLCIXVNVIIPFJTZFTFGVBAZNYSNXEAIFYLZJPERPVJXEHRBJEDBWVRNIOBEIRBJSHSJEEFIOJTYOSLNOSSCEDRFKIXVLFEIBUVJZHAKNDQIKZZWDYNZBOZCCHFZNZBTKRDQILNYPJENDSFZNBFPVSNSSVRHOMVRBSXVSZBBCSDBEZENSORUBSOSLDQLVNRSOEDVGMZEWSURLPANZCCRBDPAHVEDYWFYOCSTFNISBEDZFPSEMTMREXVFUEMIOUUMQIURDBHCIXVFEFDBTKEMBJJMZWOVSROMUENFVYTPBEEUMSJEZZZOVSOFBYLZBTZCCWOUANWOEEMSIVIGWHKUHGUVHGSOZCCRBENDAIFHZBHIANSBDFVZMVNYSOSAXVFCIZUFLNYBBVHZFBEDZFFIDZHBLSZBEDAIBJXFVZUZGZUSRENQIVNHWSDEMYXLEMRJXWZFEVNRSOEIXVERSRWNDEGBEVRFZFZNZBXVLONXZSXVFEHVZNVNYWFLNUOFYLDUFEUISSXRPSOULDQIVNBSTKAGHFEDZFXLEMADYEIRFIMPSDBCCSOEAZVFIAIAFZNZAIVRUSOWUZVMVUIRGLECZFUIZUFXEIKBITYSTRLGABVCCHJXEIRFIUIGORCCGFZNZACZLYSTTHPTERSRSIVNYSTRLGWFSEIRFEDZFVESDBFNIBSSNOIBFJCCKFSEIRUIAZUULNYSSYAZZUDEDBGIEPBENEIBTUAIBVDMZWOVAPUFEDVSNDEMHVEDYWFNEGHVDMDQIYEMIOUDZFIZMHSMXAINJEMZWOVRNSFCEMIIEWDSEZEBSTKAGHFZNZFHVLDSCKEIRBENNSIEEDQIDIXVPWTPBEUEIYFRCCYPVNIHFJTYIERSRWFUEMOVJDMIFTKZBLFEIBUVSORVUEHDBGIZFFUANSJEHVIDYEIKBJSJJPCLNCXRRHWOUIMZFSTYOTJENKVVRYSEVRNDJVGZZEVIISSJEZZFNIZRFZNZGFVLZWTKDZFTGIZUFCDZGVEEIRMZCCSOXOOHFJMZWOWRZIOUAWSSZCCUFYEYOSLEWSSQUBFVEDZWDYEMZJVGZIOKEMRFIGZKBCTYSSYEMFMZCCYFZTYWFJEMSSJCCSJEUIUFEEDBFNUIRFIBVFFYEDHFIKZWUYAOAFZNZUBEZZGFVLZSJEGZBPDMZBHCEDQIUEIGVVSNSOWRPSICIIUTDOMUFEDDSJTHHWUXAINFDHZFAVNBSOZENGFZCCPJEAGZFZNPBEWRZIFDIXVNVIISTCEWSOJIIRJVSZFHVGZBEUIZTVVRNCMTHZGFVLZBHVSXVBWFZBJJTRWFUIZAFZNZWDYBDBTFGGIFTKGWDYMZWOSENHFISJU}}
 
@@ -661,9 +661,9 @@ print(entschluesselt)
 \end{mychallenge}
 
 \begin{mychallenge}
-	Lösen Sie drei \emph{beliebige Probleme} auf der \href{https://cryptbreaker.marcwidmer.xyz}{Analyse-Webseite}.
+	Lösen Sie drei \emph{beliebige Knobelaufgaben} im \href{https://krypto.cblum.ch/aufgaben}{Krypto-Labor}.
 	\begin{myanswer}
-		Individuelle Lösungen, abhängig von den drei gewählten Problemen. Halten Sie für jedes Problem das verwendete Verfahren, den gefundenen Schlüssel, den Klartext und Ihren Lösungsweg fest.
+		Individuelle Lösungen, abhängig von den drei gewählten Aufgaben. Halten Sie für jede Aufgabe das verwendete Verfahren, den gefundenen Schlüssel, den Klartext und Ihren Lösungsweg fest.
 		\begin{itemize}
 			\item Bei Caesar können Sie alle 26 Verschiebungen ausprobieren oder die Buchstabenhäufigkeiten nutzen.
 			\item Bei allgemeiner monoalphabetischer Substitution helfen Buchstabenhäufigkeiten, wiederkehrende Wortmuster und eine schrittweise ergänzte Zuordnungstabelle.
